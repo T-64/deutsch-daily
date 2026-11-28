@@ -181,6 +181,24 @@ class ReadingUpdateTests(unittest.TestCase):
         self.assertFalse(transcript_matches_synopsis([{"text": yesterday}], synopsis, [yesterday]))
         self.assertTrue(transcript_matches_synopsis(today, "tagesschau in Einfacher Sprache 19:00 Uhr"))
 
+    def test_listing_and_broadcast_date_identify_reencoded_episode(self):
+        base = SOURCE['list_url'] + '/'
+        listing = b'<a href="/x/tse-1.html"><span class="teaser__date">26.11.2026</span></a>'
+        page = b'TV-20261127-0951 "broadcastedOnDateTime":"2026-11-26T18:00:00Z" untertitel-1.xml'
+        subtitle = base + 'untertitel-1.xml'
+        pages = {SOURCE['list_url']: listing, base + 'tse-1.html': page, subtitle: b'<tt/>'}
+        failures = []
+        day = date(2026, 11, 26)
+        with patch.object(updates, 'source_bytes', side_effect=lambda url, *a, **kw: pages[url]), \
+                patch.object(updates, 'ebu_to_cues', return_value=[{'text': 'Wahl'}] * 8), \
+                patch.object(updates, 'stored_texts', return_value=[]) as stored:
+            editions = updates.discover(SOURCE, day, day, failures, today=date(2026, 11, 27))
+        self.assertEqual(failures, [])
+        fields, _ = editions[0]
+        self.assertEqual((fields['date'], fields['slug'], fields['media_date']),
+                         ('2026-11-26', '2026-11-26', '2026-11-27'))
+        stored.assert_called_once_with(day)
+
     def test_discover_skips_a_day_without_official_text(self):
         base = SOURCE['list_url'] + '/'
         index_html = b'<a href="/x/tse-1.html">Mo</a> <a href="/x/tse-2.html">Di</a>'

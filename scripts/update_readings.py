@@ -32,6 +32,7 @@ from xml.etree.ElementTree import ParseError
 from zoneinfo import ZoneInfo
 
 from ingest_episode import cues_text, ebu_to_cues, parse_fields, synopsis_score, transcript_matches_synopsis
+from sources import slug_for
 from subtitle_sentences import cue_sentences
 import audio_sync
 
@@ -167,6 +168,12 @@ def discover(source: dict, since: date, until: date, failures: list[tuple[str, s
             url = urljoin(source["list_url"] + "/", path)
             page = source_bytes(url, source).decode("utf-8")
             fields = parse_fields(page, url, "einfach")
+            # Re-encoded media can carry a later date in its filename. Use the
+            # broadcast day when the listing and the Berlin timestamp confirm it.
+            broadcast_day = fields.get("broadcasted_at", "")[:10]
+            if path in listed_dates and broadcast_day == listed_day.isoformat():
+                fields["date"] = broadcast_day
+                fields["slug"] = slug_for(broadcast_day, "einfach")
             if not fields.get("date"):
                 raise ValueError(f"Cannot verify publication date of {path}")
             day = date.fromisoformat(fields["date"])
