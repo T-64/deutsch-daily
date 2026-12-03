@@ -1,0 +1,543 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--Profile: EBU-TT-D-Basic-DE-->
+<tt:tt xmlns:tt="http://www.w3.org/ns/ttml" xmlns:ttp="http://www.w3.org/ns/ttml#parameter" xmlns:tts="http://www.w3.org/ns/ttml#styling" xmlns:ebuttm="urn:ebu:tt:metadata" ttp:timeBase="media" ttp:cellResolution="50 30" xml:lang="de-DE">
+  <tt:head>
+    <tt:metadata>
+      <ebuttm:documentMetadata>
+        <ebuttm:documentEbuttVersion>v1.0</ebuttm:documentEbuttVersion>
+      </ebuttm:documentMetadata>
+    </tt:metadata>
+    <tt:styling>
+      <tt:style xml:id="defaultStyle" tts:fontFamily="Verdana,Arial,Tiresias" tts:fontSize="160%" tts:lineHeight="125%" />
+      <tt:style xml:id="textBlack" tts:color="#000000" tts:backgroundColor="#000000c2" />
+      <tt:style xml:id="textRed" tts:color="#FF0000" tts:backgroundColor="#000000c2" />
+      <tt:style xml:id="textGreen" tts:color="#00FF00" tts:backgroundColor="#000000c2" />
+      <tt:style xml:id="textYellow" tts:color="#FFFF00" tts:backgroundColor="#000000c2" />
+      <tt:style xml:id="textBlue" tts:color="#0000FF" tts:backgroundColor="#000000c2" />
+      <tt:style xml:id="textMagenta" tts:color="#FF00FF" tts:backgroundColor="#000000c2" />
+      <tt:style xml:id="textCyan" tts:color="#00FFFF" tts:backgroundColor="#000000c2" />
+      <tt:style xml:id="textWhite" tts:color="#FFFFFF" tts:backgroundColor="#000000c2" />
+      <tt:style xml:id="textCenter" tts:textAlign="center" />
+      <tt:style xml:id="textLeft" tts:textAlign="left" />
+      <tt:style xml:id="textRight" tts:textAlign="right" />
+    </tt:styling>
+    <tt:layout>
+      <tt:region xml:id="top" tts:origin="10% 10%" tts:extent="80% 80%" tts:displayAlign="before" />
+      <tt:region xml:id="bottom" tts:origin="10% 10%" tts:extent="80% 80%" tts:displayAlign="after" />
+    </tt:layout>
+  </tt:head>
+  <tt:body>
+    <tt:div style="defaultStyle">
+      <tt:p xml:id="sub0" style="textCenter" region="bottom" begin="00:00:03.010" end="00:00:04.010">
+        <tt:span style="textWhite">* Gong *</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub1" style="textCenter" region="bottom" begin="00:00:05.770" end="00:00:08.490">
+        <tt:span style="textBlue">Untertitel:</tt:span>
+        <tt:br />
+        <tt:span style="textBlue">Norddeutscher Rundfunk 2026</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub2" style="textCenter" region="bottom" begin="00:00:10.450" end="00:00:13.330">
+        <tt:span style="textWhite">Willkommen zur tagesschau</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">in Einfacher Sprache.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub3" style="textCenter" region="bottom" begin="00:00:13.370" end="00:00:17.170">
+        <tt:span style="textWhite">Ich bin Susanne Holst,</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">und das sind unsere Nachrichten.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub4" style="textCenter" region="bottom" begin="00:00:33.250" end="00:00:35.330">
+        <tt:span style="textWhite">Und nun zur ersten Nachricht.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub5" style="textCenter" region="bottom" begin="00:00:41.170" end="00:00:45.530">
+        <tt:span style="textWhite">Auf dem Foto ist die Botschaft</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">von Deutschland in der Ukraine.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub6" style="textCenter" region="bottom" begin="00:00:45.690" end="00:00:47.890">
+        <tt:span style="textWhite">Sie ist in der Hauptstadt Kiew.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub7" style="textCenter" region="bottom" begin="00:00:48.530" end="00:00:50.010">
+        <tt:span style="textWhite">Die deutsche Botschaft</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub8" style="textCenter" region="bottom" begin="00:00:50.050" end="00:00:54.650">
+        <tt:span style="textWhite">ist bei einem Angriff von Russland</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">auf die Ukraine beschädigt worden.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub9" style="textCenter" region="bottom" begin="00:00:55.290" end="00:00:59.130">
+        <tt:span style="textWhite">Eine russische Drohne</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">ist vor der Botschaft abgestürzt.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub10" style="textCenter" region="bottom" begin="00:00:59.370" end="00:01:01.810">
+        <tt:span style="textWhite">Deutschland reagiert jetzt darauf.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub11" style="textCenter" region="bottom" begin="00:01:02.490" end="00:01:05.370">
+        <tt:span style="textWhite">Außenminister Wadephul</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">fordert ein Gespräch</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub12" style="textCenter" region="bottom" begin="00:01:05.370" end="00:01:07.970">
+        <tt:span style="textWhite">mit dem russischen Botschafter</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">in Berlin.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub13" style="textCenter" region="bottom" begin="00:01:08.090" end="00:01:09.450">
+        <tt:span style="textWhite">Man sagt dazu auch:</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub14" style="textCenter" region="bottom" begin="00:01:09.970" end="00:01:13.610">
+        <tt:span style="textWhite">Wadephul hat den russischen</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">Botschafter einbestellt.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub15" style="textCenter" region="bottom" begin="00:01:14.410" end="00:01:16.850">
+        <tt:span style="textWhite">Wadephul hat im Fernsehen erklärt,</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub16" style="textCenter" region="bottom" begin="00:01:17.010" end="00:01:19.690">
+        <tt:span style="textWhite">worüber er</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">mit dem Botschafter reden will.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub17" style="textCenter" region="bottom" begin="00:01:19.770" end="00:01:21.690">
+        <tt:span style="textWhite">Dazu kommt ein kurzer Film.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub18" style="textCenter" region="bottom" begin="00:01:22.650" end="00:01:27.330">
+        <tt:span style="textWhite">Außenminister Wadephul sagt:</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">Russland und Europa haben Verträge.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub19" style="textCenter" region="bottom" begin="00:01:27.570" end="00:01:32.450">
+        <tt:span style="textWhite">In den Verträgen steht: Kein Land</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">darf ein anderes Land angreifen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub20" style="textCenter" region="bottom" begin="00:01:32.970" end="00:01:35.890">
+        <tt:span style="textWhite">Russland</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">hält sich aber nicht an die Verträge.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub21" style="textCenter" region="bottom" begin="00:01:35.930" end="00:01:39.290">
+        <tt:span style="textWhite">Russland greift nämlich</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">immer wieder die Ukraine an.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub22" style="textCenter" region="bottom" begin="00:01:39.330" end="00:01:42.970">
+        <tt:span style="textWhite">Und jetzt hat Russland</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">auch Deutschland angegriffen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub23" style="textCenter" region="bottom" begin="00:01:43.290" end="00:01:46.970">
+        <tt:span style="textWhite">Bei dem Angriff sind zum Glück</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">keine Menschen verletzt worden.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub24" style="textCenter" region="bottom" begin="00:01:47.010" end="00:01:49.330">
+        <tt:span style="textWhite">Es gibt aber Schäden am Gebäude.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub25" style="textCenter" region="bottom" begin="00:01:49.570" end="00:01:52.930">
+        <tt:span style="textWhite">Und die Mitarbeiter</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">von der Botschaft haben Angst.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub26" style="textCenter" region="bottom" begin="00:01:52.970" end="00:01:54.770">
+        <tt:span style="textWhite">Gibt es weitere Angriffe?</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub27" style="textCenter" region="bottom" begin="00:01:55.610" end="00:01:58.810">
+        <tt:span style="textWhite">Wadephul sagt weiter:</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">Es ist ganz klar.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub28" style="textCenter" region="bottom" begin="00:01:59.210" end="00:02:01.010">
+        <tt:span style="textWhite">Russland will Deutschland</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub29" style="textCenter" region="bottom" begin="00:02:01.050" end="00:02:04.290">
+        <tt:span style="textWhite">und die anderen Staaten</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">von Europa provozieren.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub30" style="textCenter" region="bottom" begin="00:02:04.450" end="00:02:08.650">
+        <tt:span style="textWhite">Wir sagen Russland: Die Provokationen</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">sind unverantwortlich.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub31" style="textCenter" region="bottom" begin="00:02:09.690" end="00:02:12.850">
+        <tt:span style="textWhite">Russland</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">muss mit den Provokationen aufhören.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub32" style="textCenter" region="bottom" begin="00:02:14.330" end="00:02:16.530">
+        <tt:span style="textWhite">Und nun zur nächsten Nachricht.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub33" style="textCenter" region="bottom" begin="00:02:20.650" end="00:02:25.810">
+        <tt:span style="textWhite">Auf dem Foto ist ein Einkaufszentrum</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">in der ukrainischen Hauptstadt Kiew.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub34" style="textCenter" region="bottom" begin="00:02:26.050" end="00:02:30.530">
+        <tt:span style="textWhite">Russland hat das Einkaufszentrum</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">mit einer Drohne angegriffen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub35" style="textCenter" region="bottom" begin="00:02:30.930" end="00:02:34.130">
+        <tt:span style="textWhite">Eine Drohne</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">ist ein Flugzeug ohne Pilot.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub36" style="textCenter" region="bottom" begin="00:02:34.610" end="00:02:36.530">
+        <tt:span style="textWhite">Dazu zeigen wir einen Film.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub37" style="textCenter" region="bottom" begin="00:02:37.250" end="00:02:40.570">
+        <tt:span style="textWhite">Hier sieht man ein Geschäft</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">in dem Einkaufszentrum.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub38" style="textCenter" region="bottom" begin="00:02:40.610" end="00:02:44.290">
+        <tt:span style="textWhite">Die Drohne hat das Dach</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">vom Einkaufszentrum getroffen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub39" style="textCenter" region="bottom" begin="00:02:44.330" end="00:02:46.690">
+        <tt:span style="textWhite">Dann gab es im Gebäude ein Feuer.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub40" style="textCenter" region="bottom" begin="00:02:47.210" end="00:02:50.410">
+        <tt:span style="textWhite">Mehrere Menschen</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">wurden bei dem Feuer getötet.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub41" style="textCenter" region="bottom" begin="00:02:50.650" end="00:02:52.850">
+        <tt:span style="textWhite">Viele Menschen wurden verletzt.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub42" style="textCenter" region="bottom" begin="00:02:52.930" end="00:02:57.850">
+        <tt:span style="textWhite">Die Behörden sagen: Russland hat Kiew</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">viele Stunden lang angegriffen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub43" style="textCenter" region="bottom" begin="00:02:59.170" end="00:03:01.370">
+        <tt:span style="textWhite">Und nun zur nächsten Nachricht.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub44" style="textCenter" region="bottom" begin="00:03:05.410" end="00:03:10.690">
+        <tt:span style="textWhite">Wer einen Termin bei einem Facharzt</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">braucht, der muss oft lange warten.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub45" style="textCenter" region="bottom" begin="00:03:11.450" end="00:03:12.530">
+        <tt:span style="textWhite">Fachärzte</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub46" style="textCenter" region="bottom" begin="00:03:12.610" end="00:03:16.970">
+        <tt:span style="textWhite">sind zum Beispiel Orthopäden</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">oder Hautärzte oder Neurologen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub47" style="textCenter" region="bottom" begin="00:03:17.850" end="00:03:21.690">
+        <tt:span style="textWhite">Viele Menschen ärgern sich</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">über die langen Wartezeiten.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub48" style="textCenter" region="bottom" begin="00:03:21.890" end="00:03:23.890">
+        <tt:span style="textWhite">Manche Menschen haben Angst.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub49" style="textCenter" region="bottom" begin="00:03:24.170" end="00:03:27.610">
+        <tt:span style="textWhite">Bekomme ich überhaupt</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">einen Termin beim Facharzt?</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub50" style="textCenter" region="bottom" begin="00:03:27.930" end="00:03:32.490">
+        <tt:span style="textWhite">Carsten Linnemann ist der Minister</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">für Gesundheit in Deutschland.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub51" style="textCenter" region="bottom" begin="00:03:32.730" end="00:03:37.570">
+        <tt:span style="textWhite">Linnemann hat jetzt versprochen:</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">Wer dringend zu einem Facharzt muss,</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub52" style="textCenter" region="bottom" begin="00:03:37.850" end="00:03:41.530">
+        <tt:span style="textWhite">der soll innerhalb von sieben Tagen</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">einen Termin bekommen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub53" style="textCenter" region="bottom" begin="00:03:41.570" end="00:03:45.810">
+        <tt:span style="textWhite">Die Garantie soll für</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">alle gesetzlich Versicherten gelten.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub54" style="textCenter" region="bottom" begin="00:03:46.490" end="00:03:48.690">
+        <tt:span style="textWhite">Linnemann hat in Berlin erklärt,</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub55" style="textCenter" region="bottom" begin="00:03:48.730" end="00:03:51.330">
+        <tt:span style="textWhite">wie die Termingarantie</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">funktionieren soll.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub56" style="textCenter" region="bottom" begin="00:03:51.690" end="00:03:53.610">
+        <tt:span style="textWhite">Dazu kommt ein kurzer Film.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub57" style="textCenter" region="bottom" begin="00:03:55.010" end="00:03:56.330">
+        <tt:span style="textWhite">Linnemann sagt:</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub58" style="textCenter" region="bottom" begin="00:03:56.370" end="00:03:58.930">
+        <tt:span style="textWhite">Wenn ein Hausarzt feststellt,</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub59" style="textCenter" region="bottom" begin="00:03:59.130" end="00:04:01.970">
+        <tt:span style="textWhite">dieser Patient</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">muss dringend zum Facharzt,</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub60" style="textCenter" region="bottom" begin="00:04:02.010" end="00:04:06.770">
+        <tt:span style="textWhite">dann soll der Patient einen Termin</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">innerhalb von sieben Tagen bekommen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub61" style="textCenter" region="bottom" begin="00:04:06.810" end="00:04:10.650">
+        <tt:span style="textWhite">Der Hausarzt</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">kann den Termin direkt vermitteln,</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub62" style="textCenter" region="bottom" begin="00:04:10.690" end="00:04:16.610">
+        <tt:span style="textWhite">oder der Patient bucht den Termin</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">bei der Telefonhotline 116 117.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub63" style="textCenter" region="bottom" begin="00:04:19.170" end="00:04:23.610">
+        <tt:span style="textWhite">Die Termingarantie</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">soll im Herbst 2027 beginnen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub64" style="textCenter" region="bottom" begin="00:04:24.330" end="00:04:28.130">
+        <tt:span style="textWhite">Sie gilt mal erst</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">nur in zwei oder drei Bundesländern.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub65" style="textCenter" region="bottom" begin="00:04:28.650" end="00:04:32.610">
+        <tt:span style="textWhite">Später soll die Termingarantie</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">in ganz Deutschland gelten.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub66" style="textCenter" region="bottom" begin="00:04:33.730" end="00:04:35.930">
+        <tt:span style="textWhite">Und nun zur nächsten Nachricht.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub67" style="textCenter" region="bottom" begin="00:04:39.810" end="00:04:43.770">
+        <tt:span style="textWhite">Menschen mit einer geistigen</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">oder einer körperlichen Behinderung</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub68" style="textCenter" region="bottom" begin="00:04:43.810" end="00:04:45.890">
+        <tt:span style="textWhite">werden oft benachteiligt.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub69" style="textCenter" region="bottom" begin="00:04:46.250" end="00:04:49.130">
+        <tt:span style="textWhite">Sie finden zum Beispiel</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">schwerer eine Arbeit.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub70" style="textCenter" region="bottom" begin="00:04:49.570" end="00:04:53.730">
+        <tt:span style="textWhite">Sie haben Probleme im Straßenverkehr</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">oder bei den Behörden.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub71" style="textCenter" region="bottom" begin="00:04:54.250" end="00:04:57.490">
+        <tt:span style="textWhite">Der internationale Tag</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">der Menschen mit Behinderung</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub72" style="textCenter" region="bottom" begin="00:04:57.530" end="00:04:59.850">
+        <tt:span style="textWhite">macht auf diese Probleme aufmerksam.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub73" style="textCenter" region="bottom" begin="00:05:00.450" end="00:05:02.890">
+        <tt:span style="textWhite">In Deutschland</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">gilt nämlich eigentlich:</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub74" style="textCenter" region="bottom" begin="00:05:03.050" end="00:05:07.010">
+        <tt:span style="textWhite">Menschen mit Behinderung</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">dürfen nicht benachteiligt werden.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub75" style="textCenter" region="bottom" begin="00:05:07.130" end="00:05:09.970">
+        <tt:span style="textWhite">Sie haben das Recht,</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">überall mitzumachen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub76" style="textCenter" region="bottom" begin="00:05:10.370" end="00:05:13.570">
+        <tt:span style="textWhite">Das Beispiel von einem Arzt</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">in Berlin zeigt,</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub77" style="textCenter" region="bottom" begin="00:05:13.770" end="00:05:15.330">
+        <tt:span style="textWhite">wie das gelingen kann.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub78" style="textCenter" region="bottom" begin="00:05:15.530" end="00:05:17.450">
+        <tt:span style="textWhite">Dazu zeigen wir einen Film.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub79" style="textCenter" region="bottom" begin="00:05:18.890" end="00:05:23.250">
+        <tt:span style="textWhite">Leopold Rupp arbeitet als Arzt</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">in einem Krankenhaus in Berlin.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub80" style="textCenter" region="bottom" begin="00:05:23.610" end="00:05:27.010">
+        <tt:span style="textWhite">Rupp ist kleinwüchsig</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">und braucht einen Rollstuhl.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub81" style="textCenter" region="bottom" begin="00:05:27.090" end="00:05:29.250">
+        <tt:span style="textWhite">Er arbeitet im Notfallzentrum.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub82" style="textCenter" region="bottom" begin="00:05:29.730" end="00:05:31.890">
+        <tt:span style="textWhite">Diese Frau ist neu angekommen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub83" style="textCenter" region="bottom" begin="00:05:31.970" end="00:05:34.530">
+        <tt:span style="textWhite">Rupp fragt, welche Probleme sie hat.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub84" style="textCenter" region="bottom" begin="00:05:35.810" end="00:05:39.370">
+        <tt:span style="textWhite">Rupp hat im Krankenhaus</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">einen besonderen Rollstuhl.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub85" style="textCenter" region="bottom" begin="00:05:39.410" end="00:05:41.690">
+        <tt:span style="textWhite">Er kann nämlich die Höhe ändern.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub86" style="textCenter" region="bottom" begin="00:05:41.930" end="00:05:45.290">
+        <tt:span style="textWhite">Im Krankenhaus</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">erlebt Rupp selten Ablehnung.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub87" style="textCenter" region="bottom" begin="00:05:45.650" end="00:05:49.650">
+        <tt:span style="textWhite">Er sagt: Wenn ich einen Patienten</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">begrüße, dann sage ich:</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub88" style="textCenter" region="bottom" begin="00:05:50.530" end="00:05:54.610">
+        <tt:span style="textWhite">Hallo, ich bin Dr. Leopold Rupp,</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">was kann ich für Sie tun?</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub89" style="textCenter" region="bottom" begin="00:05:55.090" end="00:05:59.810">
+        <tt:span style="textWhite">Die Menschen verstehen dann, es</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">geht um Sie, es geht nicht um mich.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub90" style="textCenter" region="bottom" begin="00:06:02.610" end="00:06:05.970">
+        <tt:span style="textWhite">Als Rupp als Arzt</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">im Krankenhaus angefangen hat,</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub91" style="textCenter" region="bottom" begin="00:06:06.090" end="00:06:08.370">
+        <tt:span style="textWhite">waren einige Kollegen skeptisch.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub92" style="textCenter" region="bottom" begin="00:06:09.010" end="00:06:13.370">
+        <tt:span style="textWhite">Diese Frau sagt: Ich hatte Sorge.</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">Kann er die Arbeit schaffen?</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub93" style="textCenter" region="bottom" begin="00:06:13.610" end="00:06:16.890">
+        <tt:span style="textWhite">Jetzt weiß ich:</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">Der Rollstuhl ist kein Problem.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub94" style="textCenter" region="bottom" begin="00:06:18.050" end="00:06:21.890">
+        <tt:span style="textWhite">Und dieser Mann sagt:</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">Rupp ist sehr beliebt im Krankenhaus.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub95" style="textCenter" region="bottom" begin="00:06:22.010" end="00:06:25.810">
+        <tt:span style="textWhite">Er ist ein guter Arzt,</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">und er ist zu allen freundlich.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub96" style="textCenter" region="bottom" begin="00:06:26.890" end="00:06:30.490">
+        <tt:span style="textWhite">Auf der Straße</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">ist der Rollstuhl oft ein Problem.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub97" style="textCenter" region="bottom" begin="00:06:31.170" end="00:06:33.730">
+        <tt:span style="textWhite">Rupp fährt deshalb</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">mit einem Spezialtaxi</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub98" style="textCenter" region="bottom" begin="00:06:33.770" end="00:06:35.930">
+        <tt:span style="textWhite">zu seinem Lieblingsrestaurant.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub99" style="textCenter" region="bottom" begin="00:06:36.010" end="00:06:38.850">
+        <tt:span style="textWhite">In das Restaurant</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">kommt er leicht rein.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub100" style="textCenter" region="bottom" begin="00:06:40.090" end="00:06:44.090">
+        <tt:span style="textWhite">Rupp sagt: Menschen mit Behinderung</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">werden oft übersehen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub101" style="textCenter" region="bottom" begin="00:06:44.370" end="00:06:47.090">
+        <tt:span style="textWhite">Behinderung</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">gehört aber zum Leben dazu.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub102" style="textCenter" region="bottom" begin="00:06:47.250" end="00:06:49.690">
+        <tt:span style="textWhite">Und wenn die Menschen</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">immer älter werden,</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub103" style="textCenter" region="bottom" begin="00:06:49.690" end="00:06:53.290">
+        <tt:span style="textWhite">dann brauchen zum Beispiel</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">immer mehr Menschen einen Rollstuhl.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub104" style="textCenter" region="bottom" begin="00:06:53.530" end="00:06:54.770">
+        <tt:span style="textWhite">Rupp wünscht sich:</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub105" style="textCenter" region="bottom" begin="00:06:54.810" end="00:06:58.690">
+        <tt:span style="textWhite">Menschen mit Behinderung</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">sollen mehr berücksichtigt werden.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub106" style="textCenter" region="bottom" begin="00:06:58.890" end="00:07:00.610">
+        <tt:span style="textWhite">Dafür setzt er sich ein.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub107" style="textCenter" region="bottom" begin="00:07:02.250" end="00:07:04.610">
+        <tt:span style="textWhite">Und das waren unsere Nachrichten.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub108" style="textCenter" region="bottom" begin="00:07:19.730" end="00:07:21.650">
+        <tt:span style="textWhite">Und jetzt kommt das Wetter.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub109" style="textCenter" region="bottom" begin="00:07:22.050" end="00:07:24.690">
+        <tt:span style="textWhite">Es gibt viel Nebel und dichte Wolken.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub110" style="textCenter" region="bottom" begin="00:07:25.010" end="00:07:27.290">
+        <tt:span style="textWhite">Es bleibt aber meistens trocken.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub111" style="textCenter" region="bottom" begin="00:07:27.490" end="00:07:31.410">
+        <tt:span style="textWhite">In den Bergen unten im Süden</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">scheint teilweise die Sonne.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub112" style="textCenter" region="bottom" begin="00:07:36.130" end="00:07:39.050">
+        <tt:span style="textWhite">Das war die tagesschau</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">in Einfacher Sprache.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub113" style="textCenter" region="bottom" begin="00:07:39.090" end="00:07:42.010">
+        <tt:span style="textWhite">Meldungen</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">und das Video von der Sendung</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub114" style="textCenter" region="bottom" begin="00:07:42.050" end="00:07:44.450">
+        <tt:span style="textWhite">gibt es jetzt auch bei WhatsApp.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub115" style="textCenter" region="bottom" begin="00:07:44.530" end="00:07:48.530">
+        <tt:span style="textWhite">Sie finden den Kanal von</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">der tagesschau in Einfacher Sprache</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub116" style="textCenter" region="bottom" begin="00:07:48.570" end="00:07:50.290">
+        <tt:span style="textWhite">bei tagesschau.de/einfach.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub117" style="textCenter" region="bottom" begin="00:07:50.890" end="00:07:53.050">
+        <tt:span style="textWhite">Tschüss, bis zum nächsten Mal.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub118" style="textCenter" region="bottom" begin="00:07:58.010" end="00:08:00.170">
+        <tt:span style="textBlue">Copyright Untertitel: NDR 2026</tt:span>
+      </tt:p>
+    </tt:div>
+  </tt:body>
+</tt:tt>
