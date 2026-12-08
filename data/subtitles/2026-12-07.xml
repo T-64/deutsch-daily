@@ -1,0 +1,541 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--Profile: EBU-TT-D-Basic-DE-->
+<tt:tt xmlns:tt="http://www.w3.org/ns/ttml" xmlns:ttp="http://www.w3.org/ns/ttml#parameter" xmlns:tts="http://www.w3.org/ns/ttml#styling" xmlns:ebuttm="urn:ebu:tt:metadata" ttp:timeBase="media" ttp:cellResolution="50 30" xml:lang="de-DE">
+  <tt:head>
+    <tt:metadata>
+      <ebuttm:documentMetadata>
+        <ebuttm:documentEbuttVersion>v1.0</ebuttm:documentEbuttVersion>
+      </ebuttm:documentMetadata>
+    </tt:metadata>
+    <tt:styling>
+      <tt:style xml:id="defaultStyle" tts:fontFamily="Verdana,Arial,Tiresias" tts:fontSize="160%" tts:lineHeight="125%" />
+      <tt:style xml:id="textBlack" tts:color="#000000" tts:backgroundColor="#000000c2" />
+      <tt:style xml:id="textRed" tts:color="#FF0000" tts:backgroundColor="#000000c2" />
+      <tt:style xml:id="textGreen" tts:color="#00FF00" tts:backgroundColor="#000000c2" />
+      <tt:style xml:id="textYellow" tts:color="#FFFF00" tts:backgroundColor="#000000c2" />
+      <tt:style xml:id="textBlue" tts:color="#0000FF" tts:backgroundColor="#000000c2" />
+      <tt:style xml:id="textMagenta" tts:color="#FF00FF" tts:backgroundColor="#000000c2" />
+      <tt:style xml:id="textCyan" tts:color="#00FFFF" tts:backgroundColor="#000000c2" />
+      <tt:style xml:id="textWhite" tts:color="#FFFFFF" tts:backgroundColor="#000000c2" />
+      <tt:style xml:id="textCenter" tts:textAlign="center" />
+      <tt:style xml:id="textLeft" tts:textAlign="left" />
+      <tt:style xml:id="textRight" tts:textAlign="right" />
+    </tt:styling>
+    <tt:layout>
+      <tt:region xml:id="top" tts:origin="10% 10%" tts:extent="80% 80%" tts:displayAlign="before" />
+      <tt:region xml:id="bottom" tts:origin="10% 10%" tts:extent="80% 80%" tts:displayAlign="after" />
+    </tt:layout>
+  </tt:head>
+  <tt:body>
+    <tt:div style="defaultStyle">
+      <tt:p xml:id="sub0" style="textCenter" region="bottom" begin="00:00:00.000" end="00:00:01.400">
+        <tt:span style="textWhite">* Gong *</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub1" style="textCenter" region="bottom" begin="00:00:01.680" end="00:00:04.600">
+        <tt:span style="textBlue">Untertitel:</tt:span>
+        <tt:br />
+        <tt:span style="textBlue">Norddeutscher Rundfunk 2026</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub2" style="textCenter" region="bottom" begin="00:00:07.400" end="00:00:10.320">
+        <tt:span style="textWhite">Willkommen</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">zur tagesschau in Einfacher Sprache.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub3" style="textCenter" region="bottom" begin="00:00:10.560" end="00:00:14.000">
+        <tt:span style="textWhite">Ich bin Susanne Holst</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">und das sind unsere Nachrichten:</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub4" style="textCenter" region="bottom" begin="00:00:32.840" end="00:00:35.040">
+        <tt:span style="textWhite">Und nun zur ersten Nachricht:</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub5" style="textCenter" region="bottom" begin="00:00:40.600" end="00:00:42.880">
+        <tt:span style="textWhite">Ein Jugendlicher</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">aus der Stadt Hamburg</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub6" style="textCenter" region="bottom" begin="00:00:43.080" end="00:00:45.520">
+        <tt:span style="textWhite">hat Verbrechen im Internet begangen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub7" style="textCenter" region="bottom" begin="00:00:46.080" end="00:00:48.840">
+        <tt:span style="textWhite">Er hat sich</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">dabei White Tiger genannt.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub8" style="textCenter" region="bottom" begin="00:00:49.720" end="00:00:52.800">
+        <tt:span style="textWhite">Er hat anderen Jugendlichen</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">und Kindern gesagt:</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub9" style="textCenter" region="bottom" begin="00:00:53.360" end="00:00:56.320">
+        <tt:span style="textWhite">Verletze dich selbst oder mach Sex.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub10" style="textCenter" region="bottom" begin="00:00:58.120" end="00:01:01.120">
+        <tt:span style="textWhite">Manche Jugendliche</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">haben das dann gemacht.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub11" style="textCenter" region="bottom" begin="00:01:01.840" end="00:01:05.840">
+        <tt:span style="textWhite">White Tiger hat die Jugendlichen</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">gequält und sie bedroht.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub12" style="textCenter" region="bottom" begin="00:01:07.280" end="00:01:10.840">
+        <tt:span style="textWhite">Ein Junge in den USA</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">hat sich deshalb umgebracht.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub13" style="textCenter" region="bottom" begin="00:01:11.760" end="00:01:15.400">
+        <tt:span style="textWhite">Ein Gericht in Hamburg</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">hat White Tiger jetzt verurteilt.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub14" style="textCenter" region="bottom" begin="00:01:15.560" end="00:01:17.600">
+        <tt:span style="textWhite">Das Gericht ist auf dem Foto.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub15" style="textCenter" region="bottom" begin="00:01:17.960" end="00:01:21.920">
+        <tt:span style="textWhite">White Tiger muss neun Jahre</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">und sechs Monate ins Gefängnis.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub16" style="textCenter" region="bottom" begin="00:01:22.800" end="00:01:26.680">
+        <tt:span style="textWhite">Als er die Verbrechen begangen hat,</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">war er noch Jugendlicher.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub17" style="textCenter" region="bottom" begin="00:01:27.160" end="00:01:30.200">
+        <tt:span style="textWhite">Deshalb bekommt er</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">eine Strafe für Jugendliche.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub18" style="textCenter" region="bottom" begin="00:01:31.560" end="00:01:34.440">
+        <tt:span style="textWhite">Sollten Sie selbst</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">Selbstmordgedanken haben,</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub19" style="textCenter" region="bottom" begin="00:01:34.600" end="00:01:36.840">
+        <tt:span style="textWhite">suchen Sie sich bitte sofort Hilfe.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub20" style="textCenter" region="bottom" begin="00:01:37.000" end="00:01:38.360">
+        <tt:span style="textWhite">Zum Beispiel:</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub21" style="textCenter" region="bottom" begin="00:01:38.480" end="00:01:45.400">
+        <tt:span style="textWhite">Bei der Telefonseelsorge</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">unter der Nummer 800 111 111</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub22" style="textCenter" region="bottom" begin="00:01:47.760" end="00:01:51.320">
+        <tt:span style="textWhite">oder im Internet telefonseelsorge.de.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub23" style="textCenter" region="bottom" begin="00:01:53.800" end="00:01:56.000">
+        <tt:span style="textWhite">Und nun zur nächsten Nachricht:</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub24" style="textCenter" region="bottom" begin="00:01:59.640" end="00:02:03.640">
+        <tt:span style="textWhite">Auf dem Foto ist Sofia,</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">die Hauptstadt von Bulgarien.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub25" style="textCenter" region="bottom" begin="00:02:05.080" end="00:02:08.800">
+        <tt:span style="textWhite">Die Leitungen für Heizung</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">und für Strom dort sind alt.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub26" style="textCenter" region="bottom" begin="00:02:09.280" end="00:02:10.800">
+        <tt:span style="textWhite">Manche sind kaputt.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub27" style="textCenter" region="bottom" begin="00:02:11.280" end="00:02:13.800">
+        <tt:span style="textWhite">Geld fehlt, um sie zu reparieren.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub28" style="textCenter" region="bottom" begin="00:02:14.640" end="00:02:18.120">
+        <tt:span style="textWhite">Jetzt ist es in Sofia kalt</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">und es hat geschneit.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub29" style="textCenter" region="bottom" begin="00:02:18.720" end="00:02:22.600">
+        <tt:span style="textWhite">Manche Leitungen sind</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">unter dem Schnee zusammengebrochen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub30" style="textCenter" region="bottom" begin="00:02:23.080" end="00:02:26.240">
+        <tt:span style="textWhite">Die normalen Heizungen</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">funktionieren oft nicht.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub31" style="textCenter" region="bottom" begin="00:02:26.840" end="00:02:30.440">
+        <tt:span style="textWhite">Viele Menschen benutzen deshalb</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">elektrische Heizungen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub32" style="textCenter" region="bottom" begin="00:02:30.760" end="00:02:32.440">
+        <tt:span style="textWhite">Sie brauchen viel Strom.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub33" style="textCenter" region="bottom" begin="00:02:32.680" end="00:02:35.600">
+        <tt:span style="textWhite">Und deshalb</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">fällt manchmal der Strom aus.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub34" style="textCenter" region="bottom" begin="00:02:36.400" end="00:02:38.000">
+        <tt:span style="textWhite">Dazu kommt ein Film.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub35" style="textCenter" region="bottom" begin="00:02:39.000" end="00:02:42.440">
+        <tt:span style="textWhite">Plamen Tenew</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">will seinen kleinen Sohn baden.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub36" style="textCenter" region="bottom" begin="00:02:43.080" end="00:02:45.160">
+        <tt:span style="textWhite">Er macht das in der Küche.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub37" style="textCenter" region="bottom" begin="00:02:45.560" end="00:02:48.480">
+        <tt:span style="textWhite">Es gibt kein warmes Wasser</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">aus dem Wasserhahn.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub38" style="textCenter" region="bottom" begin="00:02:48.680" end="00:02:51.280">
+        <tt:span style="textWhite">Die normale Heizung</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">funktioniert nicht.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub39" style="textCenter" region="bottom" begin="00:02:51.680" end="00:02:52.840">
+        <tt:span style="textWhite">Er sagt:</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub40" style="textCenter" region="bottom" begin="00:02:52.960" end="00:02:55.400">
+        <tt:span style="textWhite">Die elektrische Heizung läuft immer.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub41" style="textCenter" region="bottom" begin="00:02:55.560" end="00:02:56.960">
+        <tt:span style="textWhite">Das ist teuer.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub42" style="textCenter" region="bottom" begin="00:02:57.280" end="00:03:00.320">
+        <tt:span style="textWhite">Aber die Kinder</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">brauchen ein warmes Zimmer.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub43" style="textCenter" region="bottom" begin="00:03:01.200" end="00:03:03.560">
+        <tt:span style="textWhite">Die Werke für die Heizungen laufen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub44" style="textCenter" region="bottom" begin="00:03:03.880" end="00:03:07.360">
+        <tt:span style="textWhite">Aber die Wärme kommt oft</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">nicht mehr in die Wohnungen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub45" style="textCenter" region="bottom" begin="00:03:07.680" end="00:03:10.520">
+        <tt:span style="textWhite">Die Leitungen</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">haben nämlich viele Löcher.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub46" style="textCenter" region="bottom" begin="00:03:10.880" end="00:03:15.120">
+        <tt:span style="textWhite">Die Firma für die Leitungen</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">hat kaum Geld für die Reparaturen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub47" style="textCenter" region="bottom" begin="00:03:15.760" end="00:03:18.040">
+        <tt:span style="textWhite">Der Bürgermeister von Sofia sagt:</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub48" style="textCenter" region="bottom" begin="00:03:18.640" end="00:03:22.120">
+        <tt:span style="textWhite">Es gibt 1200 Kilometer Leitungen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub49" style="textCenter" region="bottom" begin="00:03:22.720" end="00:03:26.280">
+        <tt:span style="textWhite">Die Firma hat aber</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">nur wenige Kilometer repariert.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub50" style="textCenter" region="bottom" begin="00:03:27.720" end="00:03:31.520">
+        <tt:span style="textWhite">Viele Wohnungen haben keine Wärme</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">und kein warmes Wasser.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub51" style="textCenter" region="bottom" begin="00:03:32.400" end="00:03:35.160">
+        <tt:span style="textWhite">Vor allem im Viertel</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">von der Universität.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub52" style="textCenter" region="bottom" begin="00:03:35.800" end="00:03:38.400">
+        <tt:span style="textWhite">Die Studenten</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">verlassen Sofia deshalb.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub53" style="textCenter" region="bottom" begin="00:03:39.280" end="00:03:40.840">
+        <tt:span style="textWhite">Diese Studentin sagt:</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub54" style="textCenter" region="bottom" begin="00:03:41.040" end="00:03:43.520">
+        <tt:span style="textWhite">Ich habe Halsschmerzen von der Kälte.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub55" style="textCenter" region="bottom" begin="00:03:44.480" end="00:03:46.240">
+        <tt:span style="textWhite">Und diese Studentin sagt:</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub56" style="textCenter" region="bottom" begin="00:03:46.480" end="00:03:50.800">
+        <tt:span style="textWhite">Wenn wir hier bleiben sollen,</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">dann muss das Leben besser werden.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub57" style="textCenter" region="bottom" begin="00:03:53.120" end="00:03:55.200">
+        <tt:span style="textWhite">Jetzt gibt es Streit in Sofia.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub58" style="textCenter" region="bottom" begin="00:03:55.840" end="00:03:59.520">
+        <tt:span style="textWhite">Wer hat Schuld, dass Heizung</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">und warmes Wasser fehlen?</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub59" style="textCenter" region="bottom" begin="00:04:00.320" end="00:04:03.400">
+        <tt:span style="textWhite">Das Militär hilft,</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">die Leitungen zu reparieren.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub60" style="textCenter" region="bottom" begin="00:04:04.400" end="00:04:07.400">
+        <tt:span style="textWhite">Aber manche Wohnungen</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">werden den ganzen Winter</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub61" style="textCenter" region="bottom" begin="00:04:07.960" end="00:04:11.400">
+        <tt:span style="textWhite">keine Heizung</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">und kein warmes Wasser haben.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub62" style="textCenter" region="bottom" begin="00:04:14.000" end="00:04:16.120">
+        <tt:span style="textWhite">Und nun zur nächsten Nachricht:</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub63" style="textCenter" region="bottom" begin="00:04:21.000" end="00:04:23.960">
+        <tt:span style="textWhite">In Schweden gibt es</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">die Organisation SIPRI.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub64" style="textCenter" region="bottom" begin="00:04:24.440" end="00:04:26.960">
+        <tt:span style="textWhite">Sie sammelt Informationen zu Waffen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub65" style="textCenter" region="bottom" begin="00:04:27.400" end="00:04:30.440">
+        <tt:span style="textWhite">Jetzt hat SIPRI</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">einen neuen Bericht gemacht.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub66" style="textCenter" region="bottom" begin="00:04:31.200" end="00:04:34.880">
+        <tt:span style="textWhite">Wie viele Waffen haben die Firmen</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">im letzten Jahr verkauft?</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub67" style="textCenter" region="bottom" begin="00:04:35.520" end="00:04:38.160">
+        <tt:span style="textWhite">Und wie viel Geld</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">haben sie damit verdient?</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub68" style="textCenter" region="bottom" begin="00:04:38.600" end="00:04:39.760">
+        <tt:span style="textWhite">SIPRI sagt:</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub69" style="textCenter" region="bottom" begin="00:04:39.960" end="00:04:41.200">
+        <tt:span style="textWhite">Firmen in den USA</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub70" style="textCenter" region="bottom" begin="00:04:41.320" end="00:04:44.280">
+        <tt:span style="textWhite">haben am meisten Geld</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">mit Waffen verdient.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub71" style="textCenter" region="bottom" begin="00:04:44.840" end="00:04:48.160">
+        <tt:span style="textWhite">Und auch deutsche Firmen</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">haben viele Waffen verkauft,</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub72" style="textCenter" region="bottom" begin="00:04:48.320" end="00:04:49.760">
+        <tt:span style="textWhite">wie die auf dem Foto.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub73" style="textCenter" region="bottom" begin="00:04:50.080" end="00:04:54.720">
+        <tt:span style="textWhite">Die größten Firmen in der Welt</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">haben zusammen 700 Milliarden Euro</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub74" style="textCenter" region="bottom" begin="00:04:55.000" end="00:04:56.320">
+        <tt:span style="textWhite">mit Waffen verdient.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub75" style="textCenter" region="bottom" begin="00:04:58.880" end="00:05:01.000">
+        <tt:span style="textWhite">Und nun zur nächsten Nachricht:</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub76" style="textCenter" region="bottom" begin="00:05:08.360" end="00:05:13.360">
+        <tt:span style="textWhite">Am 7. Dezember 1941 hat Japan</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">das Militär von den USA angegriffen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub77" style="textCenter" region="bottom" begin="00:05:15.760" end="00:05:18.200">
+        <tt:span style="textWhite">Das war in Hawaii, in Pearl Harbor.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub78" style="textCenter" region="bottom" begin="00:05:18.640" end="00:05:20.120">
+        <tt:span style="textWhite">Davon ist das Foto.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub79" style="textCenter" region="bottom" begin="00:05:20.960" end="00:05:25.000">
+        <tt:span style="textWhite">Japan hat damals</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">2400 Soldaten von den USA getötet</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub80" style="textCenter" region="bottom" begin="00:05:25.840" end="00:05:28.920">
+        <tt:span style="textWhite">und Schiffe und Flugzeuge</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">vom Militär zerstört.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub81" style="textCenter" region="bottom" begin="00:05:29.600" end="00:05:32.200">
+        <tt:span style="textWhite">Einen Tag</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">später haben die USA gesagt:</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub82" style="textCenter" region="bottom" begin="00:05:32.720" end="00:05:35.200">
+        <tt:span style="textWhite">Wir sind jetzt im Krieg mit Japan.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub83" style="textCenter" region="bottom" begin="00:05:35.680" end="00:05:37.720">
+        <tt:span style="textWhite">Dazu zeigen wir einen Film.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub84" style="textCenter" region="bottom" begin="00:05:38.400" end="00:05:42.280">
+        <tt:span style="textWhite">Der Sonnenaufgang auf Hawaii</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">ist besonders schön.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub85" style="textCenter" region="bottom" begin="00:05:43.360" end="00:05:45.800">
+        <tt:span style="textWhite">Das war vor 85 Jahren auch so.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub86" style="textCenter" region="bottom" begin="00:05:46.440" end="00:05:49.760">
+        <tt:span style="textWhite">Manche Menschen</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">erinnern sich noch an den Angriff.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub87" style="textCenter" region="bottom" begin="00:05:50.720" end="00:05:53.440">
+        <tt:span style="textWhite">Ken Schubring ist 104 Jahre alt.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub88" style="textCenter" region="bottom" begin="00:05:54.040" end="00:05:55.240">
+        <tt:span style="textWhite">Er sagt:</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub89" style="textCenter" region="bottom" begin="00:05:55.400" end="00:05:57.680">
+        <tt:span style="textWhite">Es gab eine große Explosion.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub90" style="textCenter" region="bottom" begin="00:05:58.040" end="00:05:59.960">
+        <tt:span style="textWhite">Ich bin nach draußen gerannt.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub91" style="textCenter" region="bottom" begin="00:06:00.120" end="00:06:02.560">
+        <tt:span style="textWhite">Am Himmel waren viele Flugzeuge.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub92" style="textCenter" region="bottom" begin="00:06:02.920" end="00:06:06.720">
+        <tt:span style="textWhite">Ich wusste, jetzt sind auch die USA</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">im Zweiten Weltkrieg.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub93" style="textCenter" region="bottom" begin="00:06:07.920" end="00:06:10.760">
+        <tt:span style="textWhite">Er war damals Soldat</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">und 19 Jahre alt.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub94" style="textCenter" region="bottom" begin="00:06:11.920" end="00:06:14.440">
+        <tt:span style="textWhite">Japan hat viele Schiffe versenkt,</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub95" style="textCenter" region="bottom" begin="00:06:14.920" end="00:06:18.680">
+        <tt:span style="textWhite">viele Menschen getötet</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">und viele Menschen verletzt.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub96" style="textCenter" region="bottom" begin="00:06:19.720" end="00:06:24.640">
+        <tt:span style="textWhite">Damals hat der Präsident von den USA,</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">Franklin D. Roosevelt, gesagt:</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub97" style="textCenter" region="bottom" begin="00:06:25.440" end="00:06:28.600">
+        <tt:span style="textWhite">Die USA</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">sind jetzt im Krieg mit Japan.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub98" style="textCenter" region="bottom" begin="00:06:29.680" end="00:06:33.760">
+        <tt:span style="textWhite">Damit waren auch die USA und Japan</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">im Zweiten Weltkrieg.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub99" style="textCenter" region="bottom" begin="00:06:35.040" end="00:06:38.160">
+        <tt:span style="textWhite">Vorher war der Krieg</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">vor allem in Europa.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub100" style="textCenter" region="bottom" begin="00:06:39.640" end="00:06:44.280">
+        <tt:span style="textWhite">Jetzt gibt es in Pearl Harbor</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">auch ein Denkmal und einen Friedhof.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub101" style="textCenter" region="bottom" begin="00:06:46.040" end="00:06:49.360">
+        <tt:span style="textWhite">Es gibt auch Reste</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">von den versenkten Schiffen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub102" style="textCenter" region="bottom" begin="00:06:50.160" end="00:06:54.720">
+        <tt:span style="textWhite">Mehr als eine Million Menschen</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">besuchen Pearl Harbor jedes Jahr.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub103" style="textCenter" region="bottom" begin="00:06:56.760" end="00:06:59.120">
+        <tt:span style="textWhite">Dieser Experte für Geschichte sagt:</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub104" style="textCenter" region="bottom" begin="00:06:59.400" end="00:07:02.920">
+        <tt:span style="textWhite">Japan ist jetzt</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">ein wichtiger Freund von den USA.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub105" style="textCenter" region="bottom" begin="00:07:03.560" end="00:07:06.240">
+        <tt:span style="textWhite">Es darf nie wieder einen Krieg geben.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub106" style="textCenter" region="bottom" begin="00:07:07.040" end="00:07:09.040">
+        <tt:span style="textWhite">Pearl Harbor ist ein Beweis.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub107" style="textCenter" region="bottom" begin="00:07:09.880" end="00:07:12.560">
+        <tt:span style="textWhite">Aus Feinden können Freunde werden.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub108" style="textCenter" region="bottom" begin="00:07:16.760" end="00:07:18.960">
+        <tt:span style="textWhite">Und das waren unsere Nachrichten.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub109" style="textCenter" region="bottom" begin="00:07:36.520" end="00:07:38.240">
+        <tt:span style="textWhite">Jetzt kommt das Wetter.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub110" style="textCenter" region="bottom" begin="00:07:38.680" end="00:07:41.920">
+        <tt:span style="textWhite">Es gibt fast überall</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">Wolken und wenig Regen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub111" style="textCenter" region="bottom" begin="00:07:42.720" end="00:07:45.560">
+        <tt:span style="textWhite">Achtung, rechts im Osten,</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">in den Bergen,</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub112" style="textCenter" region="bottom" begin="00:07:45.920" end="00:07:48.800">
+        <tt:span style="textWhite">friert es und</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">es ist glatt auf den Straßen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub113" style="textCenter" region="bottom" begin="00:07:49.320" end="00:07:51.640">
+        <tt:span style="textWhite">Oben im Norden bleibt es trocken.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub114" style="textCenter" region="bottom" begin="00:07:52.000" end="00:07:53.840">
+        <tt:span style="textWhite">Unten im Süden schneit es.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub115" style="textCenter" region="bottom" begin="00:07:54.280" end="00:07:57.040">
+        <tt:span style="textWhite">Es werden minus 4 bis plus 9 Grad.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub116" style="textCenter" region="bottom" begin="00:07:58.840" end="00:08:01.640">
+        <tt:span style="textWhite">Das war die tagesschau</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">in Einfacher Sprache.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub117" style="textCenter" region="bottom" begin="00:08:01.800" end="00:08:04.280">
+        <tt:span style="textWhite">Meldungen und das Video</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">von der Sendung</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub118" style="textCenter" region="bottom" begin="00:08:04.400" end="00:08:06.480">
+        <tt:span style="textWhite">gibt es jetzt auch bei WhatsApp.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub119" style="textCenter" region="bottom" begin="00:08:06.600" end="00:08:09.080">
+        <tt:span style="textWhite">Sie finden den Kanal</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">von der tagesschau</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub120" style="textCenter" region="bottom" begin="00:08:09.200" end="00:08:12.280">
+        <tt:span style="textWhite">in Einfacher Sprache</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">bei tagesschau.de einfach.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub121" style="textCenter" region="bottom" begin="00:08:12.640" end="00:08:14.720">
+        <tt:span style="textWhite">Tschüss, bis zum nächsten Mal.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub122" style="textCenter" region="bottom" begin="00:08:19.720" end="00:08:21.840">
+        <tt:span style="textBlue">Copyright Untertitel: NDR 2026</tt:span>
+      </tt:p>
+    </tt:div>
+  </tt:body>
+</tt:tt>
