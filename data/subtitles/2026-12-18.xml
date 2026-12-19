@@ -1,0 +1,466 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--Profile: EBU-TT-D-Basic-DE-->
+<tt:tt xmlns:tt="http://www.w3.org/ns/ttml" xmlns:ttp="http://www.w3.org/ns/ttml#parameter" xmlns:tts="http://www.w3.org/ns/ttml#styling" xmlns:ebuttm="urn:ebu:tt:metadata" ttp:timeBase="media" ttp:cellResolution="50 30" xml:lang="de-DE">
+  <tt:head>
+    <tt:metadata>
+      <ebuttm:documentMetadata>
+        <ebuttm:documentEbuttVersion>v1.0</ebuttm:documentEbuttVersion>
+      </ebuttm:documentMetadata>
+    </tt:metadata>
+    <tt:styling>
+      <tt:style xml:id="defaultStyle" tts:fontFamily="Verdana,Arial,Tiresias" tts:fontSize="160%" tts:lineHeight="125%" />
+      <tt:style xml:id="textBlack" tts:color="#000000" tts:backgroundColor="#000000c2" />
+      <tt:style xml:id="textRed" tts:color="#FF0000" tts:backgroundColor="#000000c2" />
+      <tt:style xml:id="textGreen" tts:color="#00FF00" tts:backgroundColor="#000000c2" />
+      <tt:style xml:id="textYellow" tts:color="#FFFF00" tts:backgroundColor="#000000c2" />
+      <tt:style xml:id="textBlue" tts:color="#0000FF" tts:backgroundColor="#000000c2" />
+      <tt:style xml:id="textMagenta" tts:color="#FF00FF" tts:backgroundColor="#000000c2" />
+      <tt:style xml:id="textCyan" tts:color="#00FFFF" tts:backgroundColor="#000000c2" />
+      <tt:style xml:id="textWhite" tts:color="#FFFFFF" tts:backgroundColor="#000000c2" />
+      <tt:style xml:id="textCenter" tts:textAlign="center" />
+      <tt:style xml:id="textLeft" tts:textAlign="left" />
+      <tt:style xml:id="textRight" tts:textAlign="right" />
+    </tt:styling>
+    <tt:layout>
+      <tt:region xml:id="top" tts:origin="10% 10%" tts:extent="80% 80%" tts:displayAlign="before" />
+      <tt:region xml:id="bottom" tts:origin="10% 10%" tts:extent="80% 80%" tts:displayAlign="after" />
+    </tt:layout>
+  </tt:head>
+  <tt:body>
+    <tt:div style="defaultStyle">
+      <tt:p xml:id="sub0" style="textCenter" region="bottom" begin="00:00:00.000" end="00:00:01.000">
+        <tt:span style="textWhite">* Gong *</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub1" style="textCenter" region="bottom" begin="00:00:07.760" end="00:00:10.920">
+        <tt:span style="textWhite">Willkommen zur tagesschau</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">in Einfacher Sprache.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub2" style="textCenter" region="bottom" begin="00:00:11.080" end="00:00:14.760">
+        <tt:span style="textWhite">Ich bin Susanne Stichler</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">und das sind unsere Nachrichten:</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub3" style="textCenter" region="bottom" begin="00:00:29.960" end="00:00:32.040">
+        <tt:span style="textWhite">Und nun zur ersten Nachricht.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub4" style="textCenter" region="bottom" begin="00:00:37.200" end="00:00:41.840">
+        <tt:span style="textWhite">AfD ist das kurze Wort</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">für Alternative für Deutschland.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub5" style="textCenter" region="bottom" begin="00:00:42.840" end="00:00:47.440">
+        <tt:span style="textWhite">Die AfD ist eine Partei</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">mit politisch rechten Meinungen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub6" style="textCenter" region="bottom" begin="00:00:48.360" end="00:00:50.280">
+        <tt:span style="textWhite">Der Verfassungsschutz sagt,</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub7" style="textCenter" region="bottom" begin="00:00:50.320" end="00:00:54.680">
+        <tt:span style="textWhite">in einigen Bundesländern</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">ist die AfD sogar rechtsextrem.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub8" style="textCenter" region="bottom" begin="00:00:55.320" end="00:01:00.960">
+        <tt:span style="textWhite">Rechtsextreme sagen z.B.: Ausländer</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">sind weniger wert als Deutsche.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub9" style="textCenter" region="bottom" begin="00:01:01.760" end="00:01:04.200">
+        <tt:span style="textWhite">Rechtsextreme sagen manchmal auch,</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub10" style="textCenter" region="bottom" begin="00:01:04.320" end="00:01:07.320">
+        <tt:span style="textWhite">Menschen mit Behinderung</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">sind weniger wert.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub11" style="textCenter" region="bottom" begin="00:01:08.360" end="00:01:11.720">
+        <tt:span style="textWhite">Der Verfassungsschutz</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">ist eine wichtige Behörde.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub12" style="textCenter" region="bottom" begin="00:01:12.000" end="00:01:15.400">
+        <tt:span style="textWhite">Er beobachtet die Feinde</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">von der Verfassung.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub13" style="textCenter" region="bottom" begin="00:01:15.560" end="00:01:19.400">
+        <tt:span style="textWhite">In der Verfassung sind</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">wichtige Regeln für die Menschen</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub14" style="textCenter" region="bottom" begin="00:01:19.520" end="00:01:21.680">
+        <tt:span style="textWhite">in Deutschland aufgeschrieben.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub15" style="textCenter" region="bottom" begin="00:01:23.040" end="00:01:27.360">
+        <tt:span style="textWhite">Einige Bundesländer</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">wollen die AfD jetzt überprüfen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub16" style="textCenter" region="bottom" begin="00:01:28.040" end="00:01:29.160">
+        <tt:span style="textWhite">Sie sagen:</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub17" style="textCenter" region="bottom" begin="00:01:29.600" end="00:01:33.880">
+        <tt:span style="textWhite">Wenn die AfD in einigen Bundesländern</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">rechtsextrem ist,</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub18" style="textCenter" region="bottom" begin="00:01:34.720" end="00:01:37.920">
+        <tt:span style="textWhite">dann ist das gefährlich</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">für unsere Verfassung.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub19" style="textCenter" region="bottom" begin="00:01:38.400" end="00:01:43.280">
+        <tt:span style="textWhite">Deshalb wollen wir prüfen: Können wir</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">die AfD vielleicht verbieten?</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub20" style="textCenter" region="bottom" begin="00:01:44.680" end="00:01:48.960">
+        <tt:span style="textWhite">Im Bundesrat haben die Bundesländer</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">jetzt darüber abgestimmt.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub21" style="textCenter" region="bottom" begin="00:01:49.800" end="00:01:52.600">
+        <tt:span style="textWhite">Die Mehrheit</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">von den Bundesländern sagt:</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub22" style="textCenter" region="bottom" begin="00:01:53.000" end="00:01:56.720">
+        <tt:span style="textWhite">Wir wollen ein Verbot</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">von der AfD prüfen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub23" style="textCenter" region="bottom" begin="00:01:57.360" end="00:01:59.720">
+        <tt:span style="textWhite">Dazu zeigen wir jetzt einen Film.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub24" style="textCenter" region="bottom" begin="00:02:01.400" end="00:02:05.120">
+        <tt:span style="textWhite">Im Bundesrat sitzen die Chefs</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">von den Bundesländern.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub25" style="textCenter" region="bottom" begin="00:02:06.360" end="00:02:10.720">
+        <tt:span style="textWhite">Sie treffen sich regelmäßig</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">und sprechen über wichtige Themen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub26" style="textCenter" region="bottom" begin="00:02:11.400" end="00:02:15.400">
+        <tt:span style="textWhite">Heute hat der Bundesrat</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">sehr lange über die Prüfung</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub27" style="textCenter" region="bottom" begin="00:02:15.440" end="00:02:18.560">
+        <tt:span style="textWhite">von einem Verbot</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">von der AfD gesprochen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub28" style="textCenter" region="bottom" begin="00:02:21.440" end="00:02:23.880">
+        <tt:span style="textWhite">Dieser Politiker von der SPD sagt:</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub29" style="textCenter" region="bottom" begin="00:02:25.440" end="00:02:29.000">
+        <tt:span style="textWhite">Wenn eine Partei gefährlich</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">für die Verfassung ist,</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub30" style="textCenter" region="bottom" begin="00:02:29.200" end="00:02:31.120">
+        <tt:span style="textWhite">dann müssen wir das prüfen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub31" style="textCenter" region="bottom" begin="00:02:32.360" end="00:02:37.720">
+        <tt:span style="textWhite">Und deshalb müssen wir auch</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">ein Verbot von der AfD prüfen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub32" style="textCenter" region="bottom" begin="00:02:39.680" end="00:02:42.000">
+        <tt:span style="textWhite">Das finden auch andere Parteien.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub33" style="textCenter" region="bottom" begin="00:02:44.000" end="00:02:46.440">
+        <tt:span style="textWhite">Dieser Politiker von der CDU sagt:</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub34" style="textCenter" region="bottom" begin="00:02:48.000" end="00:02:51.760">
+        <tt:span style="textWhite">Diese Prüfung</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">ist nicht gegen die Wähler.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub35" style="textCenter" region="bottom" begin="00:02:53.320" end="00:02:56.480">
+        <tt:span style="textWhite">Diese Prüfung</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">soll nur die Frage beantworten:</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub36" style="textCenter" region="bottom" begin="00:02:57.520" end="00:03:03.120">
+        <tt:span style="textWhite">Ist die Partei AfD gegen unsere</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">Verfassung und unser Grundgesetz?</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub37" style="textCenter" region="bottom" begin="00:03:05.640" end="00:03:08.280">
+        <tt:span style="textWhite">Dieser Politiker von den Grünen sagt:</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub38" style="textCenter" region="bottom" begin="00:03:09.040" end="00:03:14.480">
+        <tt:span style="textWhite">Viele Aussagen von der AfD sind</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">eindeutig gegen unsere Verfassung.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub39" style="textCenter" region="bottom" begin="00:03:15.400" end="00:03:17.480">
+        <tt:span style="textWhite">Wir müssen ein Verbot prüfen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub40" style="textCenter" region="bottom" begin="00:03:18.160" end="00:03:24.360">
+        <tt:span style="textWhite">Aber wir müssen auch bessere Politik</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">machen und Probleme im Land lösen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub41" style="textCenter" region="bottom" begin="00:03:25.720" end="00:03:29.240">
+        <tt:span style="textWhite">Und wir müssen die Wähler</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">von der AfD überzeugen,</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub42" style="textCenter" region="bottom" begin="00:03:29.760" end="00:03:31.880">
+        <tt:span style="textWhite">andere Parteien zu wählen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub43" style="textCenter" region="bottom" begin="00:03:33.720" end="00:03:36.080">
+        <tt:span style="textWhite">Dieser Politiker ist von der AfD.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub44" style="textCenter" region="bottom" begin="00:03:37.560" end="00:03:41.320">
+        <tt:span style="textWhite">Er sagt:</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">Viele Menschen wählen die AfD.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub45" style="textCenter" region="bottom" begin="00:03:42.280" end="00:03:45.840">
+        <tt:span style="textWhite">Sie wollen nämlich</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">eine Veränderung in der Politik.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub46" style="textCenter" region="bottom" begin="00:03:46.480" end="00:03:48.880">
+        <tt:span style="textWhite">Die AfD ist für die Demokratie.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub47" style="textCenter" region="bottom" begin="00:03:50.200" end="00:03:55.000">
+        <tt:span style="textWhite">Und wir sind gegen eine Prüfung</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">von einem Verbot von unserer Partei.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub48" style="textCenter" region="bottom" begin="00:03:57.320" end="00:03:59.880">
+        <tt:span style="textWhite">Am Ende stimmen die Bundesländer ab.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub49" style="textCenter" region="bottom" begin="00:04:01.240" end="00:04:05.720">
+        <tt:span style="textWhite">Die Mehrheit will eine Prüfung</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">für ein Verbot von der AfD.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub50" style="textCenter" region="bottom" begin="00:04:07.880" end="00:04:12.080">
+        <tt:span style="textWhite">Dafür soll jetzt eine Gruppe</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">von Politikern gebildet werden.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub51" style="textCenter" region="bottom" begin="00:04:13.080" end="00:04:14.720">
+        <tt:span style="textWhite">Die Gruppe schaut dann:</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub52" style="textCenter" region="bottom" begin="00:04:15.240" end="00:04:17.880">
+        <tt:span style="textWhite">Kann man die AfD</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">vielleicht verbieten?</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub53" style="textCenter" region="bottom" begin="00:04:20.280" end="00:04:22.640">
+        <tt:span style="textWhite">Um eine Entscheidung im Bundesrat</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub54" style="textCenter" region="bottom" begin="00:04:22.760" end="00:04:25.480">
+        <tt:span style="textWhite">geht es auch</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">in der nächsten Nachricht.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub55" style="textCenter" region="bottom" begin="00:04:29.640" end="00:04:31.840">
+        <tt:span style="textWhite">Sprit ist im Moment sehr teuer.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub56" style="textCenter" region="bottom" begin="00:04:32.120" end="00:04:34.920">
+        <tt:span style="textWhite">Die Regierung</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">will etwas dagegen machen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub57" style="textCenter" region="bottom" begin="00:04:35.800" end="00:04:39.360">
+        <tt:span style="textWhite">Sie hat deshalb</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">einen Spritpreisdeckel beschlossen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub58" style="textCenter" region="bottom" begin="00:04:39.560" end="00:04:42.120">
+        <tt:span style="textWhite">Das heißt,</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">die Regierung kann sagen,</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub59" style="textCenter" region="bottom" begin="00:04:42.600" end="00:04:46.200">
+        <tt:span style="textWhite">wie teuer Benzin und Diesel</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">höchstens sein dürfen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub60" style="textCenter" region="bottom" begin="00:04:47.280" end="00:04:49.000">
+        <tt:span style="textWhite">Und das funktioniert so:</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub61" style="textCenter" region="bottom" begin="00:04:49.160" end="00:04:52.760">
+        <tt:span style="textWhite">Einmal am Tag bestimmen Experten</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">von der Regierung</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub62" style="textCenter" region="bottom" begin="00:04:52.800" end="00:04:55.600">
+        <tt:span style="textWhite">einen Preis für Diesel und Benzin.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub63" style="textCenter" region="bottom" begin="00:04:56.440" end="00:05:01.760">
+        <tt:span style="textWhite">Dieser Preis gilt dann als Grenze</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">für alle Tankstellen in Deutschland.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub64" style="textCenter" region="bottom" begin="00:05:02.840" end="00:05:06.760">
+        <tt:span style="textWhite">Teurer dürfen die Tankstellen</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">den Sprit nicht verkaufen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub65" style="textCenter" region="bottom" begin="00:05:07.680" end="00:05:11.960">
+        <tt:span style="textWhite">Jetzt hat der Bundesrat</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">über den Spritpreisdeckel abgestimmt.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub66" style="textCenter" region="bottom" begin="00:05:12.000" end="00:05:15.080">
+        <tt:span style="textWhite">Die Mehrheit hat Ja dazu gesagt.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub67" style="textCenter" region="bottom" begin="00:05:15.120" end="00:05:18.960">
+        <tt:span style="textWhite">Das heißt,</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">der Spritpreisdeckel kann kommen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub68" style="textCenter" region="bottom" begin="00:05:19.560" end="00:05:20.960">
+        <tt:span style="textWhite">Die Regierung sagt,</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub69" style="textCenter" region="bottom" begin="00:05:21.240" end="00:05:25.920">
+        <tt:span style="textWhite">der Spritpreisdeckel ist nächstes</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">Jahr ab dem 6. Januar gültig.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub70" style="textCenter" region="bottom" begin="00:05:27.200" end="00:05:29.400">
+        <tt:span style="textWhite">Und nun zur nächsten Nachricht.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub71" style="textCenter" region="bottom" begin="00:05:33.720" end="00:05:36.840">
+        <tt:span style="textWhite">Peru ist ein Land in Südamerika.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub72" style="textCenter" region="bottom" begin="00:05:37.440" end="00:05:41.000">
+        <tt:span style="textWhite">In Peru hat es jetzt</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">ein schlimmes Unglück gegeben.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub73" style="textCenter" region="bottom" begin="00:05:41.240" end="00:05:45.080">
+        <tt:span style="textWhite">Dort sind mehrere Menschen</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">bei einem Erdrutsch gestorben.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub74" style="textCenter" region="bottom" begin="00:05:45.120" end="00:05:49.880">
+        <tt:span style="textWhite">Einen Erdrutsch gibt es z.B.,</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">wenn es viel geregnet hat.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub75" style="textCenter" region="bottom" begin="00:05:50.280" end="00:05:53.000">
+        <tt:span style="textWhite">Dann ist die Erde</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">ganz nass und schwer.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub76" style="textCenter" region="bottom" begin="00:05:53.360" end="00:05:56.440">
+        <tt:span style="textWhite">Die nasse Erde rutscht dann</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">den Berg runter.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub77" style="textCenter" region="bottom" begin="00:05:56.960" end="00:06:00.120">
+        <tt:span style="textWhite">Z.B. in ein Dorf oder eine Stadt.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub78" style="textCenter" region="bottom" begin="00:06:00.920" end="00:06:05.120">
+        <tt:span style="textWhite">Zu dem Erdrutsch in Peru</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">zeigen wir jetzt einen kurzen Film.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub79" style="textCenter" region="bottom" begin="00:06:06.480" end="00:06:09.320">
+        <tt:span style="textWhite">Der Erdrutsch</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">war in den Bergen von Peru.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub80" style="textCenter" region="bottom" begin="00:06:10.600" end="00:06:15.360">
+        <tt:span style="textWhite">Eine Lawine aus Schlamm</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">hat viele Häuser kaputt gemacht.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub81" style="textCenter" region="bottom" begin="00:06:16.560" end="00:06:18.760">
+        <tt:span style="textWhite">Viele Menschen sind gestorben.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub82" style="textCenter" region="bottom" begin="00:06:20.080" end="00:06:22.520">
+        <tt:span style="textWhite">Die Helfer suchen nach Vermissten.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub83" style="textCenter" region="bottom" begin="00:06:23.720" end="00:06:27.880">
+        <tt:span style="textWhite">Sie graben mit Spaten</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">und mit den Händen in der Erde.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub84" style="textCenter" region="bottom" begin="00:06:29.560" end="00:06:32.200">
+        <tt:span style="textWhite">Die Helfer</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">können nur tagsüber suchen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub85" style="textCenter" region="bottom" begin="00:06:33.240" end="00:06:37.080">
+        <tt:span style="textWhite">In der Nacht gibt es nämlich</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">kein Strom und kein Licht.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub86" style="textCenter" region="bottom" begin="00:06:38.880" end="00:06:43.800">
+        <tt:span style="textWhite">Die Regierung von Peru sagt:</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">Die Gefahr ist noch nicht vorbei.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub87" style="textCenter" region="bottom" begin="00:06:44.840" end="00:06:48.000">
+        <tt:span style="textWhite">Es kommt vielleicht noch</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">ein neuer Erdrutsch.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub88" style="textCenter" region="bottom" begin="00:06:49.480" end="00:06:51.560">
+        <tt:span style="textWhite">Das waren unsere Nachrichten.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub89" style="textCenter" region="bottom" begin="00:07:05.960" end="00:07:07.880">
+        <tt:span style="textWhite">Und jetzt kommt das Wetter.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub90" style="textCenter" region="bottom" begin="00:07:08.680" end="00:07:11.480">
+        <tt:span style="textWhite">Links im Westen</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">gibt es ab und zu Regen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub91" style="textCenter" region="bottom" begin="00:07:12.200" end="00:07:16.560">
+        <tt:span style="textWhite">Rechts im Osten und unten im Süden</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">scheint auch mal die Sonne.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub92" style="textCenter" region="bottom" begin="00:07:17.200" end="00:07:18.920">
+        <tt:span style="textWhite">Es werden 1 bis 13 Grad.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub93" style="textCenter" region="bottom" begin="00:07:20.880" end="00:07:24.200">
+        <tt:span style="textWhite">Das war die tagesschau</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">in Einfacher Sprache.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub94" style="textCenter" region="bottom" begin="00:07:24.520" end="00:07:30.120">
+        <tt:span style="textWhite">Die Sendung gibt es bis zum 23.</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">Dezember hier bei tagesschau24.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub95" style="textCenter" region="bottom" begin="00:07:30.920" end="00:07:34.880">
+        <tt:span style="textWhite">Ab dem 11. Januar</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">kommt sie bei dem Sender Phoenix.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub96" style="textCenter" region="bottom" begin="00:07:34.920" end="00:07:39.200">
+        <tt:span style="textWhite">Und Sie finden die Sendung</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">bei WhatsApp und YouTube</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub97" style="textCenter" region="bottom" begin="00:07:39.240" end="00:07:43.840">
+        <tt:span style="textWhite">auf tagesschau.de</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">und in der ARD Mediathek.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub98" style="textCenter" region="bottom" begin="00:07:44.080" end="00:07:46.440">
+        <tt:span style="textWhite">Tschüss und bis zum nächsten Mal.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub99" style="textCenter" region="bottom" begin="00:07:53.320" end="00:07:55.480">
+        <tt:span style="textBlue">Copyright Untertitel: NDR 2026</tt:span>
+      </tt:p>
+    </tt:div>
+  </tt:body>
+</tt:tt>
