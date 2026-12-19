@@ -225,6 +225,22 @@ class ReadingUpdateTests(unittest.TestCase):
             editions = updates.discover(SOURCE, date(2026, 10, 27), date(2026, 11, 3), failures, today=date(2026, 11, 3))
         self.assertEqual((editions, failures), ([], []))
 
+    def test_previous_episodes_subtitles_on_a_new_page_are_pending_not_a_failure(self):
+        index_html = b'<a href="/x/tse-2.html">Do</a>'
+        fields = {'date': '2026-12-18', 'subtitle_url': 'https://www.tagesschau.de/x.xml', 'synopsis': 'Bundesrat Spritpreisdeckel', 'episode_id': 'tse-2'}
+        old_xml = b'<tt>yesterday</tt>'
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'data/subtitles').mkdir(parents=True)
+            (root / 'data/subtitles/2026-12-17.xml').write_bytes(old_xml)
+            failures = []
+            with patch.object(updates, 'ROOT', root), \
+                    patch.object(updates, 'source_bytes', side_effect=lambda url, source, listing=False: index_html if listing else (old_xml if url.endswith('.xml') else b'page')), \
+                    patch.object(updates, 'parse_fields', return_value=dict(fields)), \
+                    patch.object(updates, 'ebu_to_cues', return_value=[{'text': 'Mieten'}] * 8):
+                editions = updates.discover(SOURCE, date(2026, 12, 12), date(2026, 12, 18), failures, today=date(2026, 12, 19))
+        self.assertEqual((editions, failures), ([], []))
+
     def test_broken_source_fails_the_morning_after_then_is_only_reported(self):
         index_html = b'<a href="/x/tse-1.html">Fr</a>'
         fields = {'date': '2026-11-20', 'subtitle_url': 'https://www.tagesschau.de/x.xml', 'synopsis': 'Wahl', 'episode_id': 'tse-1'}

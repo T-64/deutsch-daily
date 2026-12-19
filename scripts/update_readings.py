@@ -122,6 +122,35 @@ def is_stale(label: str, today: date) -> bool:
         return False
 
 
+class SourceNotReady(ValueError):
+    """tagesschau has not finished publishing this edition yet; check again on a later run."""
+
+
+def subtitle_words(xml: bytes) -> str:
+    """The words of a subtitle file with markup, timing and layout stripped."""
+    text = re.sub(r"<[^>]*>", " ", xml.decode("utf-8", "replace"))
+    return " ".join(text.split())
+
+
+def reused_subtitles_of(day: date, xml: bytes, n: int = 7) -> str | None:
+    """Date of a stored episode whose official subtitles are the ones now attached to `day`.
+
+    Right after a broadcast, tagesschau's new episode page often still links the previous
+    episode's subtitle file and swaps in the right one hours later (seen 2026-12-11, -17, -18).
+    That is the source lagging, not a broken day, so it is reported as pending."""
+    digest, words = hashlib.sha256(xml).hexdigest(), subtitle_words(xml)
+    paths = [p for p in sorted((ROOT / "data/subtitles").glob("????-??-??.xml"), reverse=True)
+             if p.stem != day.isoformat()][:n]
+    for path in paths:
+        try:
+            raw = path.read_bytes()
+        except OSError:
+            continue
+        if hashlib.sha256(raw).hexdigest() == digest or (words and subtitle_words(raw) == words):
+            return path.stem
+    return None
+
+
 def stored_texts(day: date, n: int = 7) -> list[str]:
     """German text of the latest `n` stored episodes other than `day`."""
     texts = []
@@ -144,7 +173,8 @@ def discover(source: dict, since: date, until: date, failures: list[tuple[str, s
     """Verified editions in range; per-day problems go to `failures` instead of aborting.
 
     Today's edition may simply not be out yet (the evening runs poll for it), so a problem with
-    `today` is reported as pending rather than as a failure. A source problem with yesterday's
+    `today` is reported as pending rather than as a failure, and so is an edition whose page still
+    carries the previous episode's subtitles (the source lags). A source problem with yesterday's
     edition fails the run (the 08:00 deadline); one that persists for older days is only reported
     as unavailable, so a single broken upstream file doesn't turn every run red for a week.
     """
@@ -186,6 +216,9 @@ def discover(source: dict, since: date, until: date, failures: list[tuple[str, s
             cues = ebu_to_cues(xml)
             if len(cues) < 8:
                 raise ValueError(f"official text is incomplete ({len(cues)} lines)")
+            reused = reused_subtitles_of(day, xml)
+            if reused:
+                raise SourceNotReady(f"tagesschau still links the subtitles of {reused} to this episode")
             others = stored_texts(day)
             if not transcript_matches_synopsis(cues, fields["synopsis"], others):
                 score = synopsis_score(cues_text(cues), fields["synopsis"])
@@ -195,7 +228,7 @@ def discover(source: dict, since: date, until: date, failures: list[tuple[str, s
                                  f"subtitles open: {cues_text(cues[:3])[:120]!r})")
         except DAY_ERRORS as exc:
             reason = " ".join(str(exc).split())[:200]
-            if label == today.isoformat():
+            if label == today.isoformat() or isinstance(exc, SourceNotReady):
                 pending = True
                 print(f"pending: {label} · {reason}", flush=True)
             elif is_stale(label, today):
