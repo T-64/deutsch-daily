@@ -1,0 +1,509 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--Profile: EBU-TT-D-Basic-DE-->
+<tt:tt xmlns:tt="http://www.w3.org/ns/ttml" xmlns:ttp="http://www.w3.org/ns/ttml#parameter" xmlns:tts="http://www.w3.org/ns/ttml#styling" xmlns:ebuttm="urn:ebu:tt:metadata" ttp:timeBase="media" ttp:cellResolution="50 30" xml:lang="de-DE">
+  <tt:head>
+    <tt:metadata>
+      <ebuttm:documentMetadata>
+        <ebuttm:documentEbuttVersion>v1.0</ebuttm:documentEbuttVersion>
+      </ebuttm:documentMetadata>
+    </tt:metadata>
+    <tt:styling>
+      <tt:style xml:id="defaultStyle" tts:fontFamily="Verdana,Arial,Tiresias" tts:fontSize="160%" tts:lineHeight="125%" />
+      <tt:style xml:id="textBlack" tts:color="#000000" tts:backgroundColor="#000000c2" />
+      <tt:style xml:id="textRed" tts:color="#FF0000" tts:backgroundColor="#000000c2" />
+      <tt:style xml:id="textGreen" tts:color="#00FF00" tts:backgroundColor="#000000c2" />
+      <tt:style xml:id="textYellow" tts:color="#FFFF00" tts:backgroundColor="#000000c2" />
+      <tt:style xml:id="textBlue" tts:color="#0000FF" tts:backgroundColor="#000000c2" />
+      <tt:style xml:id="textMagenta" tts:color="#FF00FF" tts:backgroundColor="#000000c2" />
+      <tt:style xml:id="textCyan" tts:color="#00FFFF" tts:backgroundColor="#000000c2" />
+      <tt:style xml:id="textWhite" tts:color="#FFFFFF" tts:backgroundColor="#000000c2" />
+      <tt:style xml:id="textCenter" tts:textAlign="center" />
+      <tt:style xml:id="textLeft" tts:textAlign="left" />
+      <tt:style xml:id="textRight" tts:textAlign="right" />
+    </tt:styling>
+    <tt:layout>
+      <tt:region xml:id="top" tts:origin="10% 10%" tts:extent="80% 80%" tts:displayAlign="before" />
+      <tt:region xml:id="bottom" tts:origin="10% 10%" tts:extent="80% 80%" tts:displayAlign="after" />
+    </tt:layout>
+  </tt:head>
+  <tt:body>
+    <tt:div style="defaultStyle">
+      <tt:p xml:id="sub0" style="textCenter" region="bottom" begin="00:00:03.760" end="00:00:05.200">
+        <tt:span style="textWhite">* Gong *</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub1" style="textCenter" region="bottom" begin="00:00:05.760" end="00:00:08.480">
+        <tt:span style="textBlue">Untertitel:</tt:span>
+        <tt:br />
+        <tt:span style="textBlue">Norddeutscher Rundfunk 2026</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub2" style="textCenter" region="bottom" begin="00:00:10.870" end="00:00:13.910">
+        <tt:span style="textWhite">Willkommen zur tagesschau</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">in Einfacher Sprache.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub3" style="textCenter" region="bottom" begin="00:00:14.320" end="00:00:17.880">
+        <tt:span style="textWhite">Ich bin Susanne Holst</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">und das sind unsere Nachrichten.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub4" style="textCenter" region="bottom" begin="00:00:35.150" end="00:00:37.070">
+        <tt:span style="textWhite">Und nun zur ersten Nachricht.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub5" style="textCenter" region="bottom" begin="00:00:40.950" end="00:00:43.670">
+        <tt:span style="textWhite">In der Stadt Leverkusen</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">gab es am Montag</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub6" style="textCenter" region="bottom" begin="00:00:43.710" end="00:00:45.790">
+        <tt:span style="textWhite">eine Explosion in einem Haus.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub7" style="textCenter" region="bottom" begin="00:00:45.830" end="00:00:49.990">
+        <tt:span style="textWhite">Das Haus ist eingestürzt,</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">das heißt, es ist zerstört.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub8" style="textCenter" region="bottom" begin="00:00:50.510" end="00:00:52.990">
+        <tt:span style="textWhite">Die Trümmer von dem Haus</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">sind auf dem Foto.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub9" style="textCenter" region="bottom" begin="00:00:53.030" end="00:00:55.470">
+        <tt:span style="textWhite">Wir haben schon darüber berichtet.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub10" style="textCenter" region="bottom" begin="00:00:55.950" end="00:00:58.790">
+        <tt:span style="textWhite">Vier Menschen</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">haben das Unglück überlebt.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub11" style="textCenter" region="bottom" begin="00:00:59.110" end="00:01:03.390">
+        <tt:span style="textWhite">Jetzt hat die Feuerwehr gesagt,</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">wir haben acht Tote gefunden.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub12" style="textCenter" region="bottom" begin="00:01:03.750" end="00:01:05.590">
+        <tt:span style="textWhite">Dazu kommt jetzt ein Film.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub13" style="textCenter" region="bottom" begin="00:01:07.000" end="00:01:09.240">
+        <tt:span style="textWhite">An diesem Ort stand das Haus.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub14" style="textCenter" region="bottom" begin="00:01:09.720" end="00:01:12.400">
+        <tt:span style="textWhite">Die Explosion hat alles zerstört.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub15" style="textCenter" region="bottom" begin="00:01:13.190" end="00:01:17.110">
+        <tt:span style="textWhite">Ermittler untersuchen jetzt:</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">Warum gab es die Explosion?</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub16" style="textCenter" region="bottom" begin="00:01:17.310" end="00:01:19.190">
+        <tt:span style="textWhite">Es gibt einen Verdacht.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub17" style="textCenter" region="bottom" begin="00:01:20.550" end="00:01:22.350">
+        <tt:span style="textWhite">Dieser Staatsanwalt sagt,</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub18" style="textCenter" region="bottom" begin="00:01:22.590" end="00:01:26.950">
+        <tt:span style="textWhite">ein Bewohner von dem Haus</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">könnte die Explosion ausgelöst haben.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub19" style="textCenter" region="bottom" begin="00:01:27.840" end="00:01:31.280">
+        <tt:span style="textWhite">Der Mann wurde bei der Explosion</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">schwer verletzt.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub20" style="textCenter" region="bottom" begin="00:01:31.550" end="00:01:33.230">
+        <tt:span style="textWhite">Er liegt im Krankenhaus.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub21" style="textCenter" region="bottom" begin="00:01:33.270" end="00:01:36.550">
+        <tt:span style="textWhite">Die Polizei</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">konnte noch nicht mit ihm sprechen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub22" style="textCenter" region="bottom" begin="00:01:37.270" end="00:01:40.590">
+        <tt:span style="textWhite">Der Bürgermeister</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">von der Stadt Leverkusen sagt,</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub23" style="textCenter" region="bottom" begin="00:01:40.630" end="00:01:43.150">
+        <tt:span style="textWhite">es ist bisher nur ein Verdacht.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub24" style="textCenter" region="bottom" begin="00:01:43.430" end="00:01:46.190">
+        <tt:span style="textWhite">Aber wenn der Mann</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">wirklich schuld ist,</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub25" style="textCenter" region="bottom" begin="00:01:46.230" end="00:01:48.550">
+        <tt:span style="textWhite">dann wäre das nicht auszuhalten.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub26" style="textCenter" region="bottom" begin="00:01:49.720" end="00:01:51.920">
+        <tt:span style="textWhite">Eine von den Toten aus dem Haus</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub27" style="textCenter" region="bottom" begin="00:01:52.320" end="00:01:55.520">
+        <tt:span style="textWhite">ist offenbar die Ex-Partnerin</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">von dem Mann.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub28" style="textCenter" region="bottom" begin="00:01:56.190" end="00:01:59.990">
+        <tt:span style="textWhite">Deshalb untersucht die Polizei</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">ein persönliches Motiv.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub29" style="textCenter" region="bottom" begin="00:02:00.630" end="00:02:02.750">
+        <tt:span style="textWhite">Niemand wird mehr vermisst.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub30" style="textCenter" region="bottom" begin="00:02:03.270" end="00:02:06.110">
+        <tt:span style="textWhite">Deshalb sucht die Feuerwehr</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">nicht mehr weiter.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub31" style="textCenter" region="bottom" begin="00:02:08.200" end="00:02:10.240">
+        <tt:span style="textWhite">Und nun zur nächsten Nachricht.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub32" style="textCenter" region="bottom" begin="00:02:14.670" end="00:02:17.230">
+        <tt:span style="textWhite">Die USA haben Kuba angegriffen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub33" style="textCenter" region="bottom" begin="00:02:17.670" end="00:02:21.790">
+        <tt:span style="textWhite">In der Hauptstadt Havanna</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">wurden Gebäude vom Militär zerstört.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub34" style="textCenter" region="bottom" begin="00:02:21.830" end="00:02:23.830">
+        <tt:span style="textWhite">Wir haben darüber berichtet.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub35" style="textCenter" region="bottom" begin="00:02:24.110" end="00:02:27.270">
+        <tt:span style="textWhite">Es gibt weiterhin</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">viel Kritik an dem Angriff.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub36" style="textCenter" region="bottom" begin="00:02:27.310" end="00:02:31.990">
+        <tt:span style="textWhite">Die Bundesregierung zweifelt daran,</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">dass der Angriff erlaubt war.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub37" style="textCenter" region="bottom" begin="00:02:32.320" end="00:02:36.040">
+        <tt:span style="textWhite">Das hat jetzt ein Regierungssprecher</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">in Berlin gesagt.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub38" style="textCenter" region="bottom" begin="00:02:36.790" end="00:02:39.990">
+        <tt:span style="textWhite">Der Präsident von den USA,</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">Donald Trump, sagt:</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub39" style="textCenter" region="bottom" begin="00:02:40.430" end="00:02:44.350">
+        <tt:span style="textWhite">Ich will die Menschen in Kuba</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">von der Diktatur befreien.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub40" style="textCenter" region="bottom" begin="00:02:44.670" end="00:02:47.830">
+        <tt:span style="textWhite">Eine Diktatur</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">ist eine Herrschaft mit Gewalt.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub41" style="textCenter" region="bottom" begin="00:02:48.750" end="00:02:52.430">
+        <tt:span style="textWhite">Vor ein paar Tagen hat Trump</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">aber noch etwas anderes gesagt.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub42" style="textCenter" region="bottom" begin="00:02:52.470" end="00:02:55.630">
+        <tt:span style="textWhite">Nämlich,</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">der Militärangriff musste sein.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub43" style="textCenter" region="bottom" begin="00:02:56.070" end="00:02:59.230">
+        <tt:span style="textWhite">Kuba hat die USA</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">nämlich mit Drohnen bedroht.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub44" style="textCenter" region="bottom" begin="00:02:59.910" end="00:03:01.750">
+        <tt:span style="textWhite">Dazu kommt jetzt ein Film.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub45" style="textCenter" region="bottom" begin="00:03:03.200" end="00:03:05.720">
+        <tt:span style="textWhite">Diese Fotos sollen es beweisen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub46" style="textCenter" region="bottom" begin="00:03:05.950" end="00:03:10.750">
+        <tt:span style="textWhite">Mit solchen Drohnen</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">wollte Kuba die USA angreifen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub47" style="textCenter" region="bottom" begin="00:03:11.270" end="00:03:15.910">
+        <tt:span style="textWhite">Das sagt der Vertreter von den USA</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">bei den Vereinten Nationen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub48" style="textCenter" region="bottom" begin="00:03:16.510" end="00:03:20.630">
+        <tt:span style="textWhite">Er sagt auch,</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">Kuba darf diese Waffen nicht haben.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub49" style="textCenter" region="bottom" begin="00:03:21.710" end="00:03:25.190">
+        <tt:span style="textWhite">Auch der Präsident von den USA,</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">Donald Trump,</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub50" style="textCenter" region="bottom" begin="00:03:25.710" end="00:03:28.510">
+        <tt:span style="textWhite">rechtfertigt den Angriff auf Kuba</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">noch einmal.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub51" style="textCenter" region="bottom" begin="00:03:29.240" end="00:03:34.600">
+        <tt:span style="textWhite">Er sagt, solche Drohnen</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">werden auch im Ukraine-Krieg benutzt.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub52" style="textCenter" region="bottom" begin="00:03:34.710" end="00:03:37.910">
+        <tt:span style="textWhite">Vielleicht hat Iran sie</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">an Kuba geliefert.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub53" style="textCenter" region="bottom" begin="00:03:38.470" end="00:03:41.190">
+        <tt:span style="textWhite">Die USA verteidigen sich nur.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub54" style="textCenter" region="bottom" begin="00:03:41.830" end="00:03:44.150">
+        <tt:span style="textWhite">Außerdem soll Kuba frei sein.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub55" style="textCenter" region="bottom" begin="00:03:44.190" end="00:03:48.430">
+        <tt:span style="textWhite">Ich habe keine Geduld mehr</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">mit der Regierung von Kuba.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub56" style="textCenter" region="bottom" begin="00:03:50.230" end="00:03:52.350">
+        <tt:span style="textWhite">Allerdings sagen Experten,</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub57" style="textCenter" region="bottom" begin="00:03:52.790" end="00:03:55.990">
+        <tt:span style="textWhite">das sind nur billige Drohnen</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">aus dem Internet.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub58" style="textCenter" region="bottom" begin="00:03:56.350" end="00:03:59.510">
+        <tt:span style="textWhite">Sie sind nicht so gefährlich,</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">wie Trump sagt.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub59" style="textCenter" region="bottom" begin="00:04:00.230" end="00:04:03.750">
+        <tt:span style="textWhite">Im Sicherheitsrat</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">von den Vereinten Nationen</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub60" style="textCenter" region="bottom" begin="00:04:03.790" end="00:04:06.950">
+        <tt:span style="textWhite">gibt es deshalb</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">viel Kritik an den USA.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub61" style="textCenter" region="bottom" begin="00:04:06.990" end="00:04:09.870">
+        <tt:span style="textWhite">Der Vertreter von Russland sagt,</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub62" style="textCenter" region="bottom" begin="00:04:10.150" end="00:04:13.150">
+        <tt:span style="textWhite">der Angriff auf Kuba</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">war nicht erlaubt.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub63" style="textCenter" region="bottom" begin="00:04:13.430" end="00:04:15.910">
+        <tt:span style="textWhite">Kuba bedroht die USA nicht.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub64" style="textCenter" region="bottom" begin="00:04:16.790" end="00:04:21.030">
+        <tt:span style="textWhite">Auch viele Menschen in den USA</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">sind gegen den Angriff.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub65" style="textCenter" region="bottom" begin="00:04:21.310" end="00:04:23.310">
+        <tt:span style="textWhite">Sie protestieren dagegen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub66" style="textCenter" region="bottom" begin="00:04:24.950" end="00:04:27.150">
+        <tt:span style="textWhite">Und nun zur nächsten Nachricht.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub67" style="textCenter" region="bottom" begin="00:04:30.630" end="00:04:34.390">
+        <tt:span style="textWhite">In der Ukraine</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">ist seit fast fünf Jahren Krieg.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub68" style="textCenter" region="bottom" begin="00:04:34.830" end="00:04:37.870">
+        <tt:span style="textWhite">Russland hat die Ukraine</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">nämlich angegriffen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub69" style="textCenter" region="bottom" begin="00:04:37.910" end="00:04:42.070">
+        <tt:span style="textWhite">Jetzt soll es zum Jahreswechsel</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">eine Pause vom Krieg geben.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub70" style="textCenter" region="bottom" begin="00:04:42.190" end="00:04:44.550">
+        <tt:span style="textWhite">Die Pause soll zwei Tage dauern.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub71" style="textCenter" region="bottom" begin="00:04:45.160" end="00:04:47.000">
+        <tt:span style="textWhite">Kurz vor der Pause vom Krieg</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub72" style="textCenter" region="bottom" begin="00:04:47.800" end="00:04:51.640">
+        <tt:span style="textWhite">hat Russland die Ukraine</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">aber noch einmal stark angegriffen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub73" style="textCenter" region="bottom" begin="00:04:52.030" end="00:04:55.830">
+        <tt:span style="textWhite">Auch die Ukraine hat Russland</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">mit Drohnen angegriffen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub74" style="textCenter" region="bottom" begin="00:04:55.950" end="00:04:59.630">
+        <tt:span style="textWhite">Beide Länder wollen aber auch</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">wieder Gefangene austauschen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub75" style="textCenter" region="bottom" begin="00:04:59.670" end="00:05:01.590">
+        <tt:span style="textWhite">Dazu kommt jetzt ein kurzer Film.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub76" style="textCenter" region="bottom" begin="00:05:01.630" end="00:05:06.270">
+        <tt:span style="textWhite">Der Austausch von den Gefangenen</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">findet in dem Land Belarus statt.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub77" style="textCenter" region="bottom" begin="00:05:06.390" end="00:05:11.190">
+        <tt:span style="textWhite">Belarus ist mit Russland befreundet</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">und hat eine Grenze mit der Ukraine.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub78" style="textCenter" region="bottom" begin="00:05:11.960" end="00:05:15.760">
+        <tt:span style="textWhite">Bis zum Jahreswechsel</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">sollen 1400 Gefangene</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub79" style="textCenter" region="bottom" begin="00:05:15.830" end="00:05:18.910">
+        <tt:span style="textWhite">aus Russland und aus der Ukraine</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">freikommen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub80" style="textCenter" region="bottom" begin="00:05:21.030" end="00:05:23.150">
+        <tt:span style="textWhite">Und nun zur nächsten Nachricht.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub81" style="textCenter" region="bottom" begin="00:05:26.750" end="00:05:31.550">
+        <tt:span style="textWhite">Vor manchen Tankstellen warten gerade</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">viele Autos, wie auf dem Foto.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub82" style="textCenter" region="bottom" begin="00:05:31.630" end="00:05:34.870">
+        <tt:span style="textWhite">Die Autofahrer wollen</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">vor dem neuen Jahr noch tanken.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub83" style="textCenter" region="bottom" begin="00:05:34.910" end="00:05:37.310">
+        <tt:span style="textWhite">Dann wird tanken nämlich teurer.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub84" style="textCenter" region="bottom" begin="00:05:38.230" end="00:05:40.270">
+        <tt:span style="textWhite">Dazu kommt jetzt ein kurzer Film.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub85" style="textCenter" region="bottom" begin="00:05:40.720" end="00:05:45.160">
+        <tt:span style="textWhite">Die meisten Experten erwarten</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">höhere Preise für Benzin und Diesel -</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub86" style="textCenter" region="bottom" begin="00:05:45.990" end="00:05:47.990">
+        <tt:span style="textWhite">20 bis 30 Cent pro Liter.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub87" style="textCenter" region="bottom" begin="00:05:48.910" end="00:05:50.990">
+        <tt:span style="textWhite">Dafür gibt es mehrere Gründe.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub88" style="textCenter" region="bottom" begin="00:05:51.510" end="00:05:55.070">
+        <tt:span style="textWhite">Den Tankrabatt</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">gibt es im nächsten Jahr nicht mehr.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub89" style="textCenter" region="bottom" begin="00:05:55.350" end="00:05:59.150">
+        <tt:span style="textWhite">Das heißt, die Steuern</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">auf Benzin und Diesel steigen wieder.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub90" style="textCenter" region="bottom" begin="00:05:59.710" end="00:06:02.950">
+        <tt:span style="textWhite">Außerdem gibt es neue Regeln</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">zum Klimaschutz.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub91" style="textCenter" region="bottom" begin="00:06:03.310" end="00:06:06.030">
+        <tt:span style="textWhite">Auch dadurch</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">können die Preise steigen.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub92" style="textCenter" region="bottom" begin="00:06:06.630" end="00:06:12.190">
+        <tt:span style="textWhite">Ob Tanken aber im ganzen Jahr 2027</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">so teuer bleibt, ist nicht sicher.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub93" style="textCenter" region="bottom" begin="00:06:12.710" end="00:06:17.950">
+        <tt:span style="textWhite">Wenn sich der Konflikt zwischen</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">den USA, Israel und Iran beruhigt,</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub94" style="textCenter" region="bottom" begin="00:06:18.440" end="00:06:21.080">
+        <tt:span style="textWhite">dann können die Preise</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">auch wieder sinken.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub95" style="textCenter" region="bottom" begin="00:06:21.160" end="00:06:24.440">
+        <tt:span style="textWhite">Der Krieg mit Iran</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">ist nämlich der wirkliche Grund</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub96" style="textCenter" region="bottom" begin="00:06:24.520" end="00:06:26.080">
+        <tt:span style="textWhite">für die hohen Preise.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub97" style="textCenter" region="bottom" begin="00:06:27.510" end="00:06:29.870">
+        <tt:span style="textWhite">Und das waren unsere Nachrichten.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub98" style="textCenter" region="bottom" begin="00:06:46.830" end="00:06:48.790">
+        <tt:span style="textWhite">Und jetzt kommt das Wetter.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub99" style="textCenter" region="bottom" begin="00:06:49.870" end="00:06:51.670">
+        <tt:span style="textWhite">Unten im Süden regnet es.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub100" style="textCenter" region="bottom" begin="00:06:51.790" end="00:06:53.590">
+        <tt:span style="textWhite">Sonst ist es wechselhaft.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub101" style="textCenter" region="bottom" begin="00:06:53.750" end="00:06:55.270">
+        <tt:span style="textWhite">Es gibt auch Schauer.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub102" style="textCenter" region="bottom" begin="00:06:55.350" end="00:06:57.230">
+        <tt:span style="textWhite">In den Bergen schneit es manchmal.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub103" style="textCenter" region="bottom" begin="00:06:57.600" end="00:06:59.960">
+        <tt:span style="textWhite">Links im Westen und oben im Norden</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub104" style="textCenter" region="bottom" begin="00:07:00.030" end="00:07:03.310">
+        <tt:span style="textWhite">gibt es kurze Gewitter</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">und Graupelschauer.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub105" style="textCenter" region="bottom" begin="00:07:03.720" end="00:07:07.120">
+        <tt:span style="textWhite">Es wird windig bei 4 bis 10 Grad.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub106" style="textCenter" region="bottom" begin="00:07:09.070" end="00:07:11.430">
+        <tt:span style="textWhite">Die nächste tagesschau</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">in Einfacher Sprache</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub107" style="textCenter" region="bottom" begin="00:07:11.470" end="00:07:13.350">
+        <tt:span style="textWhite">gibt es am 4. Januar.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub108" style="textCenter" region="bottom" begin="00:07:13.590" end="00:07:16.430">
+        <tt:span style="textWhite">Die Sendung ist</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">bei WhatsApp und YouTube,</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub109" style="textCenter" region="bottom" begin="00:07:16.630" end="00:07:19.630">
+        <tt:span style="textWhite">auf tagesschau.de</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">und in der ARD-Mediathek.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub110" style="textCenter" region="bottom" begin="00:07:19.950" end="00:07:24.110">
+        <tt:span style="textWhite">Ab dem 11. Januar sind wir dann</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">auch bei dem Sender Phönix.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub111" style="textCenter" region="bottom" begin="00:07:24.510" end="00:07:27.310">
+        <tt:span style="textWhite">Wir wünschen Ihnen</tt:span>
+        <tt:br />
+        <tt:span style="textWhite">ein gutes neues Jahr.</tt:span>
+      </tt:p>
+      <tt:p xml:id="sub112" style="textCenter" region="bottom" begin="00:07:32.680" end="00:07:34.840">
+        <tt:span style="textBlue">Copyright Untertitel: NDR 2026</tt:span>
+      </tt:p>
+    </tt:div>
+  </tt:body>
+</tt:tt>
