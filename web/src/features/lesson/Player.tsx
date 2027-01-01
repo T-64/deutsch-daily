@@ -1,6 +1,6 @@
 import { AudioLines, ExternalLink, Maximize, Minimize, Minus, Pause, Play, Plus, RotateCcw, SkipBack, SkipForward, Timer, VideoOff, ChevronDown, FolderOpen, RefreshCw, Repeat, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
 import { Tip } from '@/components/ui/tooltip';
@@ -67,7 +67,7 @@ export function Player() {
   const ref = useRef<HTMLVideoElement>(null);
   const stage = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     attach(ref.current);
     setStage(stage.current);
     return () => { attach(null); setStage(null); };

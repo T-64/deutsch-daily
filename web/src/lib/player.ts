@@ -215,7 +215,8 @@ export const usePlayer = create<PlayerState>()((set, get) => {
         cancelWait();
         cancelAnimationFrame(frame);
         events.forEach(([e, f]) => el.removeEventListener(e, f));
-        resume = get().playing;
+        // Layout cleanup runs before removal, even when the pause event is still queued.
+        resume = !el.paused && !el.ended;
         if (get().ready) set({ time: el.currentTime });
         el.pause();
       };

@@ -121,6 +121,7 @@ def studio(page):
     expect(page.get_by_role("dialog")).to_have_count(0)
     page.wait_for_function("!document.querySelector('video').paused")
     button(page, "Pause").click()
+    assert video.evaluate("v => v.paused"), "Pause button did not stop playback"
     position = video.evaluate("v => v.currentTime")
     page.set_viewport_size({"width": 820, "height": 390})
     page.locator("[data-dock]").wait_for()
