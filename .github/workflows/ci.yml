@@ -33,6 +33,7 @@ jobs:
         run: |
           python3 -m unittest discover -s tests -v
           node tests/test_studio.js
+          node --experimental-strip-types tests/context_words.mjs
       - name: Validate current content schema
         run: python3 scripts/validate-content.py --all
       - name: Static build smoke test
@@ -40,3 +41,10 @@ jobs:
       - name: Docs are in sync with the build
         run: |
           test -z "$(git status --porcelain -- docs)" || { git status --short -- docs; echo 'docs/ is stale: run python3 build.py and commit'; exit 1; }
+      - name: Report built-in word coverage
+        run: node --experimental-strip-types tests/word_coverage.mjs
+      - name: Browser regression tests
+        run: |
+          python3 -m pip install playwright==1.56.0
+          python3 -m playwright install --with-deps chromium
+          python3 tests/browser_smoke.py

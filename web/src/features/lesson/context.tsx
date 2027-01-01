@@ -4,7 +4,7 @@ import { makeTokenizer, type Token } from '@/lib/words';
 
 interface LessonCtx {
   lesson: Lesson;
-  tokenize: (text: string) => Token[];
+  tokenize: (text: string, index: number) => Token[];
   storyOf: (sentence: number) => number;
 }
 

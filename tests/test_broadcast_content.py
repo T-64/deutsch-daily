@@ -71,12 +71,30 @@ class CueSentenceTests(unittest.TestCase):
         self.assertEqual(cue_sentences([{'text': 'Ohne Zeit.'}, {'start': 'x', 'text': 'Kaputt.'}]), [])
 
     def test_real_broadcast_has_no_credits(self):
-        cues = json.loads((ROOT / 'data/transcripts/2026-10-20.json').read_text())
+        cues = json.loads((ROOT / 'tests/fixtures/2026-10-20.json').read_text())
         sents = cue_sentences(cues)
         self.assertGreater(len(sents), 50)
         self.assertEqual(sents[0]['de'], 'Willkommen zur tagesschau in Einfacher Sprache.')
         self.assertFalse(any('Untertitel' in s['de'] or s['de'].startswith('*') for s in sents))
         self.assertTrue(all(a['start'] <= b['start'] for a, b in zip(sents, sents[1:])))
+
+
+class LegacyValidationTests(unittest.TestCase):
+    def test_early_archive_still_validates_translations(self):
+        doc = {"date": "2026-08-04", "source": "einfach", "video_page": "", "embed_url": "",
+               "news": [{"title": "Wetter", "title_zh": "天气", "background": "", "grammar_points": [],
+                         "paragraphs": ["Es ist warm."], "translations": ["天气暖和。"],
+                         "vocab": [{"lemma": word, "key": word, "forms": [word], "zh": zh}
+                                   for word, zh in [("es", "它"), ("ist", "是"), ("warm", "暖和")]]}]}
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+            path = Path(tmp) / "2026-08-04.json"
+            path.write_text(json.dumps(doc))
+            argv = ["validate-content.py", str(path)]
+            self.assertEqual(validator.main(argv, archive_check=True), 0)
+            self.assertEqual(validator.main(argv), 1)
+            doc["news"][0]["translations"][0] = "）"
+            path.write_text(json.dumps(doc))
+            self.assertEqual(validator.main(argv, archive_check=True), 1)
 
 
 class BroadcastValidationTests(unittest.TestCase):
@@ -93,6 +111,9 @@ class BroadcastValidationTests(unittest.TestCase):
 
     def test_missing_translation(self):
         self.assertRejected(lambda d: d['sentences'][2].update(zh=' '), 'sentences[2] missing zh')
+
+    def test_punctuation_alone_is_not_a_translation(self):
+        self.assertRejected(lambda d: d['sentences'][2].update(zh='）'), 'sentences[2] missing zh')
 
     def test_times_must_be_ordered(self):
         self.assertRejected(lambda d: d['sentences'][1].update(start=50.0), 'sentences[1] needs numeric start <= end')

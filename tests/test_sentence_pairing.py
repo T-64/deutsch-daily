@@ -15,6 +15,10 @@ class SentencePairingTests(unittest.TestCase):
         text = "Verstörende Bilder in Mannheim. 1400 Polizisten sind im Einsatz."
         self.assertEqual(len(split_de_sents(text)), 2)
 
+    def test_closing_bracket_stays_with_its_sentence(self):
+        pairs = pair_sentences("Es ist wichtig. Dazu kommt ein Film. Danke.", "这很重要。（接下来是一段影片。）谢谢。")
+        self.assertEqual([x["zh"] for x in pairs], ["这很重要。", "（接下来是一段影片。）", "谢谢。"])
+
     def test_expands_compact_chinese_clause_before_merging_german(self):
         pairs = pair_sentences(
             "Er zeigt neue Technik. Und kündigt eine Kooperation an.",

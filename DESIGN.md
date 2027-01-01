@@ -25,7 +25,7 @@ data/meta|transcripts|subtitles  来源身份与证据
 build.py（Python，无 AI，无 Node）
         │  读 docs/app/index.html（Vite 构建好的外壳），每页注入 <script id="dd-data">
         │  → docs/index.html · open.html · about.html · YYYY-MM-DD.html
-        │  本地课程工坊仍是旧模板：templates/studio.html + static/ → docs/studio.html + docs/assets/
+        │  → archive.html · notebook.html · stats.html · studio.html · dictionary.json
         ▼
 scripts/publish.sh → main → GitHub Pages (/docs)
 
@@ -61,15 +61,17 @@ web/（Vite + React + TS）── npm run build ──▶ docs/app/（提交进�
 
 | 路径 | 职责 |
 |---|---|
-| `main.tsx` | 读 `#dd-data`，按 `page` 渲染 Home / Lesson / Open / About |
+| `main.tsx` | 读 `#dd-data`，按 `page` 渲染首页、归档、课程、生词本、统计、Studio、链接和说明页 |
 | `lib/store.ts` | Zustand：偏好（persist `dd-prefs-v3`）、生词本（兼容旧键 `dd-basket`/`dd-user-gloss`，跨标签同步） |
 | `lib/player.ts` | Zustand 播放引擎：注册唯一 `<video>`，句子分段、当前句、连续/逐句/循环、上一句/下一句/重听 |
-| `lib/words.ts` | 德语分词（含多词短语）与释义查找 |
-| `lib/anki.ts` | `.apkg` 导出（按需加载 sql.js） |
+| `lib/words.ts` | 按句子和词的位置识别搭配、可分动词与语境释义，详见 [词典说明](data/dict/README.md) |
+| `lib/anki.ts` | `.apkg` 导出（按需加载随站点分发的 sql.js 和 WASM） |
 | `features/lesson/*` | Player（含环境光）、Transport、Transcript（歌词式字幕）、WordCard（查词弹层）、Study（本段词汇语法 + 生词本） |
 | `components/ui/*` | shadcn 风格基础组件（Radix + cva）：Button、Tabs、Segmented、Slider、Tooltip、Drawer（vaul） |
-| `components/shell.tsx` | 顶栏、Logo、设置菜单（主题/字号）、GitHub Star 按钮（首页，无实时计数）、页脚 |
+| `components/shell.tsx` | 顶栏、Logo、设置菜单（主题/字号）、桌面导航、手机底栏、页脚 |
 | `components/Backdrop.tsx` | 全站固定背景 |
+| `lib/progress.ts`、`lib/catalog.ts` | 进度、按句定位、收藏与本机视频状态 |
+| `lib/studio.ts`、`lib/subtitles.mjs` | 本地课程、字幕配对和课程数据转换，复用 LessonPage |
 
 ---
 
@@ -133,20 +135,23 @@ web/（Vite + React + TS）── npm run build ──▶ docs/app/（提交进�
 | F | 全屏只看视频（叠加播放条，静止 2.5 秒自动隐藏；iPhone 用系统播放器） |
 | 点时间码 | 从这句播放 |
 | 点单词 / Enter | 查词卡片（释义、来源、原句高亮、加入生词本、改释义） |
-| 首页 `/` 或 ⌘K | 搜索往期 |
+| 站点导航 `/` 或 Ctrl/⌘K | 搜索往期 |
 | 自动跟随 | 播放时当前句始终停在字幕可见区域正中（手机扣掉吸顶视频和底部播放条）。滚轮 / 触摸 / 翻页键等真实手动操作才会暂停跟随，4 秒后自动回来，也可点「回到当前句」；布局变化引起的滚动不算 |
 
 ### 本地存储（用户数据，键名不要改）
 
 | 键 | 内容 |
 |---|---|
-| `dd-basket` | 生词本数组 `{key, word, zh, pos, example, exampleZh, date, topic, source, createdAt, manual}`（可拖动排序） |
+| `dd-basket` | 生词本数组 `{key, word, zh, pos, example, exampleZh, date, topic, source, createdAt, manual, slug, index, mastered, reviewedAt}`（可拖动排序） |
 | `dd-user-gloss` | 用户自填释义 |
-| `dd-recent-lesson` | 最近打开的课程（首页「继续」） |
-| `dd-prefs-v3` | Zustand persist：`{theme, scale, zh, mode, rate, audioOnly, follow}` |
+| `dd-recent-lesson` | 最近学习的课程，兼容旧版记录 |
+| `dd-prefs-v3` | Zustand persist：`{theme, scale, zh, mode, rate, audioOnly, follow, pauseSeconds, repetitions}` |
 | `dd-sync-v1` | 每期用户自调的字幕偏移 `{offsets: {slug: 秒}}`，叠加在自动测量的偏移之上 |
 | `dd-lesson-split` | 桌面分栏比例（react-resizable-panels） |
-| `dd-local-lessons-v1` | 本地课程工坊 |
+| `dd-local-lessons-v1` | 本地课程与字幕，不保存媒体文件 |
+| `dd-progress-v1`、`dd-activity-v1` | 每课位置、访问句子、完成度、每日收听时长 |
+| `dd-favorites-v1`、`dd-media-v1` | 课程收藏和最近媒体加载结果 |
+| `dd-sentences-v1` | 原句、译文、来源和句子下标 |
 
 ### 无障碍
 
@@ -162,7 +167,7 @@ Radix 原语提供焦点管理与键盘操作；德语内容标 `lang="de"`；�
 | 课程页 / 首页 / 其它页 | `web/src/pages`、`web/src/features` | 同上 |
 | 课程数据形状 | `build.lesson_payload` + `web/src/lib/data.ts` + 测试 | 同上 |
 | 内容生成与规则 | `scripts/update_readings.py`、`scripts/validate-content.py` | `python3 scripts/validate-content.py --all` |
-| 本地课程工坊 | `templates/studio.html`、`static/` | `python3 build.py` |
+| 本地课程工坊 | `web/src/pages/StudioPage.tsx`、`web/src/lib/studio.ts`、`web/src/lib/subtitles.mjs` | 同其他前端页 |
 
 检查清单与 CI 一致：
 
@@ -170,7 +175,10 @@ Radix 原语提供焦点管理与键盘操作；德语内容标 `lang="de"`；�
 (cd web && npm ci && npm run build)
 python3 -m unittest discover -s tests -v
 node tests/test_studio.js
+node --experimental-strip-types tests/context_words.mjs
 python3 -m py_compile build.py scripts/*.py tests/*.py && bash -n scripts/*.sh
 python3 scripts/validate-content.py --all
-python3 build.py && git status --short -- docs   # 必须为空
+python3 build.py && git status --short -- docs   # 提交后应为空
+node --experimental-strip-types tests/word_coverage.mjs
+python3 tests/browser_smoke.py  # Playwright 安装步骤见 CONTRIBUTING.md
 ```

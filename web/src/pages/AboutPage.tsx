@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Footer, Logo, SettingsMenu, TopBar } from '@/components/shell';
+import { Footer, SiteHeader } from '@/components/shell';
 
 const keys: [string, string][] = [
   ['Space', 'Abspielen · Pause'],
@@ -15,8 +15,8 @@ export function AboutPage() {
   useEffect(() => { document.title = 'Info — Deutsch Daily'; }, []);
   return (
     <>
-      <TopBar><Logo /><div className="ml-auto"><SettingsMenu /></div></TopBar>
-      <main className="mx-auto max-w-[1480px] px-4 pb-32 pt-20 sm:px-6 lg:px-8">
+      <SiteHeader />
+      <main className="dd-container pb-32 pt-20">
         <h1 className="font-serif text-[clamp(64px,10vw,160px)] leading-[0.85] tracking-[-0.035em] text-fg">
           Jeden Tag.<br /><span className="italic text-fg-2">Satz für Satz.</span>
         </h1>
@@ -31,7 +31,7 @@ export function AboutPage() {
         </dl>
 
         <p className="mt-16 max-w-xl font-mono text-[11px] uppercase leading-relaxed tracking-[0.12em] text-faint">
-          Übersetzungen &amp; Erklärungen: KI · Alles bleibt im Browser.
+          Übersetzungen und Erklärungen mit KI · Lernfortschritt und Merkliste bleiben im Browser. Externe Videos werden beim Anbieter geladen.
         </p>
       </main>
       <Footer />

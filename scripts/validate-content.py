@@ -2,7 +2,9 @@
 """Validate one Deutsch Daily content JSON (broadcast schema 2 or legacy). Exit 0 = OK, 1 = FAIL."""
 from __future__ import annotations
 
+import hashlib
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -10,6 +12,8 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+
+from scripts.context_glosses import valid_senses
 
 CONTENT = ROOT / "data" / "content"
 REQUIRED_TOP = ("date", "video_page", "embed_url", "news")
@@ -38,7 +42,7 @@ def whitelisted(url: str) -> bool:
 
 
 def is_num(x) -> bool:
-    return isinstance(x, (int, float)) and not isinstance(x, bool)
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
 
 
 def broadcast_errors(doc: dict) -> list[str]:
@@ -63,11 +67,13 @@ def broadcast_errors(doc: dict) -> list[str]:
             errors.append(f"sentences[{i}] is not an object")
             continue
         for field in ("de", "zh"):
-            if not isinstance(s.get(field), str) or not s[field].strip():
+            if not isinstance(s.get(field), str) or not any(c.isalnum() for c in s[field]):
                 errors.append(f"sentences[{i}] missing {field}")
+        if not valid_senses(s):
+            errors.append(f"sentences[{i}] invalid contextual entries")
         a, b = s.get("start"), s.get("end")
-        if not is_num(a) or not is_num(b) or a > b:
-            errors.append(f"sentences[{i}] needs numeric start <= end")
+        if not is_num(a) or not is_num(b) or a < 0 or a >= b:
+            errors.append(f"sentences[{i}] needs numeric start <= end (positive duration)")
             continue
         if a < last:
             errors.append(f"sentences[{i}] starts before the previous sentence")
@@ -136,6 +142,32 @@ def broadcast_errors(doc: dict) -> list[str]:
     return errors
 
 
+def source_errors(doc: dict, data: Path, slug: str) -> list[str]:
+    """Audit the stored version, including all evidence, but not a temporary generation draft."""
+    from scripts.ingest_episode import ebu_to_cues
+    from scripts.subtitle_sentences import cue_sentences
+    from xml.etree.ElementTree import ParseError
+    try:
+        raw = (data / "subtitles" / f"{slug}.xml").read_bytes()
+        meta = json.loads((data / "meta" / f"{slug}.json").read_text())
+        transcript = json.loads((data / "transcripts" / f"{slug}.json").read_text())
+        cues = ebu_to_cues(raw)
+    except (OSError, ValueError, ParseError) as exc:
+        return [f"invalid subtitle evidence: {exc}"]
+    errors = []
+    digest = hashlib.sha256(raw).hexdigest()
+    if not isinstance(meta, dict) or meta.get("date") != slug or meta.get("text_sha256") != digest:
+        errors.append("episode metadata does not match subtitle evidence")
+    if doc.get("source_text_sha256") != digest:
+        errors.append("source_text_sha256 does not match subtitle evidence")
+    if cues != transcript:
+        errors.append("transcript does not match stored XML")
+    actual = [{k: s.get(k) for k in ("de", "start", "end")} for s in doc["sentences"]]
+    if actual != cue_sentences(cues):
+        errors.append("German text or timestamps differ from official subtitle sentences")
+    return errors
+
+
 def report(path: Path, errors: list[str], summary: str) -> int:
     if errors:
         print(f"FAIL {path.name} ({len(errors)})")
@@ -155,16 +187,21 @@ def load_path(arg: str) -> Path:
     raise SystemExit(f"usage: validate-content.py <file.json|YYYY-MM-DD[-20uhr]>\nnot found: {arg}")
 
 
-def main(argv: list[str]) -> int:
+# These eight paragraph-based lessons predate the one-to-one translation and
+# exact example rules. Keep individual submissions strict, including on republish.
+EARLY_LESSONS = {"2026-08-" + d for d in ("04", "05", "06", "07", "10", "12", "13", "17")}
+
+
+def main(argv: list[str], *, archive_check=False) -> int:
     if len(argv) != 2:
         print("usage: validate-content.py <file.json|YYYY-MM-DD[-20uhr]|--all>", file=sys.stderr)
         return 1
     if argv[1] == "--all":
-        paths = [p for p in sorted(CONTENT.glob("*.json")) if p.stem >= "2026-08-18"]
+        paths = sorted(CONTENT.glob("*.json"))
         if not paths:
             print("FAIL: no current-schema content files found", file=sys.stderr)
             return 1
-        return int(any([main([argv[0], str(path)]) for path in paths]))
+        return int(any([main([argv[0], str(path)], archive_check=True) for path in paths]))
     path = load_path(argv[1])
     errors: list[str] = []
     try:
@@ -182,7 +219,9 @@ def main(argv: list[str]) -> int:
             errors.append(f"bad date: {doc.get('date')!r}")
         elif SLUG_RE.match(path.stem) and path.stem != doc["date"]:
             errors.append(f"filename {path.stem} != doc.date {doc['date']}")
-        n = len(doc.get("sentences") or []), len(doc.get("stories") or [])
+        if not errors and path.parent.resolve() == CONTENT.resolve():
+            errors.extend(source_errors(doc, CONTENT.parent, path.stem))
+        n = tuple(len(doc[key]) if isinstance(doc.get(key), list) else 0 for key in ("sentences", "stories"))
         return report(path, errors, f"{n[0]} sentences, {n[1]} stories")
 
     # Legacy schema (video lessons and the retired short readings).
@@ -210,6 +249,7 @@ def main(argv: list[str]) -> int:
         errors.append("news must be a non-empty list")
         news = []
     reading = doc.get("content_kind") == "reading"
+    early = archive_check and path.stem in EARLY_LESSONS and not reading
     if reading:
         if doc.get("source") != "einfach" or doc.get("level") != "A2–B1":
             errors.append("readings must be einfach at A2–B1")
@@ -256,7 +296,7 @@ def main(argv: list[str]) -> int:
                 if reading and len(source_sentences) != 1:
                     errors.append(f"{prefix} reading item {j} must hold exactly one sentence")
                 pairs = pair_sentences(str(de), str(zh))
-                if len(pairs) != len(source_sentences) or any(not p.get("zh") for p in pairs):
+                if not pairs or (not early and len(pairs) != len(source_sentences)) or any(not any(c.isalnum() for c in p["zh"]) for p in pairs):
                     errors.append(
                         f"{prefix} sentence alignment failed at paragraph {j}: "
                         f"German={len(source_sentences)} rendered pairs={len(pairs)}"
@@ -275,7 +315,7 @@ def main(argv: list[str]) -> int:
                     errors.append(f"{vp} is not an object")
                     continue
                 for field in REQUIRED_VOCAB:
-                    if not v.get(field) and field != "example_de":
+                    if not v.get(field) and field != "example_de" and not (early and field == "pos"):
                         errors.append(f"{vp} missing {field}")
                 if not isinstance(v.get("forms"), list) or not v.get("forms"):
                     errors.append(f"{vp} forms must be a non-empty list")
@@ -285,7 +325,7 @@ def main(argv: list[str]) -> int:
                     pass
                 example = str(v.get("example_de") or "").strip()
                 joined = " ".join(str(p) for p in paras)
-                if example and example not in joined:
+                if not early and example and example not in joined:
                     errors.append(f"{vp} example_de is not copied from paragraphs")
 
         gp = item.get("grammar_points") or []
@@ -300,13 +340,15 @@ def main(argv: list[str]) -> int:
                     errors.append(f"{gp_} is not an object")
                     continue
                 for field in REQUIRED_GRAMMAR:
+                    if early and field in ("example_de", "example_zh"):
+                        continue
                     if not str(g.get(field) or "").strip():
                         errors.append(f"{gp_} missing {field}")
 
         if item.get("background") is None:
             errors.append(f"{prefix} background must be a string (empty ok)")
 
-    return report(path, errors, f"{len(news)} news")
+    return report(path, errors, f"{len(news)} news" + (", legacy paragraph checks" if early else ""))
 
 
 if __name__ == "__main__":

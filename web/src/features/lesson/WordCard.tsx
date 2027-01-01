@@ -5,13 +5,15 @@ import { useEffect, useRef, useState } from 'react';
 import { create } from 'zustand';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
-import { useNotebook } from '@/lib/store';
+import { useNotebook, usePrefs } from '@/lib/store';
+import { Field, inputCls } from './WordEditor';
+import { Pronounce } from './Pronounce';
 import { usePlayer } from '@/lib/player';
 import { glossFor } from '@/lib/words';
 import { useLesson } from './context';
 
 /* One shared popover; any word in the page opens it via openWord(). */
-interface WordTarget { el: HTMLElement; key: string; surface: string; sentence: string; topic: string }
+interface WordTarget { el: HTMLElement; key: string; surface: string; sentence: string; index?: number; sentenceZh?: string; topic: string }
 interface WordState { target: WordTarget | null; resume: boolean; open: (t: WordTarget) => void; close: () => void }
 
 export const useWordCard = create<WordState>()((set, get) => ({
@@ -20,6 +22,7 @@ export const useWordCard = create<WordState>()((set, get) => ({
   open: t => {
     const p = usePlayer.getState();
     const wasPlaying = p.playing || get().resume;
+    p.cancelWait();
     p.el?.pause();
     get().target?.el.removeAttribute('data-open');
     t.el.setAttribute('data-open', '1');
@@ -29,11 +32,12 @@ export const useWordCard = create<WordState>()((set, get) => ({
     const { target, resume } = get();
     target?.el.removeAttribute('data-open');
     set({ target: null, resume: false });
+    if (resume) window.speechSynthesis?.cancel();
     if (resume) usePlayer.getState().el?.play().catch(() => {});
   },
 }));
 
-const SOURCE: Record<string, string> = { editorial: 'Lektion', dict: 'Wörterbuch', user: 'Eigene' };
+const SOURCE: Record<string, string> = { context: 'Im Kontext', ai: 'Im Kontext · KI', editorial: 'Lektion', dict: 'Wörterbuch', user: 'Eigene' };
 
 function Highlight({ text, word }: { text: string; word: string }) {
   const at = text.indexOf(word);
@@ -48,14 +52,14 @@ export function WordCard() {
   const words = useNotebook(s => s.words);
   const userGloss = useNotebook(s => s.userGloss);
   const upsert = useNotebook(s => s.upsert);
-  const setGloss = useNotebook(s => s.setGloss);
+  const showZh = usePrefs(p => p.zh !== 'hidden');
   const [editing, setEditing] = useState(false);
   const anchor = useRef<{ getBoundingClientRect: () => DOMRect }>({ getBoundingClientRect: () => new DOMRect() });
 
   useEffect(() => { setEditing(false); }, [target]);
   if (target) anchor.current = { getBoundingClientRect: () => target.el.getBoundingClientRect() };
 
-  const g = target ? glossFor(lesson, userGloss, target.key) : null;
+  const g = target ? glossFor(lesson, userGloss, target.key, target.index) : null;
   const saved = target ? words.some(w => w.key === target.key) : false;
   const headword = g?.word || target?.surface || '';
 
@@ -63,11 +67,12 @@ export function WordCard() {
     if (!target) return;
     const zh = custom?.zh ?? g?.zh ?? '';
     if (!zh) { setEditing(true); return; }
-    if (custom) setGloss(target.key, { word: custom.word, zh, pos: g?.pos || '', example: custom.example });
-    upsert({
+    if (!upsert({
       key: target.key, word: custom?.word ?? headword, zh, pos: g?.pos || '', example: custom?.example ?? target.sentence,
-      date: lesson.date, topic: target.topic, source: custom ? 'user' : g?.source || '',
-    });
+      exampleZh: custom && custom.example !== target.sentence ? '' : target.sentenceZh,
+      date: lesson.date, topic: lesson.local ? lesson.title : target.topic, slug: lesson.slug,
+      index: target.index, source: custom ? 'user' : g?.source || '',
+    }, !!custom)) return;
     toast.success(custom?.word ?? headword, { description: 'Gemerkt' });
     close();
   }
@@ -82,37 +87,42 @@ export function WordCard() {
           sideOffset={10}
           collisionPadding={16}
           onOpenAutoFocus={e => e.preventDefault()}
-          className="z-50 w-[min(340px,calc(100vw-24px))] outline-none"
+          aria-label={headword} className="z-50 max-h-[var(--radix-popover-content-available-height)] w-[min(360px,calc(100vw-24px))] overflow-y-auto rounded-2xl shadow-[var(--shadow)] outline-none"
         >
           <motion.div
             key={target?.key}
             initial={{ opacity: 0, y: -6, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ type: 'spring', stiffness: 520, damping: 36 }}
-            className="rounded-2xl border border-line-2 bg-surface/95 p-4 shadow-[var(--shadow)] backdrop-blur-xl"
+            className="rounded-2xl border border-line-2 bg-surface/95 p-4 backdrop-blur-xl"
           >
             <div className="flex items-start justify-between gap-3">
-              <div className="min-w-0">
-                <div lang="de" className="font-serif text-[32px] leading-none tracking-[-0.01em] text-fg">{headword}</div>
+              <div className="min-w-0 flex-1">
+                <div lang="de" className="font-serif text-[32px] leading-none tracking-[-0.01em] text-fg [overflow-wrap:anywhere]">{headword}</div>
                 <div className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-faint">{[g?.pos, g ? SOURCE[g.source] : ''].filter(Boolean).join(' · ')}</div>
               </div>
+              <Pronounce text={target?.surface || headword} />
               <Popover.Close asChild>
                 <Button variant="ghost" size="icon-sm" aria-label="Schließen" className="-mr-1.5 -mt-1"><X /></Button>
               </Popover.Close>
             </div>
 
+            {target && target.surface.toLowerCase() !== headword.split(',')[0].toLowerCase() && (
+              <p lang="de" className="mt-2 text-sm text-muted">Im Text · <span className="font-medium text-fg">{target.surface}</span></p>
+            )}
             {!editing ? (
               <>
-                <p className={g?.zh ? 'mt-3 text-[17px] text-fg' : 'mt-3 text-faint'}>{g?.zh || '—'}</p>
+                <p className={g?.zh ? 'mt-3 text-[17px] text-fg' : 'mt-3 text-faint'}>{g?.zh || 'Kein Eintrag im lokalen Wörterbuch.'}</p>
                 {target?.sentence && (
                   <p lang="de" className="mt-3 border-l-2 border-line-2 pl-3 text-[14px] leading-relaxed text-fg-2">
                     <Highlight text={target.sentence} word={target.surface} />
                   </p>
                 )}
+                {showZh && target?.sentenceZh && <p className="mt-1 pl-3 text-xs leading-relaxed text-muted">{target.sentenceZh}</p>}
                 <div className="mt-4 flex justify-end gap-2">
-                  <Button variant="ghost" size="icon-sm" aria-label="Bearbeiten" onClick={() => setEditing(true)}><Pencil /></Button>
+                  {g?.zh && <Button variant="ghost" size="icon-sm" aria-label="Bearbeiten" onClick={() => setEditing(true)}><Pencil /></Button>}
                   <Button variant={saved ? 'secondary' : 'accent'} size="sm" onClick={() => save()} disabled={saved}>
-                    {saved ? <><Check />Gemerkt</> : <><Plus />Merken</>}
+                    {saved ? <><Check />Gemerkt</> : g?.zh ? <><Plus />Merken</> : <><Pencil />Bedeutung ergänzen</>}
                   </Button>
                 </div>
               </>
@@ -141,9 +151,4 @@ export function WordCard() {
       </Popover.Portal>
     </Popover.Root>
   );
-}
-
-export const inputCls = 'h-9 w-full rounded-xl border border-line-2 bg-bg-2 px-3 text-sm text-fg placeholder:text-faint outline-none transition focus:border-accent focus:ring-4 focus:ring-accent-soft';
-export function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return <label className="grid gap-1 text-xs text-muted">{label}{children}</label>;
 }

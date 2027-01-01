@@ -1,11 +1,10 @@
+import { toast } from 'sonner';
 import { create } from 'zustand';
 import type { Sentence } from './data';
 import { usePrefs } from './store';
 
-/* Sentence-aware media engine. One <video> element is registered by <Player/>; everything
-   else (transcript, dock, keyboard) talks to this store. */
-
 interface Seg { i: number; a: number; b: number }
+interface Region { a: number; b?: number }
 
 interface PlayerState {
   el: HTMLVideoElement | null;
@@ -16,148 +15,292 @@ interface PlayerState {
   playing: boolean;
   ready: boolean;
   failed: boolean;
-  active: number; // sentence index under the playhead (-1 = none)
-  target: number; // sentence the stepped modes stop after
+  active: number;
+  target: number;
   started: boolean;
-  shift: number; // user's subtitle offset in seconds (+ = subtitles later)
-  stage: HTMLElement | null; // element that goes fullscreen (video + overlay controls)
+  selection: number;
+  shift: number;
+  region: Region | null;
+  waiting: boolean;
+  stage: HTMLElement | null;
   fullscreen: boolean;
   attach: (el: HTMLVideoElement | null) => void;
-  setSentences: (s: Sentence[]) => void;
+  prepare: (s: Sentence[], shift: number, time: number, index?: number) => void;
   setShift: (d: number) => void;
   setStage: (el: HTMLElement | null) => void;
   toggleFullscreen: () => void;
   toggle: () => void;
   playFrom: (i: number) => void;
+  select: (i: number, play: boolean) => void;
   step: (d: number) => void;
   replay: () => void;
   seekRatio: (r: number) => void;
+  markRegion: () => void;
+  resetMode: () => void;
+  retry: () => void;
+  restart: () => void;
+  cancelWait: () => void;
 }
 
+function segments(sentences: Sentence[], shift: number) {
+  return sentences.flatMap((s, i) => s.start == null ? [] : [{
+    i, a: Math.max(0, s.start + shift), b: (s.end ?? s.start) + shift,
+  }]).filter(s => s.b > s.a).sort((x, y) => x.a - y.a);
+}
 function segAt(segs: Seg[], t: number) {
   let k = -1;
   for (const s of segs) {
-    if (s.a <= t + 0.05) k = s.i;
+    if (s.a <= t + 0.001) k = s.i;
     else break;
   }
   return k;
 }
 const segByIndex = (segs: Seg[], i: number) => segs.find(s => s.i === i);
 
+function play(el: HTMLVideoElement) {
+  el.play().catch(e => {
+    if (!el.error && e.name !== 'AbortError') toast.error('Wiedergabe nicht möglich. Bitte erneut starten.');
+  });
+}
+
+const initial = {
+  time: 0, duration: 0, buffered: 0, playing: false, ready: false, failed: false,
+  active: -1, target: -1, started: false, shift: 0, fullscreen: false, selection: 0,
+  region: null, waiting: false,
+};
+
 export const usePlayer = create<PlayerState>()((set, get) => {
   let detach: (() => void) | null = null;
   let base: Sentence[] = [];
-  const build = (sentences: Sentence[], shift: number) => sentences
-    .map((s, i) => ({ i, a: (s.start ?? NaN) + shift, b: (s.end ?? s.start ?? NaN) + shift }))
-    .filter(s => Number.isFinite(s.a))
-    .sort((x, y) => x.a - y.a);
+  let resume = false;
+  let repetitions = 0;
+  let timer = 0;
+  let frame = 0;
+  let stopped = -1;
 
-  function onTime() {
-    const { el, segs, target } = get();
-    if (!el) return;
-    const t = el.currentTime;
-    const { mode } = usePrefs.getState();
-    const tgt = segByIndex(segs, target);
-    if (mode !== 'flow' && tgt && !el.paused && t >= tgt.b + 0.12) {
-      if (mode === 'loop') { el.currentTime = tgt.a; return; }
-      el.pause();
-      el.currentTime = Math.max(tgt.a, tgt.b - 0.02);
-      return;
+  function cancelWait() {
+    clearTimeout(timer);
+    if (get().waiting) set({ waiting: false });
+  }
+  function resetMode() {
+    cancelWait();
+    stopped = -1;
+    repetitions = 0;
+    set({ target: get().active, region: null });
+  }
+  function seek(t: number, index?: number, user = true) {
+    const { el, segs, selection, region, failed } = get();
+    if (user) {
+      cancelWait();
+      stopped = -1;
+      repetitions = 0;
     }
+    const active = index ?? segAt(segs, t);
+    if (el && !failed && el.readyState >= 1) el.currentTime = t;
+    set({
+      time: t, active, target: active, started: true, selection: selection + Number(user),
+      region: region?.b != null && (t < region.a || t >= region.b) ? null : region,
+    });
+  }
+  // timeupdate typically fires only four times a second. Check stepped boundaries
+  // every animation frame too, without rendering the entire player on each frame.
+  function boundary(el: HTMLVideoElement) {
+    const { segs, target, region } = get();
+    const { mode, repetitions: limit, pauseSeconds } = usePrefs.getState();
+    if (el.seeking || el.paused) return false;
+    if (region?.b != null) {
+      if (el.currentTime < region.b) return false;
+      seek(region.a, undefined, false);
+      return true;
+    }
+    if (mode === 'flow' || region) return false;
+    const pos = segs.findIndex(s => s.i === target);
+    if (pos < 0) return false;
+    const segment = segs[pos];
+    const end = Math.min(segment.b, segs[pos + 1]?.a ?? Infinity);
+    if (el.currentTime < end) return false;
+    if (mode === 'loop' && (!limit || ++repetitions < limit)) {
+      seek(segment.a, target, false);
+      return true;
+    }
+    el.pause();
+    stopped = target;
+    seek(Math.max(segment.a, end - 0.02), target, false);
+    if (mode === 'stop' && pauseSeconds && segs[pos + 1]) {
+      set({ waiting: true });
+      timer = window.setTimeout(() => get().playFrom(segs[pos + 1].i), pauseSeconds * 1000);
+    }
+    return true;
+  }
+  function tick() {
+    const { el } = get();
+    if (!el || el.paused) return;
+    if (get().target < 0 && usePrefs.getState().mode !== 'flow') {
+      const current = segAt(get().segs, el.currentTime);
+      if (current >= 0) set({ target: current, active: current });
+    }
+    if (get().region?.b != null || usePrefs.getState().mode !== 'flow') boundary(el);
+    if (!el.paused) frame = requestAnimationFrame(tick);
+  }
+  function onTime() {
+    const { el, segs, target, region } = get();
+    if (!el || el.readyState < 1 || boundary(el)) return;
+    const t = el.currentTime;
     const active = segAt(segs, t);
-    let buffered = 0;
-    if (el.buffered.length && el.duration) buffered = el.buffered.end(el.buffered.length - 1) / el.duration;
-    set({ time: t, active, buffered, target: mode === 'flow' || target < 0 ? active : target });
+    const buffered = el.buffered.length && el.duration ? el.buffered.end(el.buffered.length - 1) / el.duration : 0;
+    set({ time: t, active, buffered, target: usePrefs.getState().mode === 'flow' || region || target < 0 ? active : target });
   }
 
   return {
-    el: null, segs: [], time: 0, duration: 0, buffered: 0, playing: false, ready: false, failed: false,
-    active: -1, target: -1, started: false, shift: 0, stage: null, fullscreen: false,
-
+    ...initial, el: null, segs: [], stage: null,
+    cancelWait, resetMode,
+    prepare: (s, shift, time, index) => {
+      cancelWait();
+      resume = false;
+      stopped = -1;
+      repetitions = 0;
+      base = s;
+      const segs = segments(s, shift);
+      const active = index ?? segAt(segs, time);
+      set({ ...initial, segs, active, target: active, shift, time, started: time > 0 || index != null });
+    },
     attach: el => {
       detach?.();
       detach = null;
       set({ el, ready: false, failed: false, playing: false });
       if (!el) return;
+      const loaded = () => {
+        const { time } = get();
+        el.playbackRate = usePrefs.getState().rate;
+        if (time > 0 && time < el.duration) el.currentTime = time;
+        set({ duration: Number.isFinite(el.duration) ? el.duration : 0, ready: true, failed: false });
+        if (resume) { resume = false; play(el); }
+      };
+      const failed = () => {
+        cancelWait();
+        resume = false;
+        set({ failed: true, playing: false, ready: false });
+      };
       const events: [string, () => void][] = [
         ['timeupdate', onTime],
         ['seeked', onTime],
-        ['loadedmetadata', () => { el.playbackRate = usePrefs.getState().rate; set({ duration: el.duration, ready: true }); }],
-        ['durationchange', () => set({ duration: el.duration })],
-        ['play', () => set({ playing: true, started: true })],
-        ['pause', () => set({ playing: false })],
-        ['ended', () => set({ playing: false })],
-        ['error', () => set({ failed: true, playing: false })],
+        ['loadedmetadata', loaded],
+        ['durationchange', () => { if (Number.isFinite(el.duration)) set({ duration: el.duration }); }],
+        ['play', () => {
+          cancelWait();
+          set({ playing: true, started: true });
+          cancelAnimationFrame(frame);
+          frame = requestAnimationFrame(tick);
+        }],
+        ['pause', () => {
+          cancelAnimationFrame(frame);
+          set({ playing: false, time: el.error ? get().time : el.currentTime });
+        }],
+        ['ended', () => {
+          const { region, target } = get();
+          if (region?.b != null) { seek(region.a); play(el); return; }
+          const { mode, repetitions: limit } = usePrefs.getState();
+          const last = segByIndex(get().segs, target);
+          if (mode === 'loop' && last && (!limit || ++repetitions < limit)) {
+            seek(last.a, target, false);
+            play(el);
+            return;
+          }
+          set({ time: el.currentTime, playing: false });
+        }],
+        ['error', failed],
       ];
       events.forEach(([e, f]) => el.addEventListener(e, f));
-      detach = () => events.forEach(([e, f]) => el.removeEventListener(e, f));
-      if (el.readyState >= 1) set({ duration: el.duration, ready: true });
+      detach = () => {
+        cancelWait();
+        cancelAnimationFrame(frame);
+        events.forEach(([e, f]) => el.removeEventListener(e, f));
+        resume = get().playing;
+        if (get().ready) set({ time: el.currentTime });
+        el.pause();
+      };
+      if (el.error) failed();
+      else if (el.readyState >= 1) loaded();
     },
-
-    setSentences: sentences => {
-      base = sentences;
-      set({ segs: build(base, get().shift) });
+    retry: () => {
+      const { el } = get();
+      if (!el) return;
+      set({ failed: false, ready: false });
+      el.load();
     },
-
+    restart: () => {
+      resetMode();
+      seek(0);
+    },
     setShift: d => {
       const shift = Math.round(d * 100) / 100;
-      set({ shift, segs: build(base, shift) });
-      onTime(); // re-evaluate the active sentence at once, even while paused
+      set({ shift, segs: segments(base, shift) });
+      onTime();
     },
-
-    setStage: el => set({ stage: el }),
-
+    setStage: stage => set({ stage }),
     toggleFullscreen: () => {
-      const { stage, el } = get();
+      const { stage, el, failed } = get();
+      if (!el || failed) return;
       if (document.fullscreenElement) { document.exitFullscreen().catch(() => {}); return; }
       if (stage?.requestFullscreen) { stage.requestFullscreen().catch(() => {}); return; }
-      // iPhone Safari can't fullscreen a div; its own video player is the fallback.
-      (el as HTMLVideoElement & { webkitEnterFullscreen?: () => void } | null)?.webkitEnterFullscreen?.();
+      (el as HTMLVideoElement & { webkitEnterFullscreen?: () => void }).webkitEnterFullscreen?.();
     },
-
+    markRegion: () => {
+      const { el, region } = get();
+      if (!el || !get().ready) return;
+      const t = el.currentTime;
+      if (!region) { resetMode(); set({ region: { a: t } }); return; }
+      if (region.b != null || t <= region.a + 0.2) { resetMode(); return; }
+      set({ region: { a: region.a, b: t } });
+      seek(region.a);
+      play(el);
+    },
     toggle: () => {
-      const { el, segs, time } = get();
-      if (!el) return;
+      const { el, segs, failed } = get();
+      if (!el || failed) return;
       if (!el.paused) { el.pause(); return; }
-      const k = segAt(segs, time);
-      const cur = segByIndex(segs, k);
-      // In stepped modes, after an automatic stop "play" moves on to the next sentence.
-      if (usePrefs.getState().mode !== 'flow' && cur && el.currentTime >= cur.b - 0.05) {
-        const next = segs[segs.indexOf(cur) + 1];
+      const k = segAt(segs, get().time);
+      if (stopped >= 0 && usePrefs.getState().mode !== 'flow') {
+        const next = segs[segs.findIndex(s => s.i === stopped) + 1];
         if (next) { get().playFrom(next.i); return; }
+        stopped = -1;
+        seek(0);
+      } else set({ target: k });
+      play(el);
+    },
+    select: (i, start) => {
+      const { el, segs, failed } = get();
+      const seg = segByIndex(segs, i);
+      if (seg && el && !failed) {
+        seek(seg.a, i);
+        if (start) play(el);
+      } else {
+        cancelWait();
+        el?.pause();
+        set({ active: i, time: seg?.a ?? get().time, started: true, selection: get().selection + 1 });
+        if (start && seg && !failed) {
+          const frame = document.querySelector<HTMLIFrameElement>('[data-youtube]');
+          frame?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: 'seekTo', args: [seg.a, true] }), 'https://www.youtube.com');
+        }
       }
-      set({ target: k });
-      el.play().catch(() => {});
     },
-
-    playFrom: i => {
-      const { el, segs } = get();
-      const s = segByIndex(segs, i);
-      if (!el || !s) return;
-      el.currentTime = s.a;
-      set({ target: i, active: i, time: s.a });
-      el.play().catch(() => {});
-    },
-
+    playFrom: i => get().select(i, true),
     step: d => {
       const { segs, active, time } = get();
-      if (!segs.length) return;
+      if (!segs.length || get().failed) return;
       const cur = active >= 0 ? active : segAt(segs, time);
       const pos = segs.findIndex(s => s.i === cur);
       const next = segs[Math.max(0, Math.min(segs.length - 1, (pos < 0 ? -1 : pos) + d))];
       if (next) get().playFrom(next.i);
     },
-
     replay: () => {
       const { active, segs } = get();
       get().playFrom(active >= 0 ? active : segs[0]?.i ?? 0);
     },
-
     seekRatio: r => {
-      const { el, segs } = get();
-      if (!el || !el.duration) return;
-      el.currentTime = r * el.duration;
-      set({ target: segAt(segs, el.currentTime), time: el.currentTime });
+      const { el, failed } = get();
+      if (!el?.duration || failed) return;
+      seek(r * el.duration);
     },
   };
 });
@@ -169,7 +312,8 @@ if (typeof document !== 'undefined') {
   });
 }
 
-usePrefs.subscribe(s => {
-  const el = usePlayer.getState().el;
-  if (el && el.playbackRate !== s.rate) el.playbackRate = s.rate;
+usePrefs.subscribe((s, prev) => {
+  const p = usePlayer.getState();
+  if (s.mode !== prev.mode || s.pauseSeconds !== prev.pauseSeconds || s.repetitions !== prev.repetitions) p.resetMode();
+  if (p.el && p.el.playbackRate !== s.rate) p.el.playbackRate = s.rate;
 });

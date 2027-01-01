@@ -8,7 +8,7 @@ const {
   coalesceSentencePairs,
   youtubeId,
   formatTime,
-} = require('../static/studio.js');
+} = require('../web/src/lib/subtitles.mjs');
 
 assert.equal(parseTimestamp('00:01:02,500'), 62.5);
 assert.equal(parseTimestamp('01:02.250'), 62.25);
@@ -38,7 +38,7 @@ intro
 你好吗？`;
 assert.deepEqual(pairCues(de, vtt).map(cue => cue.zh), ['早上好。', '你好吗？']);
 assert.deepEqual(pairCues(de, '早上好。\n你好吗？').map(cue => cue.zh), ['早上好。', '你好吗？']);
-assert.throws(() => pairCues(de, '只有一行'), /逐条对应/);
+assert.throws(() => pairCues(de, '只有一行'), /Zeile/);
 
 const splitZh = `WEBVTT
 
@@ -65,4 +65,5 @@ assert.equal(youtubeId('https://youtu.be/abc123'), 'abc123');
 assert.equal(youtubeId('https://www.youtube.com/watch?v=xyz789'), 'xyz789');
 assert.equal(youtubeId('https://example.com/watch?v=nope'), '');
 
+assert.throws(() => pairCues(de, vtt.replaceAll('00:00:', '00:01:')), /Zeitmarken/);
 console.log('studio parser tests: OK');

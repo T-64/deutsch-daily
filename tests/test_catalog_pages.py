@@ -1,10 +1,13 @@
 import json
+from unittest.mock import patch
 import shutil
 import tempfile
 import unittest
 from pathlib import Path
 
 import build
+
+FIXTURES = Path(__file__).parent / "fixtures"
 
 
 def page_data(html):
@@ -28,20 +31,35 @@ class AppPageTests(unittest.TestCase):
         home = (self.site / "index.html").read_text()
         data = page_data(home)
         self.assertEqual(data["page"], "home")
-        self.assertTrue(data["items"])
+        self.assertEqual({i["slug"] for i in data["items"]}, set(build.publishable_slugs()))
         self.assertEqual(data["items"], sorted(data["items"], key=lambda x: x["date"], reverse=True))
         self.assertNotIn("20uhr", json.dumps(data))
         self.assertIn('src="app/assets/', home)
         self.assertNotIn('"./assets/', home)
-        for name in ("open.html", "about.html"):
-            self.assertIn('id="dd-data"', (self.site / name).read_text())
-        self.assertIn("创建本地课程", (self.site / "studio.html").read_text())
-        self.assertTrue((self.site / "assets" / "studio.js").exists())
+        for name in ("open", "about", "notebook", "stats", "archive", "studio"):
+            page = page_data((self.site / f"{name}.html").read_text())
+            self.assertEqual(page["page"], name)
+            if name in {"open", "archive", "stats", "notebook"}:
+                self.assertEqual(page["items"], data["items"])
+        dictionary = json.loads((self.site / "dictionary.json").read_text())
+        self.assertEqual(dictionary["hat"]["word"], "haben")
+        for entry in data["items"]:
+            lesson = page_data((self.site / f"{entry['slug']}.html").read_text())["lesson"]
+            self.assertTrue(all(any(c.isalnum() for c in s["zh"]) for s in lesson["sentences"]
+                                if lesson["kind"] != "reading"))
+            self.assertEqual(len(entry["indices"]), len(entry["titles"]))
+            self.assertTrue(all(0 <= i < len(lesson["sentences"]) for i in entry["indices"]))
+            if lesson["kind"] != "reading":
+                by_start = {s["from"]: s["title"] for s in lesson["stories"]}
+                self.assertEqual([by_start[i] for i in entry["indices"]], entry["titles"])
         self.assertFalse(list(self.site.glob("*-20uhr.html")))
 
     def test_legacy_video_lesson_keeps_aligned_times(self):
-        doc = json.loads((build.CONTENT / "2026-09-18.json").read_text())
-        lesson = page_data(build.render(doc))["lesson"]
+        doc = json.loads((FIXTURES / "video-2026-09-18.json").read_text())
+        meta = {"m3u8": "https://example.test/video/2026/0918/TV-example,.webl.h264.mp4,.mp4"}
+        (self.site / "2026-09-18.json").write_text(json.dumps(meta))
+        with patch.object(build, "TRANSCRIPTS", FIXTURES), patch.object(build, "META", self.site):
+            lesson = page_data(build.render(doc))["lesson"]
         self.assertEqual(lesson["kind"], "video")
         self.assertTrue(lesson["video"]["mp4"].endswith(".mp4"))
         self.assertGreater(sum(s["start"] is not None for s in lesson["sentences"]), len(lesson["sentences"]) * 0.7)
@@ -51,7 +69,8 @@ class AppPageTests(unittest.TestCase):
     def test_old_short_reading_shows_the_broadcast_not_the_rewrite(self):
         # Frozen copy of an Oct 2026 short reading (the live file has since been regenerated).
         doc = json.loads((Path(__file__).parent / "fixtures" / "reading-2026-10-20.json").read_text())
-        lesson = page_data(build.render(doc))["lesson"]
+        with patch.object(build, "TRANSCRIPTS", FIXTURES):
+            lesson = page_data(build.render(doc))["lesson"]
         texts = " ".join(s["de"] for s in lesson["sentences"])
         self.assertIn("Willkommen zur tagesschau", texts)
         self.assertNotIn(doc["news"][0]["paragraphs"][0], texts)  # the AI rewrite is not shown twice

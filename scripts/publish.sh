@@ -1,12 +1,9 @@
 #!/bin/bash
 # Deterministic direct publishing: content data AND generated pages, without a PR.
-# Usage: bash scripts/publish.sh YYYY-MM-DD [YYYY-MM-DD ...]
+# Usage: bash scripts/publish.sh [YYYY-MM-DD ...] (no dates for scheduled takedowns)
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
-if [ "$#" -eq 0 ]; then
-  echo "usage: publish.sh YYYY-MM-DD [YYYY-MM-DD ...]" >&2; exit 1
-fi
 if [ "$(git branch --show-current)" != main ]; then
   echo "publish: must run on main" >&2; exit 1
 fi
@@ -28,10 +25,15 @@ for day in "$@"; do
   for path in "data/meta/$day.json" "data/transcripts/$day.json" "data/subtitles/$day.xml"; do
     if [ -f "$path" ]; then paths+=("$path"); fi
   done
- done
-for day in "$@"; do python3 build.py "$day"; done
+done
+changes="$(mktemp)"
+trap 'rm -f -- "$changes"' EXIT
+python3 build.py --catalog --changes-file "$changes" "$@"
+while IFS= read -r path; do
+  if [ -e "$path" ] || git ls-files --error-unmatch -- "$path" >/dev/null 2>&1; then paths+=("$path"); fi
+done < "$changes"
 # Shared pages and front-end output; stage what exists now or was tracked before (deletions).
-for path in docs/index.html docs/open.html docs/about.html docs/studio.html docs/assets docs/data docs/app; do
+for path in docs/index.html docs/open.html docs/about.html docs/studio.html docs/archive.html docs/notebook.html docs/stats.html docs/dictionary.json docs/app; do
   if [ -e "$path" ] || git ls-files --error-unmatch -- "$path" >/dev/null 2>&1; then paths+=("$path"); fi
 done
 git add -A -- "${paths[@]}"

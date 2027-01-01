@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Deutsch Daily 渲染器
 
-data/content/YYYY-MM-DD.json + templates/ → docs/YYYY-MM-DD.html (+index.html)
+data/content/YYYY-MM-DD.json + docs/app/ → docs/YYYY-MM-DD.html (+index.html)
 
 词义来源:
   1. content.json 的 vocab（lemma/forms）
@@ -10,14 +10,14 @@ data/content/YYYY-MM-DD.json + templates/ → docs/YYYY-MM-DD.html (+index.html)
 
 用法:
   python3 build.py               # 渲染全部 content → docs/
-  python3 build.py 2026-08-13    # 渲染一期（+ 入口页与 assets）
+  python3 build.py 2026-08-13    # 渲染一期（+ 入口页与词典）
   python3 build.py --dict        # 用本地词典重填 dict-cache（离线，无限流）
 """
-import hashlib
+import argparse
+import tempfile
 import json
 from html import escape
 import re
-import shutil
 import sqlite3
 import sys
 from difflib import SequenceMatcher
@@ -27,6 +27,7 @@ BASE = Path(__file__).parent
 sys.path.insert(0, str(BASE / "scripts"))
 from sources import SOURCES, detect_source, parse_slug, slug_for
 from subtitle_sentences import cue_sentences
+from retention import DAY, FROZEN_DATES, read_policy
 
 DATA = BASE / "data"
 CONTENT = DATA / "content"
@@ -34,10 +35,7 @@ META = DATA / "meta"
 TRANSCRIPTS = DATA / "transcripts"
 CACHE = DATA / "dict-cache.json"
 DICT_DB = DATA / "dict" / "de-zh.sqlite"
-TEMPLATES = BASE / "templates"
-STATIC = BASE / "static"
 SITE = BASE / "docs"
-FROZEN_DATES = frozenset({"2026-07-31", "2026-08-03", "2026-08-11"})
 
 TOKEN_RE = re.compile(r"[A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß-]*")
 SENT_RE = re.compile(r"(?<=[.!?])\s+(?=[A-ZÄÖÜ])")
@@ -46,30 +44,24 @@ DE_NON_TERMINALS = {
     "bzw.", "ca.", "d.h.", "dr.", "etc.", "nr.", "prof.",
     "u.a.", "u.s.w.", "usw.", "z.b.",
 }
-# Shared page partials. Templates use __HEAD__ / __CORE__ / __FOOT__; see DESIGN.md.
-THEME_BOOT = (
-    "<script>try{var p=JSON.parse(localStorage.getItem('dd-prefs-v2')||'null')"
-    "||{},l=JSON.parse(localStorage.getItem('dd-preferences')||'null')||{},"
-    "t=p.theme||(l.theme==='dark'?'dark':'');if(t==='light'||t==='dark')"
-    "document.documentElement.dataset.theme=t}catch(e){}</script>"
-)
-FOOTER = (
-    '<footer class="foot"><div class="wrap"><span>Deutsch Daily · 简易德语新闻精读</span><nav>'
-    '<a href="index.html">往期</a><a href="open.html">用视频链接学习</a>'
-    '<a href="studio.html">本地课程工坊</a><a href="about.html">关于</a>'
-    '<a href="https://github.com/T-64/deutsch-daily" rel="noopener">GitHub</a></nav></div></footer>'
-)
-
-SKIP_CUE = re.compile(r"(gong|untertitel|norddeutscher rundfunk|willkommen zur tagesschau|"
-                      r"ich bin |das waren unsere nachrichten|das war die tagesschau)", re.I)
+SKIP_CUE = re.compile(r"^\*.*\*$|untertitel|copyright|norddeutscher rundfunk$", re.I)
 
 
 def load_cache():
-    return json.loads(CACHE.read_text()) if CACHE.exists() else {}
+    cached = json.loads(CACHE.read_text()) if CACHE.exists() else {}
+    cached.update(json.loads((DATA / "common-words.json").read_text()))
+    return {key: value for key, value in cached.items() if value.get("zh")}
 
 
 def save_cache(c):
-    CACHE.write_text(json.dumps(c, ensure_ascii=False, indent=1, sort_keys=True))
+    with tempfile.NamedTemporaryFile(mode="w", dir=CACHE.parent, delete=False) as f:
+        tmp = Path(f.name)
+        try:
+            json.dump(c, f, ensure_ascii=False, indent=1, sort_keys=True)
+            f.flush()
+            tmp.replace(CACHE)
+        finally:
+            tmp.unlink(missing_ok=True)
 
 
 _DICT = None
@@ -138,7 +130,7 @@ def local_lookup(surface: str):
         if picked:
             return picked
         lemmas = {r[0] for r in rows if r[0] and r[0].lower() not in tried}
-        for lemma in lemmas:
+        for lemma in sorted(lemmas):
             extra = dict_conn().execute(
                 "SELECT lemma, pos, zh, source, score FROM entries WHERE key=?",
                 (lemma.lower(),),
@@ -178,33 +170,27 @@ def _pick_row(rows, surface: str):
 
 def update_dict_cache(limit=None):
     wanted = set()
-    for f in sorted(CONTENT.glob("*.json")):
-        doc = json.loads(f.read_text())
-        for n in doc["news"]:
-            for p in n.get("paragraphs") or []:
-                for t in TOKEN_RE.findall(p):
-                    if len(t) >= 3:
-                        wanted.add(t)
-            for v in n.get("vocab") or []:
-                for form in v.get("forms") or []:
-                    if " " not in form and len(form) >= 3:
-                        wanted.add(form)
-    items = sorted(wanted, key=str.lower)
-    if limit:
-        items = items[:limit]
-    print(f"本地词典: 待填 {len(items)} 个词形")
-    cache = {}
-    done = fail = 0
-    for w in items:
-        r = local_lookup(w)
-        if r:
-            cache[w.lower()] = r
-            done += 1
-        else:
-            cache[w.lower()] = {"word": w, "zh": "", "pos": ""}
-            fail += 1
+    for slug in publishable_slugs():
+        doc = json.loads(content_file(slug).read_text())
+        texts = [s["de"] for s in doc.get("sentences", [])]
+        for section in doc.get("stories") or doc.get("news", []):
+            texts.extend(section.get("paragraphs", []))
+            for v in section.get("vocab", []):
+                texts.extend(v.get("forms", []))
+        for text in texts:
+            wanted.update(TOKEN_RE.findall(text))
+    items = sorted(wanted, key=lambda w: (w.lower(), w))[:limit]
+    cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
+    hits = 0
+    for word in items:
+        entry = local_lookup(word)
+        if entry:
+            cache[word.lower()] = entry
+            hits += 1
+    if not hits:
+        raise SystemExit("没有新词典结果，保留原缓存")
     save_cache(cache)
-    print(f"完成: {done} 命中, {fail} 未命中 → {CACHE}")
+    print(f"完成: {hits} 命中, {len(items) - hits} 未命中 → {CACHE}")
 
 
 def load_json(path):
@@ -230,7 +216,7 @@ def derive_mp4_url(meta):
 
 def norm_de(text):
     text = (text or "").lower().replace("ß", "ss")
-    text = re.sub(r"[^a-zäöü\s]", " ", text)
+    text = re.sub(r"[^a-zäöü0-9\s]", " ", text)
     return " ".join(text.split())
 
 
@@ -287,21 +273,6 @@ def listen_track(slug):
     return cue_sentences(data) if isinstance(data, list) else []
 
 
-def token_set(text):
-    return set(norm_de(text).split())
-
-
-def window_score(target, joined):
-    if not target or not joined:
-        return 0.0
-    ratio = SequenceMatcher(None, target, joined).ratio()
-    tt, jj = token_set(target), token_set(joined)
-    cover = len(tt & jj) / len(tt) if tt else 0.0
-    if target in joined or joined in target:
-        ratio = max(ratio, 0.9)
-    return max(ratio, cover)
-
-
 def split_de_sents(text):
     text = re.sub(r"\s+", " ", (text or "").strip())
     if not text:
@@ -326,21 +297,19 @@ def split_de_sents(text):
     return [p for p in parts if p]
 
 
-def split_zh_sents(text):
+def _split_zh(text, punctuation):
+    """Keep closing quotes and brackets with their sentence, including mid-paragraph."""
     text = re.sub(r"\s+", " ", (text or "").strip())
-    if not text:
-        return []
-    parts = re.split(r'(?<=[。！？])', text)
-    return [p.strip() for p in parts if p.strip()] or [text]
+    parts = re.findall(rf"[^{punctuation}]*[{punctuation}]+[」』）”’》]*|[^{punctuation}]+$", text)
+    return [p.strip() for p in parts if p.strip()]
+
+
+def split_zh_sents(text):
+    return _split_zh(text, "。！？")
 
 
 def split_zh_clauses(text):
-    """Expand compact Chinese translations only when sentence counts require it."""
-    text = re.sub(r"\s+", " ", (text or "").strip())
-    if not text:
-        return []
-    parts = re.split(r'(?<=[。！？；，])', text)
-    return [p.strip() for p in parts if p.strip()] or [text]
+    return _split_zh(text, "。！？；，")
 
 
 def merge_to_n(parts, n, joiner=" "):
@@ -382,71 +351,32 @@ def pair_sentences(de, zh):
     return [{"de": a, "zh": b} for a, b in zip(ds, zs)]
 
 
-FILM_CUE_RE = re.compile(
-    r"(Dazu kommt jetzt ein Film|Dazu kommt ein Film|Jetzt zeigen wir einen Film|Im Film zeigen wir)",
-    re.I,
-)
+def align_sentences(sentences, cues):
+    """Match the whole episode at once. A repeated phrase must not advance every later cue.
 
-
-def coalesce_sentence_items(paragraphs, translations):
-    """Regroup JSON that was stored one sentence per item into studio/film paragraphs."""
-    paras = list(paragraphs or [])
-    trans = list(translations or [])
-    if len(paras) < 4:
-        return paras, trans
-    singles = sum(1 for p in paras if len(split_de_sents(p)) <= 1)
-    if singles < len(paras) * 0.75:
-        return paras, trans
-    groups_de, groups_zh = [[]], [[]]
-    for de, zh in zip(paras, trans):
-        groups_de[-1].append(de)
-        groups_zh[-1].append(zh)
-        if FILM_CUE_RE.search(de):
-            groups_de.append([])
-            groups_zh.append([])
-    out_de, out_zh = [], []
-    for ds, zs in zip(groups_de, groups_zh):
-        if not ds:
+    Use only timestamps actually present in subtitles. When a cue spans two edited
+    sentences it is attributed to the first one; never invent an intermediate time.
+    """
+    lines = [norm_de(s["de"]).split() for s in sentences]
+    source = [word for line in lines for word in line]
+    track = [(word, i) for i, cue in enumerate(cues) for word in cue["norm"].split()]
+    matcher = SequenceMatcher(None, source, [w for w, _ in track], autojunk=False)
+    mapping = {}
+    for a, b, size in matcher.get_matching_blocks():
+        for offset in range(size):
+            mapping[a + offset] = track[b + offset][1]
+    pos = cursor = 0
+    for line, sentence in zip(lines, sentences):
+        matched = [mapping[i] for i in range(pos, pos + len(line)) if i in mapping and mapping[i] >= cursor]
+        pos += len(line)
+        if not matched or len(matched) < len(line) * 0.65:
             continue
-        out_de.append(" ".join(ds))
-        out_zh.append("".join(zs))
-    return out_de, out_zh
-
-
-def align_paragraphs(paragraphs, cues, cursor=0):
-    """从 cursor 起顺着字幕对齐；对不上不回退到开头。返回 (times, new_cursor)。"""
-    if not cues or not paragraphs:
-        return [(None, None)] * len(paragraphs), cursor
-    out = []
-    for para in paragraphs:
-        target = norm_de(para)
-        if not target:
-            out.append((None, None))
+        first, last = matched[0], matched[-1]
+        # Avoid spanning an unrelated clip between matching words.
+        if len(matched) < 0.45 * sum(len(c["norm"].split()) for c in cues[first:last + 1]):
             continue
-        best = (0.0, None, None, cursor)
-        limit = len(cues)
-        prefix = " ".join(target.split()[:8])
-        for i in range(cursor, limit):
-            acc = []
-            for j in range(i, min(limit, i + 16)):
-                acc.append(cues[j]["norm"])
-                joined = " ".join(acc)
-                score = window_score(target, joined)
-                if prefix and prefix in joined:
-                    score = max(score, 0.84)
-                if score > best[0]:
-                    best = (score, cues[i]["start"], cues[j]["end"], j + 1)
-                if len(joined) > len(target) * 1.8 and score < 0.45:
-                    break
-            if cues[i]["start"] - (cues[cursor]["start"] if cursor < len(cues) else 0) > 320:
-                break
-        if best[0] >= 0.62 and best[1] is not None:
-            out.append((best[1], best[2]))
-            cursor = max(cursor, best[3])
-        else:
-            out.append((None, None))
-            print(f"  [align] miss {best[0]:.2f}: {para[:48]}")
-    return out, cursor
+        sentence.update(start=cues[first]["start"], end=cues[last]["end"])
+        cursor = last + 1
 
 
 def surface_forms(lemma, forms):
@@ -552,6 +482,9 @@ def _timed(x):
 def _broadcast(doc):
     sentences = [{"de": s["de"], "zh": s.get("zh") or "", "start": _timed(s.get("start")), "end": _timed(s.get("end"))} for s in doc["sentences"]]
     stories = []
+    for sentence, original in zip(sentences, doc["sentences"]):
+        if original.get("senses"):
+            sentence["senses"] = original["senses"]
     for st in doc["stories"]:
         vocab = [x for x in (_vocab_item(v, sentences) for v in st.get("vocab") or []) if x]
         stories.append({"title": st["title"], "title_zh": st.get("title_zh") or "", "from": st["from"], "to": st["to"],
@@ -560,26 +493,32 @@ def _broadcast(doc):
     return sentences, stories, ""
 
 
+def legacy_lines(news):
+    # Preserve the original boundaries of already paired, single-sentence items.
+    return [dict(pair, start=None, end=None)
+            for de, zh in zip(news["paragraphs"], news["translations"])
+            for pair in pair_sentences(de, zh)]
+
+
 def _legacy_video(doc, slug, date, source):
     """Aligned 08–09/2026 lessons: news paragraphs paired sentence by sentence with subtitle times."""
     cues = load_transcript(slug)
     if not cues and source == "einfach" and slug != date:
         cues = load_transcript(date)
-    sentences, stories, cursor = [], [], 0
+    sentences, stories = [], []
     for n in doc["news"]:
         start = len(sentences)
-        paras, trans = coalesce_sentence_items(n.get("paragraphs") or [], n.get("translations") or [])
-        for de, zh in zip(paras, trans):
-            lines = pair_sentences(de, zh)
-            times, cursor = align_paragraphs([x["de"] for x in lines], cues, cursor)
-            sentences += [{"de": line["de"], "zh": line["zh"], "start": _timed(a), "end": _timed(b)} for line, (a, b) in zip(lines, times)]
+        sentences.extend(legacy_lines(n))
         if len(sentences) == start:
             continue
         stories.append({"title": n["title"], "title_zh": n.get("title_zh") or "", "from": start, "to": len(sentences) - 1,
                         "vocab": [x for x in (_vocab_item({**v, "example_de": example_from_source(n.get("paragraphs") or [], surface_forms(v.get("lemma") or "", v.get("forms") or [])) or v.get("example_de") or ""}) for v in n.get("vocab") or []) if x],
                         "grammar": [_grammar_item(g) for g in (n.get("grammar_points") or [])[:2]],
                         "background": n.get("background") or ""})
-    return sentences, stories, ""
+    align_sentences(sentences, cues)
+    missing = sum(s["start"] is None for s in sentences)
+    note = f"{missing} Sätze ohne Zeitmarke · nur zum Lesen" if missing else ""
+    return sentences, stories, note
 
 
 def _legacy_reading(doc, slug, date):
@@ -655,14 +594,21 @@ def catalog_item(doc, slug):
     if kind == "broadcast":
         stories = [st for st in doc["stories"] if st.get("vocab")] or doc["stories"]
         titles, titles_zh = [st["title"] for st in stories], [st.get("title_zh") or "" for st in stories]
+        indices = [st["from"] for st in stories]
         ends = [x.get("end") for x in doc["sentences"] if x.get("end") is not None]
     else:
         titles, titles_zh = [n["title"] for n in doc["news"]], [n.get("title_zh") or "" for n in doc["news"]]
+        indices = []
+        first = 0
+        for n in doc["news"]:
+            indices.append(first)
+            if kind != "reading":
+                first += len(legacy_lines(n))
         track = listen_track(slug) or (listen_track(date) if slug != date else [])
         ends = [x["end"] for x in track]
     return {"slug": slug, "date": date, "kind": kind if kind in ("broadcast", "reading") else "video", "count": len(titles),
             "duration": round(max(ends), 2) if ends else None, "titles": titles, "titles_zh": titles_zh,
-            "mp4": derive_mp4_url(meta), "urls": urls}
+            "mp4": derive_mp4_url(meta), "urls": urls, "indices": indices}
 
 
 def render(doc):
@@ -697,62 +643,51 @@ def app_page(data, title, description):
     return html.replace("<!--dd:data-->", f'<script id="dd-data" type="application/json">{to_script_json(data)}</script>')
 
 
-def asset_version():
-    digest = hashlib.sha256()
-    for path in sorted(STATIC.iterdir()):
-        if path.is_file():
-            digest.update(path.name.encode())
-            digest.update(path.read_bytes())
-    return digest.hexdigest()[:10]
+def publishable_slugs(policy=None):
+    policy = policy or read_policy(BASE)
+    return [s for s in content_slugs() if DAY.fullmatch(s) and not policy.reason(s)]
 
 
-def page(name, **replacements):
-    """Legacy static template (only the local studio still uses it)."""
-    v = asset_version()
-    html = (TEMPLATES / name).read_text()
-    html = html.replace("__HEAD__", (
-        '<meta charset="UTF-8">\n'
-        '<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">\n'
-        '<meta name="color-scheme" content="light dark">\n'
-        f'{THEME_BOOT}\n<link rel="stylesheet" href="assets/site.css?v={v}">'
-    ))
-    html = html.replace("__CORE__", f'<script src="assets/core.js?v={v}"></script>')
-    html = html.replace("__FOOT__", FOOTER).replace("__V__", v)
-    for key, value in replacements.items():
-        html = html.replace(key, value)
-    return html
+def stale_pages(visible):
+    """Only our stamped, dated HTML belongs to the publisher. Leave manual pages alone."""
+    for path in sorted(SITE.glob("*.html")):
+        slug = path.stem
+        if slug in visible or slug in FROZEN_DATES or path.is_symlink():
+            continue
+        if not DAY.fullmatch(slug.removesuffix("-20uhr")):
+            continue
+        if '<script id="dd-data" type="application/json">{"page":"lesson"' in path.read_text():
+            yield path
 
 
-def copy_assets():
-    assets = SITE / "assets"
-    assets.mkdir(parents=True, exist_ok=True)
-    wanted = {p.name for p in STATIC.iterdir() if p.is_file()}
-    for stale in assets.iterdir():
-        if stale.is_file() and stale.name not in wanted:
-            stale.unlink()
-    for name in sorted(wanted):
-        shutil.copy2(STATIC / name, assets / name)
+def preview_cleanup(after_days=None):
+    policy = read_policy(BASE, after_days=after_days)
+    visible = set(publishable_slugs(policy))
+    pages = list(stale_pages(visible))
+    print(f"Preview · {policy.today} Europe/Berlin · {len(visible)} visible · {len(pages)} to unpublish")
+    for path in pages:
+        reason = "retired" if path.stem.endswith("-20uhr") else policy.reason(path.stem) or "missing source"
+        print(f"  docs/{path.name} · {reason}")
+    print("Source files, manual pages and personal data are retained. Nothing was changed.")
 
 
-def publishable_slugs():
-    return [s for s in content_slugs() if s not in FROZEN_DATES and parse_slug(s)[1] == "einfach"]
-
-
-def build(slug=None):
+def build(slug=None, *, catalog_only=False, changes_file=None):
     SITE.mkdir(parents=True, exist_ok=True)
-    if slug:
-        if parse_slug(slug)[1] != "einfach":
-            raise SystemExit("20:00 edition is retired; only einfach is published")
-        if slug in FROZEN_DATES:
-            raise SystemExit(f"refusing to rebuild frozen page {slug}")
+    requested = [slug] if isinstance(slug, str) else slug or []
     docs = {}
     for s in sorted(publishable_slugs(), reverse=True):
         doc = json.loads(content_file(s).read_text())
+        if doc_slug(doc, s) != s or doc.get("date") != s:
+            raise SystemExit(f"source and file date disagree: {s}")
         if (doc.get("source") or detect_source(doc.get("video_page") or "")) == "einfach":
-            docs[doc_slug(doc, s)] = doc
-    if slug and slug not in docs:
-        raise SystemExit(f"no content for {slug}")
-    targets = [slug] if slug else list(docs)
+            docs[s] = doc
+    for target in requested:
+        if target not in docs:
+            raise SystemExit(f"lesson unavailable, frozen or unpublished: {target}")
+    # A restored or newly imported source must never create a dead link in the
+    # catalog, even when this invocation only updates another day.
+    missing = [s for s in docs if not (SITE / f"{s}.html").is_file()]
+    targets = list(dict.fromkeys([*requested, *missing])) if requested or catalog_only else list(docs)
     for s in targets:
         lesson = lesson_payload(docs[s], s)
         html = app_page({"page": "lesson", "lesson": lesson, "items": []}, de_title(lesson["date"]),
@@ -760,24 +695,47 @@ def build(slug=None):
         (SITE / f"{s}.html").write_text(html)
         print(f"[ok] {s}.html ({len(lesson['sentences'])} 句)")
     items = [catalog_item(doc, s) for s, doc in docs.items()]
-    for page_ in SITE.glob("*-20uhr.html"):
-        page_.unlink()
     build_index(items)
+    stale = list(stale_pages(docs))
+    if changes_file is not None:
+        changed = [f"docs/{s}.html" for s in missing] + [f"docs/{p.name}" for p in stale]
+        changes_file.write_text("".join(name + "\n" for name in changed))
+    for path in stale:
+        path.unlink()
+        print(f"[unpublish] {path.name}")
     return targets
 
 
 def build_index(items):
     desc = "tagesschau in Einfacher Sprache — Satz für Satz."
-    (SITE / "index.html").write_text(app_page({"page": "home", "items": items}, "Archiv", desc))
-    (SITE / "open.html").write_text(app_page({"page": "open", "items": items}, "Link", desc))
-    (SITE / "about.html").write_text(app_page({"page": "about"}, "Info", desc))
-    (SITE / "studio.html").write_text(page("studio.html"))
-    copy_assets()
-    print(f"[ok] index.html ({len(items)} 期) · open.html · about.html · studio.html · assets/")
+    for route, title in (("home", "Start"), ("archive", "Archiv"), ("open", "Link"),
+                         ("notebook", "Merkliste"), ("stats", "Statistik"),
+                         ("about", "Info"), ("studio", "Studio")):
+        filename = "index" if route == "home" else route
+        page = {"page": route, "items": [] if route in {"about", "studio"} else items}
+        (SITE / f"{filename}.html").write_text(app_page(page, title, desc))
+    (SITE / "dictionary.json").write_text(json.dumps(load_cache(), ensure_ascii=False, sort_keys=True,
+                                                    separators=(",", ":")) + "\n")
+    print(f"[ok] {len(items)} 期 · 7 pages · dictionary.json")
 
 
 if __name__ == "__main__":
-    if "--dict" in sys.argv:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("dates", nargs="*")
+    actions = parser.add_mutually_exclusive_group()
+    actions.add_argument("--dict", action="store_true", help="refresh the offline dictionary cache")
+    actions.add_argument("--plan", action="store_true", help="preview public lesson removals without changing files")
+    actions.add_argument("--catalog", action="store_true", help="build shared routes plus only the specified lessons")
+    parser.add_argument("--after-days", type=int, help="override retention age for preview only")
+    parser.add_argument("--changes-file", type=Path, help=argparse.SUPPRESS)
+    args = parser.parse_args()
+    if args.changes_file and not args.catalog:
+        parser.error("--changes-file requires --catalog")
+    if args.after_days is not None and not args.plan:
+        parser.error("--after-days is only available with --plan")
+    if args.dict:
         update_dict_cache()
+    elif args.plan:
+        preview_cleanup(args.after_days)
     else:
-        build(sys.argv[1] if len(sys.argv) > 1 else None)
+        build(args.dates, catalog_only=args.catalog, changes_file=args.changes_file)

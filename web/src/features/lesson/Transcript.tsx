@@ -1,10 +1,13 @@
-import { ArrowDown, Languages } from 'lucide-react';
+import { ArrowDown, Bookmark, Languages, Link2, MoreHorizontal } from 'lucide-react';
+import * as Popover from '@radix-ui/react-popover';
+import { toast } from 'sonner';
+import { lessonHref } from '@/lib/progress';
 import { AnimatePresence, motion } from 'motion/react';
-import { memo, useCallback, useEffect, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import type { Sentence } from '@/lib/data';
 import { usePlayer } from '@/lib/player';
-import { useNotebook, usePrefs } from '@/lib/store';
+import { useNotebook, usePrefs, useSentences } from '@/lib/store';
 import { clock, cn } from '@/lib/utils';
 import { trackStuck } from '@/lib/stuck';
 import { useLesson } from './context';
@@ -26,29 +29,71 @@ function Equalizer() {
   );
 }
 
+function SentenceActions({ i, saved }: { i: number; saved: boolean }) {
+  const { lesson, storyOf } = useLesson();
+  const sentence = lesson.sentences[i];
+  const toggle = useSentences(s => s.toggle);
+  const [open, setOpen] = useState(false);
+  const save = () => {
+    const { slug, date } = lesson;
+    if (toggle({ slug, date, index: i, topic: lesson.stories[storyOf(i)]?.title, de: sentence.de, zh: sentence.zh }) && !saved) {
+      toast.success('Satz gemerkt');
+    }
+    setOpen(false);
+  };
+  const share = async () => {
+    const url = new URL(lessonHref(lesson.slug, i), location.href).href;
+    try {
+      await navigator.clipboard.writeText(url);
+      toast.success('Link kopiert');
+    } catch { window.prompt('Link kopieren', url); }
+    setOpen(false);
+  };
+  return (
+    <Popover.Root open={open} onOpenChange={setOpen}>
+      <Popover.Trigger asChild>
+        <button type="button" aria-label={'Satz ' + (i + 1) + ' · Optionen'} data-action={i} className={cn(
+          'inline-grid size-8 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-fg focus-visible:opacity-100',
+          !saved && !open && 'opacity-60 lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-within:opacity-100',
+        )}>
+          {saved ? <Bookmark className="size-4 fill-current text-accent" /> : <MoreHorizontal className="size-4" />}
+        </button>
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Content side="bottom" align="end" sideOffset={4} collisionPadding={14} className="z-50 grid gap-1 rounded-2xl border bg-surface p-1.5 shadow-[var(--shadow)]">
+          <Button size="sm" variant="ghost" className="justify-start" onClick={save}><Bookmark />{saved ? 'Satz entfernen' : 'Satz merken'}</Button>
+          {!lesson.local && <Button size="sm" variant="ghost" className="justify-start" onClick={share}><Link2 />Link zum Satz</Button>}
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
+  );
+}
+
 /* Lyrics-style transcript: official sentences, timed, one Chinese line under each. */
 
 const Line = memo(function Line({
-  s, i, state, revealed, timed, saved,
+  s, i, state, revealed, timed, saved, bookmarked,
 }: {
-  s: Sentence; i: number; state: 'active' | 'past' | 'future' | 'static'; revealed: boolean; timed: boolean; saved: Set<string>;
+  s: Sentence; i: number; state: 'active' | 'past' | 'future' | 'static'; revealed: boolean; timed: boolean; saved: Set<string>; bookmarked: boolean;
 }) {
   const { tokenize, lesson } = useLesson();
   const zhMode = usePrefs(p => p.zh);
-  const showZh = !!s.zh && (zhMode === 'all' || revealed || (zhMode === 'current' && state === 'active'));
+  const automatic = zhMode === 'current' && state === 'active';
+  const showZh = !!s.zh && (zhMode === 'all' || revealed || automatic);
+  let first = true;
   const dim = state === 'past' || state === 'future';
   return (
     <motion.div
       data-i={i}
       layout="position"
       className={cn(
-        'group relative grid grid-cols-[3.25rem_1fr] gap-x-3 rounded-2xl py-2.5 pr-3 transition-[opacity,filter] duration-500 ease-out',
-        dim && 'opacity-[var(--lyric-dim)] hover:opacity-80',
-        state === 'past' && 'blur-[0.2px]',
+        'group relative grid grid-cols-[2.9rem_minmax(0,1fr)_2rem] gap-x-1.5 rounded-2xl py-2.5 transition-opacity duration-300 ease-out sm:gap-x-3',
+        timed && 'cursor-pointer',
+        dim && 'opacity-[var(--lyric-dim)] hover:opacity-90 focus-within:opacity-100',
       )}
     >
-      <div className="pt-[0.42em]">
-        {timed && (
+      <div className="pt-1">
+        {timed ? (
           <button
             type="button"
             data-seek={i}
@@ -61,19 +106,26 @@ const Line = memo(function Line({
           >
             {state === 'active' ? <Equalizer /> : clock(s.start)}
           </button>
+        ) : (
+          <button type="button" data-select={i} aria-label={'Satz ' + (i + 1)} className={cn(
+            'inline-flex h-6 items-center rounded-full px-2 font-mono text-[11px] tabular text-muted hover:bg-surface-2',
+            state === 'active' && 'text-accent',
+          )}>{String(i + 1).padStart(2, '0')}</button>
         )}
       </div>
       <div className="min-w-0">
         <p
           lang="de"
           className={cn(
-            'origin-left text-pretty font-semibold tracking-[-0.012em] text-fg transition-[transform] duration-500 ease-[var(--ease-out-expo)]',
+            'origin-left [overflow-wrap:anywhere] text-pretty font-semibold tracking-[-0.012em] text-fg transition-[transform] duration-500 ease-[var(--ease-out-expo)]',
             'text-[calc(clamp(19px,1.55vw,25px)*var(--reader-scale))] leading-[1.42]',
-            state === 'active' && 'scale-[1.035]',
+            state === 'active' && 'scale-[1.015]',
           )}
         >
-          {tokenize(s.de).map((t, k) =>
-            t.key ? (
+          {tokenize(s.de, i).map((t, k) => {
+            const focusable = first && !!t.key;
+            if (t.key) first = false;
+            return t.key ? (
               <span
                 key={k}
                 className="dd-word"
@@ -81,20 +133,21 @@ const Line = memo(function Line({
                 data-ed={lesson.gloss[t.key]?.source === 'editorial' ? '1' : undefined}
                 data-saved={saved.has(t.key) ? '1' : undefined}
                 role="button"
-                tabIndex={0}
+                tabIndex={focusable ? 0 : -1}
               >
                 {t.text}
               </span>
             ) : (
               <span key={k}>{t.text}</span>
-            ),
-          )}
-          {s.zh && zhMode !== 'all' && !showZh && (
+            );
+          })}
+          {s.zh && zhMode !== 'all' && !automatic && (
             <button
               type="button"
               data-reveal={i}
-              aria-label="Übersetzung"
-              className="ml-2 inline-flex size-6 translate-y-[-2px] items-center justify-center rounded-full align-middle text-faint opacity-0 transition hover:bg-surface-2 hover:text-fg group-hover:opacity-100 focus-visible:opacity-100 max-lg:opacity-60"
+              aria-label={revealed ? 'Übersetzung ausblenden' : 'Übersetzung'}
+              aria-pressed={revealed}
+              className="ml-2 inline-flex size-6 translate-y-[-2px] items-center justify-center rounded-full align-middle text-faint opacity-0 transition hover:bg-surface-2 hover:text-fg group-hover:opacity-100 focus-visible:opacity-100 max-lg:opacity-60 aria-pressed:opacity-100 aria-pressed:text-accent"
             >
               <Languages className="size-3.5" />
             </button>
@@ -114,6 +167,7 @@ const Line = memo(function Line({
           )}
         </AnimatePresence>
       </div>
+      <SentenceActions i={i} saved={bookmarked} />
     </motion.div>
   );
 });
@@ -130,10 +184,18 @@ export function Transcript({ scroller }: { scroller: React.RefObject<HTMLElement
   const openWord = useWordCard(s => s.open);
   const [revealed, setRevealed] = useState<Set<number>>(() => new Set());
   const [detached, setDetached] = useState(false);
-  const saved = new Set(words.map(w => w.key));
-  const timed = hasVideo;
+  const saved = useMemo(() => new Set(words.map(w => w.key)), [words]);
+  const bookmarks = useSentences(s => s.sentences);
+  const marked = useMemo(() => new Set(bookmarks.filter(s => s.slug === lesson.slug).map(s => s.index)), [bookmarks, lesson.slug]);
+  const timed = hasVideo || !!lesson.video.youtube;
 
-  const onReveal = useCallback((i: number) => setRevealed(r => new Set(r).add(i)), []);
+  useEffect(() => setRevealed(new Set()), [zhMode]);
+  const onReveal = useCallback((i: number) => setRevealed(r => {
+    const next = new Set(r);
+    if (next.has(i)) next.delete(i);
+    else next.add(i);
+    return next;
+  }), []);
 
   /* Keep the active line in the middle of what is actually visible, Apple-Music style. */
   const center = useCallback((smooth = true) => {
@@ -145,17 +207,18 @@ export function Transcript({ scroller }: { scroller: React.RefObject<HTMLElement
     if (isWindow) {
       // Phone: below the top bar + sticky video, above the bottom transport bar.
       const media = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--media-h')) || 0;
-      top = 56 + media;
-      bottom = window.innerHeight - 76;
+      const header = el.closest('section')?.querySelector('header');
+      top = 56 + media + (header?.offsetHeight ?? 0);
+      bottom = document.querySelector('[data-dock]')?.getBoundingClientRect().top ?? window.innerHeight;
     } else {
       const r = box.getBoundingClientRect();
       top = r.top + 72; // room for the pinned story header
       bottom = r.bottom;
     }
     const r = el.getBoundingClientRect();
-    const offset = r.top + r.height / 2 - (top + bottom) / 2;
+    const offset = r.top - top - Math.max(0, (bottom - top - r.height) / 2);
     if (Math.abs(offset) < 4) return;
-    (isWindow ? window : box).scrollBy({ top: offset, behavior: smooth ? 'smooth' : 'auto' });
+    (isWindow ? window : box).scrollBy({ top: offset, behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
   }, [scroller]);
 
   /* Follow the playhead; re-centre once more after the translation line has animated in. */
@@ -183,7 +246,7 @@ export function Transcript({ scroller }: { scroller: React.RefObject<HTMLElement
       if (!usePlayer.getState().started) return;
       setDetached(true);
       clearTimeout(resume);
-      resume = window.setTimeout(() => setDetached(false), 4000);
+      resume = window.setTimeout(() => { if (usePlayer.getState().playing && !useWordCard.getState().target) setDetached(false); }, 4000);
     };
     const onKey = (e: KeyboardEvent) => {
       if (['PageUp', 'PageDown', 'Home', 'End'].includes(e.key)) pause();
@@ -212,39 +275,57 @@ export function Transcript({ scroller }: { scroller: React.RefObject<HTMLElement
       const line = word.closest<HTMLElement>('[data-i]');
       const i = Number(line?.dataset.i ?? -1);
       const story = lesson.stories[lesson.stories.findIndex(s => i >= s.from && i <= s.to)];
-      openWord({ el: word, key: word.dataset.key!, surface: word.textContent || '', sentence: lesson.sentences[i]?.de || '', topic: story?.title || '' });
+      usePlayer.getState().cancelWait();
+      openWord({ index: i, sentenceZh: lesson.sentences[i]?.zh, el: word, key: word.dataset.key!, surface: word.textContent || '', sentence: lesson.sentences[i]?.de || '', topic: story?.title || '' });
       return;
     }
     const seek = el.closest<HTMLElement>('[data-seek]');
     if (seek) { setDetached(false); playFrom(Number(seek.dataset.seek)); return; }
     const reveal = el.closest<HTMLElement>('[data-reveal]');
-    if (reveal) onReveal(Number(reveal.dataset.reveal));
+    if (reveal) { onReveal(Number(reveal.dataset.reveal)); return; }
+    if (el.closest('[data-select]') || (!el.closest('button, a, [role=dialog]') && !window.getSelection()?.toString())) {
+      const row = el.closest<HTMLElement>('[data-i]');
+      if (!row) return;
+      setDetached(false);
+      usePlayer.getState().select(Number(row.dataset.i), timed);
+    }
   }
   function onKey(e: React.KeyboardEvent) {
     const word = (e.target as HTMLElement).closest('.dd-word');
+    if (word && ['ArrowLeft', 'ArrowRight'].includes(e.key)) {
+      e.preventDefault();
+      e.stopPropagation();
+      const tokens = Array.from(word.closest('p')!.querySelectorAll<HTMLElement>('.dd-word'));
+      const next = tokens[tokens.indexOf(word as HTMLElement) + (e.key === 'ArrowLeft' ? -1 : 1)];
+      if (next) {
+        (word as HTMLElement).tabIndex = -1;
+        next.tabIndex = 0;
+        next.focus();
+      }
+    }
     if (word && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); onClick(e as unknown as React.MouseEvent); }
   }
 
   const stateOf = (i: number): 'active' | 'past' | 'future' | 'static' => {
-    if (!timed || !started || active < 0) return 'static';
+    if (!started || active < 0) return 'static';
     if (i === active) return 'active';
-    return i < active ? 'past' : 'future';
+    return !timed ? 'static' : i < active ? 'past' : 'future';
   };
 
   return (
     <div onClick={onClick} onKeyDown={onKey} className="relative">
       {lesson.stories.map((story, k) => (
         <section key={k} id={`story-${k + 1}`} aria-labelledby={`story-h-${k}`} className="scroll-mt-28 pb-6">
-          <header className="dd-stick sticky top-0 z-10 -mx-3 mb-1 rounded-b-2xl px-3 pb-3 pt-6">
+          <header className="dd-stick sticky top-0 z-10 -mx-3 mb-1 rounded-b-2xl px-3 pb-3 pt-4 lg:pt-6">
             <div className="flex items-baseline gap-3">
               <span className="font-mono text-[11px] tabular text-accent">{String(k + 1).padStart(2, '0')}</span>
-              <h2 id={`story-h-${k}`} lang="de" className="font-serif text-[28px] leading-tight tracking-[-0.01em] text-fg">{story.title}</h2>
+              <h2 id={`story-h-${k}`} lang="de" className="break-words font-serif text-[25px] lg:text-[28px] leading-tight tracking-[-0.01em] text-fg">{story.title}</h2>
             </div>
             {story.title_zh && zhMode !== 'hidden' && <p className="mt-0.5 pl-[calc(11px*2+12px)] text-[13px] text-muted">{story.title_zh}</p>}
           </header>
           {lesson.sentences.slice(story.from, story.to + 1).map((s, j) => {
             const i = story.from + j;
-            return <Line key={i} s={s} i={i} state={stateOf(i)} revealed={revealed.has(i)} timed={timed && s.start != null} saved={saved} />;
+            return <Line key={i} s={s} i={i} state={stateOf(i)} revealed={revealed.has(i)} timed={timed && s.start != null} saved={saved} bookmarked={marked.has(i)} />;
           })}
         </section>
       ))}

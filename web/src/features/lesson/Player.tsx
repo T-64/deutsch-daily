@@ -1,12 +1,11 @@
-import { AudioLines, ExternalLink, Maximize, Minimize, Minus, Pause, Play, Plus, Repeat1, RotateCcw, SkipBack, SkipForward, StepForward, Timer, Video } from 'lucide-react';
+import { AudioLines, ExternalLink, Maximize, Minimize, Minus, Pause, Play, Plus, RotateCcw, SkipBack, SkipForward, Timer, VideoOff, ChevronDown, FolderOpen, RefreshCw, Repeat, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Segmented } from '@/components/ui/segmented';
 import { Slider } from '@/components/ui/slider';
 import { Tip } from '@/components/ui/tooltip';
 import { usePlayer } from '@/lib/player';
-import { usePrefs, useSync, type PlayMode } from '@/lib/store';
+import { RATES, usePrefs, useSync, type PlayMode } from '@/lib/store';
 import { clock, cn } from '@/lib/utils';
 import { useLesson } from './context';
 
@@ -38,8 +37,8 @@ function AudioCard() {
   const playing = usePlayer(s => s.playing);
   const story = lesson.stories[storyOf(active)] ?? lesson.stories[0];
   return (
-    <div className="relative flex aspect-[16/7] items-end overflow-hidden rounded-[22px] border border-line bg-gradient-to-br from-surface-2 via-surface to-bg-2 p-6">
-      <div className="absolute inset-x-6 top-6 flex h-16 items-end gap-[3px]" aria-hidden>
+    <div className="relative flex h-36 max-lg:h-20 items-end overflow-hidden rounded-[22px] border border-line bg-gradient-to-br from-surface-2 via-surface to-bg-2 p-6">
+      <div className="absolute inset-x-6 top-6 flex h-16 max-lg:top-2 max-lg:h-5 items-end gap-[3px]" aria-hidden>
         {Array.from({ length: 48 }, (_, k) => (
           <motion.span
             key={k}
@@ -50,7 +49,7 @@ function AudioCard() {
         ))}
       </div>
       <div className="relative">
-        <p lang="de" className="font-serif text-3xl leading-tight text-fg">{story?.title}</p>
+        <p lang="de" className="font-serif text-3xl leading-tight text-fg max-lg:line-clamp-1 max-lg:text-2xl">{story?.title}</p>
       </div>
     </div>
   );
@@ -72,18 +71,24 @@ export function Player() {
     attach(ref.current);
     setStage(stage.current);
     return () => { attach(null); setStage(null); };
-  }, [attach, setStage]);
+  }, [attach, setStage, lesson.video.mp4]);
 
-  if (!lesson.video.mp4) return null;
+  if (!lesson.video.mp4 && lesson.video.youtube) {
+    return <iframe data-youtube className="aspect-video w-full rounded-2xl max-lg:max-h-[32dvh]" title="YouTube"
+      src={`https://www.youtube.com/embed/${encodeURIComponent(lesson.video.youtube)}?enablejsapi=1`}
+      allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />;
+  }
+  if (!lesson.video.mp4) return <ReadingMode failed={false} />;
+  const audio = audioOnly || lesson.video.audio;
   return (
-    <div className="relative isolate">
-      {!failed && !audioOnly && <Ambient video={el} />}
+    <div className="relative isolate shrink-0">
+      {!failed && !audio && <Ambient video={el} />}
       <div
         ref={stage}
         className={cn(
           'group/stage relative overflow-hidden rounded-[22px] bg-black shadow-[var(--shadow)] ring-1 ring-white/10',
           '[&:fullscreen]:flex [&:fullscreen]:items-center [&:fullscreen]:rounded-none [&:fullscreen]:ring-0',
-          audioOnly && !fullscreen && 'hidden', failed && 'hidden',
+          audio && !fullscreen && 'hidden', failed && 'hidden',
         )}
       >
         <video
@@ -93,23 +98,32 @@ export function Player() {
           preload="metadata"
           crossOrigin={undefined}
           onClick={toggle}
-          className="block aspect-video w-full cursor-pointer bg-black object-contain group-[:fullscreen]/stage:h-full group-[:fullscreen]/stage:aspect-auto"
+          className="block aspect-video max-lg:max-h-[32dvh] group-[:fullscreen]/stage:max-h-none w-full cursor-pointer bg-black object-contain group-[:fullscreen]/stage:h-full group-[:fullscreen]/stage:aspect-auto"
         />
         <BigPlay />
         {fullscreen && <KinoBar />}
       </div>
-      {audioOnly && !failed && <AudioCard />}
-      {failed && (
-        <div className="flex aspect-video flex-col items-center justify-center gap-3 rounded-[22px] border border-line bg-surface p-6 text-center">
-          <Video className="size-6 text-faint" />
+      {audio && !failed && <AudioCard />}
+      {failed && <ReadingMode failed />}
+    </div>
+  );
+}
 
-          {lesson.video.page && (
-            <Button asChild variant="outline" size="sm">
-              <a href={lesson.video.page} target="_blank" rel="noreferrer">tagesschau.de <ExternalLink /></a>
-            </Button>
-          )}
-        </div>
+function ReadingMode({ failed }: { failed: boolean }) {
+  const { lesson } = useLesson();
+  const retry = usePlayer(s => s.retry);
+  return (
+    <div className="flex flex-wrap items-center gap-2 rounded-2xl border bg-surface/75 p-3 lg:p-5" role="status">
+      <VideoOff className="size-4 text-muted" />
+      <span className="mr-auto text-sm font-medium">{failed ? 'Medium nicht verfügbar' : 'Lesemodus'}</span>
+      {failed && <Button variant="secondary" size="sm" onClick={retry}><RefreshCw />Erneut laden</Button>}
+      {lesson.local && <Button size="sm" onClick={() => window.dispatchEvent(new Event('dd-reattach'))}><FolderOpen />Datei wählen</Button>}
+      {failed && lesson.video.page && (
+        <Button asChild variant="outline" size="sm">
+          <a href={lesson.video.page} target="_blank" rel="noreferrer">Original <ExternalLink /></a>
+        </Button>
       )}
+      <p className="w-full text-xs text-muted">Du kannst den Text auch ohne Wiedergabe lesen.</p>
     </div>
   );
 }
@@ -238,74 +252,116 @@ export function SyncControl() {
   );
 }
 
-export function Transport({ compact = false }: { compact?: boolean }) {
-  const p = usePlayer();
-  const prefs = usePrefs();
-  const disabled = !p.el || p.failed;
+function Choice({ label, value, onChange, children }: {
+  label: string; value: string | number; onChange: (value: string) => void; children: React.ReactNode;
+}) {
   return (
-    <div className={cn('grid gap-3', disabled && 'pointer-events-none opacity-50')}>
-      <div className="flex items-center gap-1">
-        <Tip label="Zurück" kbd="←"><Button variant="ghost" size="icon" aria-label="Zurück" onClick={() => p.step(-1)}><SkipBack /></Button></Tip>
-        <Tip label={p.playing ? 'Pause' : 'Abspielen'} kbd="Space">
-          <Button variant="default" size="icon-lg" aria-label={p.playing ? 'Pause' : 'Abspielen'} onClick={p.toggle} className="mx-1">
-            {p.playing ? <Pause className="size-5 fill-current" /> : <Play className="ml-0.5 size-5 fill-current" />}
-          </Button>
-        </Tip>
-        <Tip label="Weiter" kbd="→"><Button variant="ghost" size="icon" aria-label="Weiter" onClick={() => p.step(1)}><SkipForward /></Button></Tip>
-        <Tip label="Wiederholen" kbd="R"><Button variant="ghost" size="icon" aria-label="Wiederholen" onClick={p.replay}><RotateCcw /></Button></Tip>
-        <span className="ml-auto font-mono text-xs tabular text-muted">{clock(p.time)} <span className="text-faint">/ {clock(p.duration || 0)}</span></span>
-      </div>
-      <div className="relative">
+    <label className="relative inline-flex items-center">
+      <select aria-label={label} title={label} value={value} onChange={event => onChange(event.target.value)}
+        className="h-9 cursor-pointer appearance-none rounded-full border border-line-2 bg-surface py-1 pl-3 pr-7 text-[13px] font-medium text-fg hover:border-muted">
+        {children}
+      </select>
+      <ChevronDown className="pointer-events-none absolute right-2 size-3.5 text-muted" />
+    </label>
+  );
+}
+
+export function Timeline() {
+  const p = usePlayer();
+  return (
+    <div className="relative">
       <Chapters duration={p.duration} />
+      {p.region && p.duration > 0 && (
+        <span className="pointer-events-none absolute top-1/2 z-10 h-1 min-w-0.5 -translate-y-1/2 rounded-full bg-accent"
+          style={{ left: (p.region.a / p.duration * 100) + '%', width: ((p.region.b ?? p.region.a) - p.region.a) / p.duration * 100 + '%' }} />
+      )}
       <Slider
         value={[p.duration ? (p.time / p.duration) * 1000 : 0]}
         max={1000}
         step={1}
+        disabled={!p.duration}
         buffered={p.buffered}
         onValueChange={([v]) => p.seekRatio(v / 1000)}
         aria-label="Position"
       />
-      </div>
-      {!compact && (
-        <div className="flex flex-wrap items-center gap-2">
-          <Segmented<PlayMode>
-            size="sm"
-            label="Modus"
-            value={prefs.mode}
-            onChange={mode => prefs.set({ mode })}
-            options={[
-              { value: 'flow', label: <Play className="size-3.5" />, title: 'Durchgehend' },
-              { value: 'stop', label: <StepForward className="size-3.5" />, title: 'Satz für Satz' },
-              { value: 'loop', label: <Repeat1 className="size-3.5" />, title: 'Schleife' },
-            ]}
-          />
-          <Segmented<string>
-            size="sm"
-            label="Tempo"
-            value={String(prefs.rate)}
-            onChange={v => prefs.set({ rate: Number(v) })}
-            options={['0.75', '0.9', '1'].map(v => ({ value: v, label: `${v}×` }))}
-          />
-          <SyncControl />
-          <Tip label={prefs.audioOnly ? 'Video' : 'Nur Audio'}>
-            <Button
-              variant={prefs.audioOnly ? 'secondary' : 'ghost'}
-              size="icon-sm"
-              aria-label="Nur Audio"
-              aria-pressed={prefs.audioOnly}
-              onClick={() => prefs.set({ audioOnly: !prefs.audioOnly })}
-              className={cn('ml-auto', prefs.audioOnly && 'text-accent')}
-            >
-              <AudioLines />
+    </div>
+  );
+}
+
+export function Transport({ compact = false }: { compact?: boolean }) {
+  const p = usePlayer();
+  const prefs = usePrefs();
+  const { lesson } = useLesson();
+  if (!p.el || p.failed) return null;
+  const region = p.region;
+  const abLabel = region?.b != null ? 'A–B beenden' : region ? 'Ende B setzen' : 'Start A setzen';
+  return (
+    <div className="grid gap-2.5">
+      {!compact && <>
+        <div className="flex flex-wrap items-center gap-1">
+          <Tip label="Zurück" kbd="←"><Button variant="ghost" size="icon" aria-label="Zurück" onClick={() => p.step(-1)}><SkipBack /></Button></Tip>
+          <Tip label={p.playing ? 'Pause' : 'Abspielen'} kbd="Space">
+            <Button variant="accent" size="icon-lg" aria-label={p.playing ? 'Pause' : 'Abspielen'} onClick={p.toggle} className="mx-1">
+              {p.playing ? <Pause className="size-5 fill-current" /> : <Play className="ml-0.5 size-5 fill-current" />}
             </Button>
           </Tip>
-          <Tip label="Vollbild" kbd="F">
-            <Button variant="ghost" size="icon-sm" aria-label="Vollbild" onClick={() => { prefs.set({ audioOnly: false }); p.toggleFullscreen(); }}>
-              <Maximize />
-            </Button>
-          </Tip>
+          <Tip label="Weiter" kbd="→"><Button variant="ghost" size="icon" aria-label="Weiter" onClick={() => p.step(1)}><SkipForward /></Button></Tip>
+          <Tip label="Wiederholen" kbd="R"><Button variant="ghost" size="icon" aria-label="Wiederholen" onClick={p.replay}><RotateCcw /></Button></Tip>
+          <span className="ml-auto font-mono text-xs tabular text-muted">{clock(p.time)} <span className="text-faint">/ {clock(p.duration || lesson.duration)}</span></span>
         </div>
-      )}
+        <Timeline />
+      </>}
+      <div className="flex flex-wrap items-center gap-2">
+        <Choice label="Modus" value={prefs.mode} onChange={mode => prefs.set({ mode: mode as PlayMode })}>
+          <option value="flow">Durchgehend</option>
+          <option value="stop">Satz für Satz</option>
+          <option value="loop">Schleife</option>
+        </Choice>
+        <Choice label="Tempo" value={prefs.rate} onChange={v => prefs.set({ rate: Number(v) })}>
+          {RATES.map(rate => <option key={rate} value={rate}>{rate}×</option>)}
+        </Choice>
+        <Tip label={abLabel}>
+          <Button size="sm" variant={region ? 'accent' : 'outline'} className="h-9 gap-1 px-2.5" aria-label={abLabel}
+            aria-pressed={!!region} onClick={p.markRegion} disabled={!p.ready}>
+            {region?.b != null ? <X /> : <Repeat />} {region && !region.b ? 'B' : 'A–B'}
+          </Button>
+        </Tip>
+        {!lesson.video.audio && (
+          <div className="ml-auto inline-flex items-center gap-1">
+            <Tip label={prefs.audioOnly ? 'Video' : 'Nur Audio'}>
+              <Button variant={prefs.audioOnly ? 'secondary' : 'ghost'} size="icon-sm" aria-label="Nur Audio"
+                aria-pressed={prefs.audioOnly} onClick={() => prefs.set({ audioOnly: !prefs.audioOnly })}>
+                <AudioLines />
+              </Button>
+            </Tip>
+            {!compact && (
+              <Tip label="Vollbild" kbd="F">
+                <Button variant="ghost" size="icon-sm" aria-label="Vollbild" onClick={p.toggleFullscreen}><Maximize /></Button>
+              </Tip>
+            )}
+          </div>
+        )}
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        {region ? (
+          <Button size="sm" variant="secondary" onClick={p.resetMode} aria-label="Bereich zurücksetzen">
+            A {clock(region.a)} – B {region.b != null ? clock(region.b) : '…'} <X />
+          </Button>
+        ) : prefs.mode === 'stop' ? (
+          <Choice label="Pause nach jedem Satz" value={prefs.pauseSeconds} onChange={v => prefs.set({ pauseSeconds: Number(v) })}>
+            <option value="0">Manuell weiter</option>
+            {[1, 2, 3, 5, 10].map(v => <option key={v} value={v}>{v} s Pause</option>)}
+          </Choice>
+        ) : prefs.mode === 'loop' && (
+          <Choice label="Wiederholungen" value={prefs.repetitions} onChange={v => prefs.set({ repetitions: Number(v) })}>
+            <option value="0">Endlos</option>
+            {[2, 3, 5].map(v => <option key={v} value={v}>{v}× hören</option>)}
+          </Choice>
+        )}
+        <SyncControl />
+        <Button variant="ghost" size="sm" className="ml-auto text-muted" onClick={p.restart}>Von vorn</Button>
+      </div>
+      {p.waiting && <Button variant="secondary" size="sm" onClick={p.cancelWait}>Automatisch weiter · Abbrechen</Button>}
     </div>
   );
 }

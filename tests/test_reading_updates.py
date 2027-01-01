@@ -1,4 +1,5 @@
 import argparse
+import contextlib
 import io
 import json
 import sys
@@ -66,6 +67,24 @@ class ReadingUpdateTests(unittest.TestCase):
         self.assertEqual(doc['video_page'], self.FIELDS['video_page'])
         updates.validate(doc)
 
+    def test_sentence_senses_are_verified_and_survive_rendering(self):
+        import build
+        cues = [{'start': i, 'end': i + 0.9, 'text': text}
+                for i, text in enumerate(['Guten Tag.', 'Die Bank ist alt.', 'Bis bald.'])]
+        entry = {'form': 'Bank', 'word': 'die Bank, Bänke', 'pos': 'Substantiv', 'zh': '长椅'}
+        reply = {'zh': ['你好。', '这张长椅很旧。', '再见。'],
+                 'stories': [{'title': 'Sitzplatz', 'title_zh': '座位', 'from': 0, 'to': 2}],
+                 'senses': [None, dict(entry, i=-1), dict(entry, i=0), dict(entry, i=1, form='bank'),
+                            dict(entry, i=1, zh='?'), dict(entry, i=1), dict(entry, i=1)]}
+        with patch.object(updates, 'ai_json', return_value=reply) as model:
+            doc = updates.generate(self.FIELDS, cues)
+        model.assert_called_once()
+        updates.validate(doc)
+        result = build.lesson_payload(doc)['sentences']
+        self.assertNotIn('senses', result[0])
+        self.assertEqual(result[1]['senses'], [entry])
+        self.assertNotIn('senses', result[2])
+
     def test_translation_that_never_fills_every_sentence_is_rejected(self):
         cues = [{'start': i, 'end': i + 0.5, 'text': f'Satz {i}.'} for i in range(4)]
         # A 3-item list for 4 sentences can't be aligned, so it is discarded and re-asked; it never completes.
@@ -74,7 +93,7 @@ class ReadingUpdateTests(unittest.TestCase):
                 patch.object(updates.urllib.request, 'urlopen', side_effect=lambda *a, **k: self.ai_reply(reply)) as call:
             with self.assertRaisesRegex(ValueError, '4 of 4 sentences still untranslated'):
                 updates.generate(self.FIELDS, cues)
-        self.assertEqual(call.call_count, 4)  # combined call + 3 refill rounds
+        self.assertEqual(call.call_count, 3)  # combined call + 2 refill rounds
 
     def test_missing_translations_are_refilled_without_regenerating_the_day(self):
         cues = [{'start': i, 'end': i + 0.5, 'text': f'Satz {i}.'} for i in range(4)]
@@ -104,6 +123,27 @@ class ReadingUpdateTests(unittest.TestCase):
         self.assertEqual([(v['key'], v['sentence'], v['forms']) for v in out['vocab']], [('gesetz', 1, ['Gesetz']), ('bald', 2, ['bald'])])
         self.assertEqual(out['grammar_points'], [])  # cited a sentence outside its story
 
+    def test_130_sentences_fit_one_request_with_bounded_senses(self):
+        n = 130
+        cues = [{'start': i, 'end': i + 0.5, 'text': f'Das ist Satz {i}.'} for i in range(n)]
+        reply = {'stories': [{'title': 'Alles', 'title_zh': '全部', 'from': 0, 'to': n - 1}],
+                 'zh': [f'句子{i}' for i in range(n)],
+                 'senses': [{'i': i, 'form': 'Satz', 'pos': 'Substantiv', 'word': 'der Satz', 'zh': '句子'}
+                            for i in range(15)]}
+        with patch.object(updates, 'ai_json', return_value=reply) as model:
+            doc = updates.generate(self.FIELDS, cues)
+        model.assert_called_once()
+        self.assertEqual(sum(len(s.get('senses', [])) for s in doc['sentences']), 10)
+        updates.validate(doc)
+
+    def test_exhausted_requests_do_not_regenerate_the_entire_day(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(updates, 'ROOT', Path(tmp)), \
+                patch.object(updates, 'sync_audio'), patch.object(updates, 'ebu_to_cues', return_value=[]), \
+                patch.object(updates, 'generate', side_effect=updates.RequestExhausted('incomplete')) as model:
+            with self.assertRaises(updates.RequestExhausted):
+                updates.refresh(self.FIELDS, b'<source/>', False)
+        model.assert_called_once()
+
     def test_long_broadcasts_are_translated_in_chunks(self):
         n = updates.COMBINED_LIMIT + 31
         cues = [{'start': i, 'end': i + 0.5, 'text': f'Das ist Satz {i}.'} for i in range(n)]
@@ -120,7 +160,7 @@ class ReadingUpdateTests(unittest.TestCase):
         with patch.dict(updates.os.environ, {'GLM_API_KEY': 'unit-test-placeholder'}), \
                 patch.object(updates.urllib.request, 'urlopen', side_effect=fake_urlopen):
             doc = updates.generate(self.FIELDS, cues)
-        self.assertEqual(seen, [(0, 59), (60, 119), (120, n - 1), (0, n - 1)])
+        self.assertEqual(seen, [(0, 89), (90, n - 1), (0, n - 1)])
         self.assertEqual(doc['sentences'][75]['zh'], '句子75')
         self.assertEqual(len(doc['sentences']), n)
         updates.validate(doc)
@@ -239,6 +279,9 @@ class ReadingUpdateTests(unittest.TestCase):
                     patch.object(updates, 'parse_fields', return_value=dict(fields)), \
                     patch.object(updates, 'ebu_to_cues', return_value=[{'text': 'Mieten'}] * 8):
                 editions = updates.discover(SOURCE, date(2026, 12, 12), date(2026, 12, 18), failures, today=date(2026, 12, 19))
+                with contextlib.redirect_stdout(io.StringIO()) as log:
+                    updates.discover(SOURCE, date(2026, 12, 12), date(2026, 12, 18), failures, today=date(2026, 12, 21))
+                self.assertIn('unavailable: 2026-12-18', log.getvalue())
         self.assertEqual((editions, failures), ([], []))
 
     def test_broken_source_fails_the_morning_after_then_is_only_reported(self):

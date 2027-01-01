@@ -1,8 +1,9 @@
 /* Page payloads written by build.py into <script id="dd-data" type="application/json">. */
 
-export interface Gloss { word: string; zh: string; pos: string; example?: string; source: 'editorial' | 'dict' | 'user' }
+export interface Gloss { word: string; zh: string; pos: string; example?: string; source: 'editorial' | 'dict' | 'user' | 'context' | 'ai' }
 
-export interface Sentence { de: string; zh: string; start: number | null; end: number | null }
+export interface Sense { form: string; word: string; pos: string; zh: string }
+export interface Sentence { senses?: Sense[]; de: string; zh: string; start: number | null; end: number | null }
 
 export interface Vocab { key: string; lemma: string; pos: string; zh: string; example_de: string; example_zh: string }
 export interface Grammar { title: string; summary: string; example_de: string; example_zh: string }
@@ -18,6 +19,8 @@ export interface Story {
 }
 
 export interface Lesson {
+  local?: boolean;
+  title?: string;
   slug: string;
   date: string;
   show: string;
@@ -25,7 +28,7 @@ export interface Lesson {
   kind: 'broadcast' | 'video' | 'reading';
   note: string;
   source_url: string;
-  video: { mp4: string; embed: string; page: string };
+  video: { youtube?: string; audio?: boolean; mp4: string; embed: string; page: string };
   duration: number | null;
   sentences: Sentence[];
   stories: Story[];
@@ -40,6 +43,7 @@ export interface CatalogItem {
   kind: Lesson['kind'];
   count: number;
   duration: number | null;
+  indices?: number[];
   titles: string[];
   titles_zh: string[];
   mp4: string;
@@ -47,7 +51,7 @@ export interface CatalogItem {
 }
 
 export type Page =
-  | { page: 'home'; items: CatalogItem[] }
+  | { page: 'home' | 'archive' | 'notebook' | 'stats' | 'studio'; items: CatalogItem[] }
   | { page: 'lesson'; lesson: Lesson; items: CatalogItem[] }
   | { page: 'about' }
   | { page: 'open'; items: CatalogItem[] };

@@ -1,4 +1,4 @@
-import { ArrowLeft, BookOpen, Captions, ExternalLink, EyeOff, Languages, Maximize, Pause, Play, Repeat1, SkipBack, SkipForward, StepForward } from 'lucide-react';
+import { ArrowLeft, BookMarked, BookOpen, Captions, CheckCheck, CircleCheck, ExternalLink, EyeOff, Languages, Maximize, Pause, Play, RotateCcw, SkipBack, SkipForward, SlidersHorizontal } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels';
@@ -9,11 +9,12 @@ import { Segmented } from '@/components/ui/segmented';
 import { Tip } from '@/components/ui/tooltip';
 import type { Lesson } from '@/lib/data';
 import { usePlayer } from '@/lib/player';
-import { recent, usePrefs, useSync, type PlayMode, type ZhMode } from '@/lib/store';
-import { cn, de } from '@/lib/utils';
+import { usePrefs, useSync, type ZhMode } from '@/lib/store';
+import { linkIndex, readProgress, setCompleted, trackProgress, type Progress } from '@/lib/progress';
+import { clock, cn, de } from '@/lib/utils';
 import { trackStuck } from '@/lib/stuck';
 import { LessonProvider, useLesson } from '@/features/lesson/context';
-import { Player, Transport } from '@/features/lesson/Player';
+import { Player, Timeline, Transport } from '@/features/lesson/Player';
 import { Study } from '@/features/lesson/Study';
 import { Transcript } from '@/features/lesson/Transcript';
 import { WordCard, useWordCard } from '@/features/lesson/WordCard';
@@ -37,14 +38,16 @@ function useKeyboard(slug: string) {
     const order: ZhMode[] = ['hidden', 'current', 'all'];
     const on = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
-      if (e.metaKey || e.ctrlKey || e.altKey || t.closest('input, textarea, select, [contenteditable], [role="dialog"], [role="menu"]')) return;
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.isComposing ||
+          t.closest('input, textarea, select, button, a, [contenteditable], [role="slider"], [role="button"], [role="separator"], [role="dialog"], [role="menu"]') ||
+          useWordCard.getState().target) return;
       const p = usePlayer.getState();
-      if (e.key === ' ' && !t.closest('.dd-word')) { e.preventDefault(); p.toggle(); }
+      if (e.key === ' ') { e.preventDefault(); p.toggle(); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); p.step(-1); }
       else if (e.key === 'ArrowRight') { e.preventDefault(); p.step(1); }
       else if (e.key === 'r' || e.key === 'R') p.replay();
       else if (e.key === 't' || e.key === 'T') set({ zh: order[(order.indexOf(zh) + 1) % order.length] });
-      else if (e.key === 'f' || e.key === 'F') { set({ audioOnly: false }); p.toggleFullscreen(); }
+      else if (e.key === 'f' || e.key === 'F') p.toggleFullscreen();
       else if (e.key === '[' || e.key === ']') {
         const sync = useSync.getState();
         const d = (sync.offsets[slug] ?? 0) + (e.key === ']' ? 0.25 : -0.25);
@@ -77,19 +80,38 @@ function ZhToggle({ size = 'md' }: { size?: 'sm' | 'md' }) {
 function Masthead() {
   const { lesson } = useLesson();
   const href = lesson.video.page || lesson.source_url;
+  const [done, setDone] = useState(() => !!readProgress()[lesson.slug]?.completed);
+  useEffect(() => {
+    const change = (e: Event) => setDone((e as CustomEvent<Progress>).detail.completed);
+    window.addEventListener('dd-progress', change);
+    return () => window.removeEventListener('dd-progress', change);
+  }, []);
+  const label = done ? 'Erneut üben' : 'Als gelernt markieren';
   return (
-    <div className="flex items-end justify-between gap-4">
-      <div>
-        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">{de(lesson.date, { weekday: 'long' })}</p>
-        <h1 className="mt-2 font-serif text-[clamp(44px,4.2vw,64px)] leading-[0.9] tracking-[-0.02em] text-fg">
-          {de(lesson.date, { day: 'numeric' })}. <span className="italic text-fg-2">{de(lesson.date, { month: 'long' })}</span>
-        </h1>
+    <div>
+      <div className="flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+            {lesson.local ? 'Studio' : de(lesson.date, { weekday: 'long' })} · {lesson.sentences.length} Sätze
+          </p>
+          <h1 className="mt-1.5 break-words font-serif text-[clamp(34px,3.8vw,56px)] leading-[1.05] tracking-[-0.02em] text-fg">
+            {lesson.local ? lesson.title : <>{de(lesson.date, { day: 'numeric' })}. <i className="text-fg-2">{de(lesson.date, { month: 'long' })}</i></>}
+          </h1>
+        </div>
+        <div className="flex shrink-0 gap-1">
+          <Tip label={label}>
+            <Button variant={done ? 'secondary' : 'outline'} size="icon" aria-label={label} aria-pressed={done} onClick={() => setCompleted(lesson, !done)}>
+              {done ? <CheckCheck className="text-accent" /> : <CircleCheck />}
+            </Button>
+          </Tip>
+          {href && (
+            <Tip label="Quelle öffnen">
+              <Button asChild variant="ghost" size="icon" aria-label="Quelle öffnen"><a href={href} target="_blank" rel="noreferrer"><ExternalLink /></a></Button>
+            </Tip>
+          )}
+        </div>
       </div>
-      {href && (
-        <Tip label="tagesschau.de">
-          <Button asChild variant="ghost" size="icon" aria-label="tagesschau.de"><a href={href} target="_blank" rel="noreferrer"><ExternalLink /></a></Button>
-        </Tip>
-      )}
+      {lesson.note && <p className="mt-3 text-xs leading-relaxed text-muted">{lesson.note}</p>}
     </div>
   );
 }
@@ -136,8 +158,8 @@ function Desktop() {
   const [tab, setTab] = useState('story');
   return (
     <PanelGroup direction="horizontal" autoSaveId="dd-lesson-split" className="!h-[calc(100dvh-56px)]">
-      <Panel defaultSize={42} minSize={30} maxSize={58} className="flex">
-        <div className="flex min-h-0 w-full flex-col gap-6 overflow-y-auto px-8 pb-8 pt-7 scrollbar-thin xl:px-10">
+      <Panel defaultSize={42} minSize={36} maxSize={58} className="flex">
+        <div className="flex min-h-0 w-full flex-col gap-5 overflow-y-auto px-5 pb-8 pt-5 scrollbar-thin xl:px-8">
           <Masthead />
           <Player />
           <Transport />
@@ -157,59 +179,57 @@ function Desktop() {
 }
 
 function Mobile() {
+  const { lesson } = useLesson();
   const media = useRef<HTMLDivElement>(null);
   const doc = useRef<HTMLElement | null>(document.scrollingElement as HTMLElement);
   const [drawer, setDrawer] = useState<string | null>(null);
   const p = usePlayer();
-  const prefs = usePrefs();
-  const modes: { v: PlayMode; icon: React.ReactNode; label: string }[] = [
-    { v: 'flow', icon: <Play className="size-4" />, label: 'Durchgehend' },
-    { v: 'stop', icon: <StepForward className="size-4" />, label: 'Satz für Satz' },
-    { v: 'loop', icon: <Repeat1 className="size-4" />, label: 'Schleife' },
-  ];
+  const controls = !!p.el && !p.failed;
   useLayoutEffect(() => {
     const el = media.current;
     if (!el) return;
-    const ro = new ResizeObserver(() => document.documentElement.style.setProperty('--media-h', `${el.offsetHeight}px`));
+    const ro = new ResizeObserver(() => {
+      const height = getComputedStyle(el).position === 'sticky' ? el.offsetHeight : 0;
+      document.documentElement.style.setProperty('--media-h', height + 'px');
+    });
     ro.observe(el);
     const untrack = trackStuck(window, '[data-media]');
-    return () => { ro.disconnect(); untrack(); };
+    return () => { ro.disconnect(); untrack(); document.documentElement.style.removeProperty('--media-h'); };
   }, []);
   return (
     <>
-      <div className="px-4 pb-4 pt-5"><Masthead /></div>
-      <div ref={media} data-media className="dd-stick sticky top-14 z-20 px-3 pb-2 pt-1">
+      <div className="px-4 pb-3 pt-4"><Masthead /></div>
+      <div ref={media} data-media className={cn('px-3 pb-2 pt-1',
+        (controls || lesson.video.youtube) && 'dd-stick sticky top-14 z-20 [@media(max-height:460px)]:static')}>
         <Player />
       </div>
-      <div className="px-4 pb-40 [--sticky-top:calc(56px+var(--media-h,0px))] [&_header.sticky]:top-[var(--sticky-top)]">
+      <div className="px-4 pb-44 [--sticky-top:calc(56px+var(--media-h,0px))] [&_header.sticky]:top-[var(--sticky-top)]">
         <Transcript scroller={doc} />
       </div>
-      <div className="fixed inset-x-0 bottom-0 z-30 dd-frost border-t border-line px-3 pb-[calc(10px+env(safe-area-inset-bottom))] pt-2.5 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-xl items-center gap-1">
-          <Button variant="ghost" size="icon" aria-label="Zurück" onClick={() => p.step(-1)} disabled={!p.el}><SkipBack /></Button>
-          <Button size="icon-lg" aria-label={p.playing ? 'Pause' : 'Abspielen'} onClick={p.toggle} disabled={!p.el || p.failed}>
-            {p.playing ? <Pause className="size-5 fill-current" /> : <Play className="ml-0.5 size-5 fill-current" />}
-          </Button>
-          <Button variant="ghost" size="icon" aria-label="Weiter" onClick={() => p.step(1)} disabled={!p.el}><SkipForward /></Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => prefs.set({ mode: modes[(modes.findIndex(m => m.v === prefs.mode) + 1) % modes.length].v })}
-            className={cn(prefs.mode !== 'flow' && 'text-accent')}
-            aria-label={modes.find(m => m.v === prefs.mode)?.label}
-          >
-            {modes.find(m => m.v === prefs.mode)?.icon}
-          </Button>
-          <Button variant="ghost" size="icon" className="ml-auto" aria-label="Vollbild" onClick={() => { prefs.set({ audioOnly: false }); p.toggleFullscreen(); }} disabled={!p.el || p.failed}><Maximize /></Button>
-          <Button variant="secondary" size="icon" aria-label="Wörter" onClick={() => setDrawer('story')}><BookOpen /></Button>
+      <div data-dock className="fixed inset-x-0 bottom-0 z-30 border-t border-line px-3 pb-[calc(8px+env(safe-area-inset-bottom))] dd-frost">
+        {controls && (
+          <div className="mx-auto flex max-w-xl items-center gap-2 pt-1 font-mono text-[10px] tabular text-muted">
+            {clock(p.time)}<div className="min-w-0 flex-1"><Timeline /></div>{clock(p.duration || lesson.duration)}
+          </div>
+        )}
+        <div className={cn('mx-auto flex max-w-xl items-center justify-between gap-0.5', !controls && 'pt-2')}>
+          {controls ? <>
+            <Button variant="ghost" size="icon" aria-label="Zurück" onClick={() => p.step(-1)}><SkipBack /></Button>
+            <Button variant="accent" size="icon-lg" aria-label={p.playing ? 'Pause' : 'Abspielen'} onClick={p.toggle}>
+              {p.playing ? <Pause className="size-5 fill-current" /> : <Play className="ml-0.5 size-5 fill-current" />}
+            </Button>
+            <Button variant="ghost" size="icon" aria-label="Weiter" onClick={() => p.step(1)}><SkipForward /></Button>
+            <Button variant="ghost" size="icon" aria-label="Wiederholen" onClick={p.replay}><RotateCcw /></Button>
+            <Button variant="ghost" size="icon" aria-label="Wiedergabe" onClick={() => setDrawer('controls')}><SlidersHorizontal /></Button>
+            {!lesson.video.audio && <Button variant="ghost" size="icon" aria-label="Vollbild" onClick={p.toggleFullscreen}><Maximize /></Button>}
+          </> : <span className="ml-2 text-sm text-muted">{lesson.video.youtube ? 'YouTube' : 'Lesemodus'}</span>}
+          <Button variant="secondary" size={controls ? 'icon' : 'sm'} aria-label="Wörter" onClick={() => setDrawer('story')}><BookOpen />{!controls && 'Lektion'}</Button>
         </div>
       </div>
-      <Drawer open={!!drawer} onOpenChange={o => setDrawer(o ? drawer ?? 'story' : null)} title="Lektion">
-        <div className="mb-6 grid gap-4">
-          <Transport />
-          <div><ZhToggle size="sm" /></div>
-        </div>
-        <Study tab={drawer ?? 'story'} onTab={setDrawer} />
+      <Drawer open={!!drawer} onOpenChange={o => { if (!o) setDrawer(null); }} title={drawer === 'controls' ? 'Wiedergabe' : 'Lektion'}>
+        {drawer === 'controls'
+          ? <><h2 className="mb-4 font-serif text-3xl">Wiedergabe</h2><Transport compact /></>
+          : <Study tab={drawer ?? 'story'} onTab={setDrawer} />}
       </Drawer>
     </>
   );
@@ -218,31 +238,51 @@ function Mobile() {
 function Body() {
   const { lesson } = useLesson();
   const desktop = useIsDesktop();
-  const setSentences = usePlayer(s => s.setSentences);
-  const setShift = usePlayer(s => s.setShift);
   const offset = useSync(s => s.offsets[lesson.slug] ?? 0);
   const close = useWordCard(s => s.close);
   useKeyboard(lesson.slug);
-  useEffect(() => setSentences(lesson.sentences), [lesson, setSentences]);
-  useEffect(() => setShift(offset), [offset, setShift]);
-  useEffect(() => {
-    recent.set({ slug: lesson.slug, date: lesson.date, title: lesson.stories.find(s => s.vocab.length)?.title || lesson.stories[0]?.title || '' });
-    document.title = `${de(lesson.date, { day: 'numeric', month: 'long' })} — Deutsch Daily`;
+  useLayoutEffect(() => {
+    const previous = readProgress()[lesson.slug];
+    const linked = linkIndex(lesson);
+    const shift = useSync.getState().offsets[lesson.slug] ?? 0;
+    const index = linked ?? (previous && !previous.completed && lesson.sentences[previous.index] ? previous.index : undefined);
+    const start = index == null ? null : lesson.sentences[index]?.start;
+    const time = linked != null && start != null ? Math.max(0, start + shift) : index == null ? 0 : previous?.time ?? 0;
+    usePlayer.getState().prepare(lesson.sentences, shift, time, index);
+    document.title = (lesson.title || de(lesson.date, { day: 'numeric', month: 'long' })) + ' — Deutsch Daily';
+    const onHash = () => {
+      const index = linkIndex(lesson);
+      if (index != null) usePlayer.getState().select(index, false);
+    };
+    window.addEventListener('hashchange', onHash);
+    const stop = trackProgress(lesson);
+    return () => { stop(); window.removeEventListener('hashchange', onHash); };
   }, [lesson]);
+  useEffect(() => { if (offset !== usePlayer.getState().shift) usePlayer.getState().setShift(offset); }, [offset]);
   useEffect(() => close, [close]);
+  const back = lesson.local ? 'studio.html' : 'archive.html';
+  const returnToSource = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !document.referrer) return;
+    const referrer = new URL(document.referrer);
+    if (referrer.origin === location.origin && referrer.pathname === new URL(back, location.href).pathname && history.length > 1) {
+      e.preventDefault();
+      history.back();
+    }
+  };
   return (
     <div className={cn(desktop && 'h-dvh overflow-hidden')}>
       <TopBar>
-        <Button variant="ghost" size="icon" asChild aria-label="Archiv"><a href="index.html"><ArrowLeft /></a></Button>
+        <Button variant="ghost" size="icon" asChild aria-label={lesson.local ? 'Studio' : 'Archiv'}><a href={back} onClick={returnToSource}><ArrowLeft /></a></Button>
         <Logo className="max-sm:hidden" />
         <NowPlaying />
-        <div className="ml-auto flex items-center gap-2">
-          <div className="max-lg:hidden"><ZhToggle /></div>
+        <div className="ml-auto flex items-center gap-1 sm:gap-2">
+          {lesson.sentences.some(s => s.zh) && <ZhToggle size={desktop ? 'md' : 'sm'} />}
+          <Tip label="Merkliste"><Button variant="ghost" size="icon" asChild aria-label="Merkliste"><a href="notebook.html"><BookMarked /></a></Button></Tip>
           <SettingsMenu />
         </div>
       </TopBar>
       {desktop ? <Desktop /> : <Mobile />}
-      {!desktop && <Footer />}
+      {!desktop && <div className="pb-24"><Footer /></div>}
       <WordCard />
     </div>
   );

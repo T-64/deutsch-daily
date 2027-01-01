@@ -29,15 +29,15 @@ python3 scripts/update_readings.py --env-file ~/.hermes/.env --publish
 1. `config/reading-sources.json` 是当前来源白名单。域名、HTTPS、路径与重定向均需通过检查。只读页面与字幕文字，不下载视频（网页直接播放官方视频）。
 2. 验证官方媒体日、字幕内容与节目主题，并计算字幕字节 SHA-256。已有同 SHA 的 broadcast 课程不重新调用 AI；旧的短读（reading）课程会被重生成。
 3. `scripts/subtitle_sentences.py` 把字幕合并成带起止时间的句子（去掉 Gong / Untertitel / Copyright）。德语原句与时间轴只来自字幕，AI 不改写。
-4. AI 只做：逐句中文翻译、按新闻分段（问候、各条新闻、天气、结束语各自成段）、每段最多 5 个词汇与 1 个语法点（用句子序号指向例句）。超过 90 句时分块翻译，再单独分段。
+4. AI 只做：逐句中文翻译、按新闻分段（问候、各条新闻、天气、结束语各自成段）、每段最多 3 个重点词与 1 个可选语法点，每期最多 10 条易混词义（用句子序号指向例句）。超过 130 句或合并生成被截断时按 90 句分块翻译，再单独分段。
 5. `validate-content.py` 严格校验 schema 2（每句有中文、时间递增、分段连续覆盖全部句子、词形出现在所指句子中）后原子保存 `data/content/YYYY-MM-DD.json`。失败不覆盖已有课程、不发布无效内容。
-6. `publish.sh` 明确提交每期原始数据、学习内容、网页与前端产物（`docs/data`、`docs/app`），直接 push main，GitHub Pages 从 `/docs` 发布。无新 diff 时仍尝试 push，以恢复之前失败的推送。
+6. `publish.sh` 明确提交每期原始数据、学习内容、网页与前端产物（`docs/*.html`、`docs/dictionary.json`、`docs/app`），直接 push main，GitHub Pages 从 `/docs` 发布。无新 diff 时仍尝试 push，以恢复之前失败的推送。
 
 ## 边界与排障
 
 - 不创建 PR；只暂存列出的路径（不做全仓库 `git add -A`）；不夹带其他暂存工作。
 - 不发微信、邮件、PDF 或附件。任务输出仅留本机日志或 Actions 日志；不打印环境变量或密钥。
 - 不把周末、缺失的节目或重复字幕写成新日期。
-- 模板变动写 `templates/`，然后 `python3 build.py`；历史源数据不删除。
+- 前端变动写 `web/src/`，运行 `(cd web && npm run build)` 和 `python3 build.py`。历史源数据保留。使用 `python3 build.py --plan` 预览下架范围。
 - 网络/API/校验失败时保留已有页面，查看本机任务输出，修复后重跑同一命令即可。
 - 若工作目录移动，修复 Hermes 包装脚本路径与 skill 符号链接；不要另建一套调度器。

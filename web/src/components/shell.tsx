@@ -1,5 +1,5 @@
 import * as Dropdown from '@radix-ui/react-dropdown-menu';
-import { Check, Github, Minus, Monitor, Moon, Plus, Star, Sun, Type } from 'lucide-react';
+import { Check, Github, Minus, Monitor, Moon, Plus, Sun, Type, BookMarked, House, LibraryBig, Search } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { SCALES, applyTheme, usePrefs, type Theme } from '@/lib/store';
@@ -83,33 +83,57 @@ export function SettingsMenu() {
   );
 }
 
-const REPO = 'T-64/deutsch-daily';
+const nav = [
+  ['home', 'Heute', House, 'index'],
+  ['archive', 'Archiv', LibraryBig, 'archive'],
+  ['notebook', 'Merkliste', BookMarked, 'notebook'],
+] as const;
 
-/* Star call-to-action for the open-source repo (no live count). */
-export function GitHubStar() {
+export function SiteHeader({ active }: { active?: typeof nav[number][0] | 'studio' | 'stats' }) {
+  useEffect(() => {
+    const header = document.querySelector('.dd-home-head');
+    const onScroll = () => header?.toggleAttribute('data-stuck', window.scrollY > 8);
+    onScroll();
+    if (header) window.addEventListener('scroll', onScroll, { passive: true });
+    function search(e: KeyboardEvent) {
+      if (active === 'archive' || (e.target as Element)?.closest('input,textarea,select,[contenteditable],[role=dialog]')) return;
+      if (e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
+        e.preventDefault();
+        location.assign('archive.html#search');
+      }
+    }
+    window.addEventListener('keydown', search);
+    return () => { window.removeEventListener('keydown', search); window.removeEventListener('scroll', onScroll); };
+  }, [active]);
   return (
-    <a
-      href={`https://github.com/${REPO}`}
-      target="_blank"
-      rel="noreferrer"
-      aria-label="Star on GitHub"
-      className="group inline-flex h-8 items-center gap-2 rounded-full border border-line-2 bg-surface/40 pl-2.5 pr-3 text-[13px] text-fg-2 backdrop-blur transition hover:border-accent hover:text-fg"
-    >
-      <Github className="size-4" />
-      <Star className="size-3.5 transition-colors group-hover:fill-accent group-hover:text-accent" />
-      <span>Star</span>
-    </a>
+    <header className={cn('sticky top-0 z-30', active === 'home' ? 'dd-stick dd-home-head' : 'dd-site-bar border-b border-line')}>
+      <div className="dd-container flex h-14 items-center justify-between gap-3">
+        <Logo />
+        <nav className="dd-nav" aria-label="Hauptnavigation">
+          {nav.map(([key, name, Icon, file]) => (
+            <a key={key} href={file + '.html'} aria-current={active === key ? 'page' : undefined}>
+              <Icon className="size-[18px] md:hidden" aria-hidden />{name}
+            </a>
+          ))}
+        </nav>
+        <div className="flex items-center gap-1">
+          <Button variant="ghost" size="icon" aria-label="Archiv durchsuchen" asChild><a href="archive.html#search"><Search className="size-[19px]" /></a></Button>
+          <SettingsMenu />
+        </div>
+      </div>
+    </header>
   );
 }
 
 export function Footer() {
   return (
-    <footer className="border-t border-line">
-      <div className="mx-auto flex max-w-[1480px] flex-wrap items-center justify-between gap-x-8 gap-y-3 px-4 py-8 font-mono text-[11px] uppercase tracking-[0.12em] text-faint sm:px-6 lg:px-8">
+    <footer className="mt-auto border-t border-line pb-[calc(72px+env(safe-area-inset-bottom))] md:pb-0">
+      <div className="dd-container flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-7 text-xs text-muted">
         <span>Video &amp; Untertitel © ARD / NDR tagesschau</span>
-        <nav className="flex gap-6">
+        <nav aria-label="Weitere Links" className="flex flex-wrap items-center gap-x-4 gap-y-3 sm:gap-x-6">
+          <a className="hover:text-fg" href="stats.html">Fortschritt</a>
           <a className="hover:text-fg" href="studio.html">Studio</a>
-          <a className="hover:text-fg" href="open.html">Link</a>
+          <a className="hover:text-fg" href="open.html">Link öffnen</a>
           <a className="hover:text-fg" href="about.html">Info</a>
           <a className="inline-flex items-center gap-1.5 hover:text-fg" href="https://github.com/T-64/deutsch-daily" rel="noreferrer" aria-label="GitHub"><Github className="size-3.5" /></a>
         </nav>

@@ -17,7 +17,7 @@ on:
         required: false
         type: string
       until:
-        description: "Last Berlin date to check (YYYY-MM-DD, optional; default yesterday)"
+        description: "Last Berlin date to check (YYYY-MM-DD, optional; default today)"
         required: false
         type: string
       force:
@@ -48,6 +48,10 @@ jobs:
           python-version: "3.12"
       - name: Install ffmpeg (audio/subtitle sync measurement)
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: Preview scheduled takedowns
+        run: |
+          echo "BEFORE_UPDATE=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          python3 build.py --plan
       - name: Generate, validate and publish
         env:
           GLM_API_KEY: ${{ secrets.GLM_API_KEY }}
@@ -69,4 +73,11 @@ jobs:
             fi
           done
           if [ "$INPUT_FORCE" = "true" ]; then args+=(--force); fi
-          python3 scripts/update_readings.py "${args[@]}"
+          set -o pipefail
+          python3 scripts/update_readings.py "${args[@]}" | tee "$RUNNER_TEMP/update.log"
+      - name: Summarize the update and verify changed Pages files
+        if: always() && env.BEFORE_UPDATE != ''
+        timeout-minutes: 5
+        run: |
+          touch "$RUNNER_TEMP/update.log"
+          python3 scripts/check_pages.py "$RUNNER_TEMP/update.log"

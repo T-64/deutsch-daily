@@ -1,28 +1,41 @@
-// @ts-nocheck — ported verbatim from the first front end (static/anki.js); exercised manually in Anki.
+import sqlScript from 'sql.js/dist/sql-wasm.js?url';
+import sqlWasm from 'sql.js/dist/sql-wasm.wasm?url';
+import type { Word } from './store';
 
-const SQLJS_URL = 'https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/sql-wasm.wasm';
-const SQLJS_JS  = 'https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/sql-wasm.js';
-
-function loadScript(src) {
-  return new Promise((ok, no) => {
-    const s = document.createElement('script');
-    s.src = src; s.onload = ok; s.onerror = () => no(new Error('load fail: ' + src));
-    document.head.appendChild(s);
-  });
+interface SQL {
+  Database: new () => {
+    run(query: string, values?: (string | number)[]): void;
+    export(): Uint8Array;
+    close(): void;
+  };
 }
 
-function esc(s) { return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+declare global {
+  interface Window { initSqlJs?: (options: { locateFile: () => string }) => Promise<SQL> }
+}
 
-async function exportApkg(words, status = (_m) => {}) {
-  if (!words.length) throw new Error('生词本是空的');
-  status('加载 sql.js…');
+async function sqlite() {
+  // Serve both files from our own Vite assets, and only fetch them for Anki.
   if (!window.initSqlJs) {
-    await loadScript(SQLJS_JS);
-    window.initSqlJs = window.initSqlJs.bind({ locateFile: () => SQLJS_URL });
+    await new Promise<void>((ok, fail) => {
+      const script = document.createElement('script');
+      script.src = sqlScript;
+      script.onload = () => ok();
+      script.onerror = () => fail(new Error('Anki konnte nicht geladen werden. Bitte CSV verwenden.'));
+      document.head.appendChild(script);
+    });
   }
-  const SQL = await window.initSqlJs({ locateFile: () => SQLJS_URL });
+  if (!window.initSqlJs) throw new Error('Anki konnte nicht geladen werden.');
+  return window.initSqlJs({ locateFile: () => sqlWasm });
+}
 
-  status('构建牌组…');
+function esc(s: string) { return String(s ?? '').replace(/[\x00-\x1f]/g, ' ').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+async function exportApkg(words: Word[], status: (m: string) => void = () => {}) {
+  if (!words.length) throw new Error('Deine Merkliste ist leer.');
+  status('Anki wird geladen …');
+  const SQL = await sqlite();
+  status('Karten werden erstellt …');
   const db = new SQL.Database();
 
   // apkg = collection.anki2 + media(空json) — 最小合法集
@@ -31,8 +44,9 @@ async function exportApkg(words, status = (_m) => {}) {
     dty integer, usn integer, ls integer, conf text, models text, decks text,
     dconf text, tags text)`);
   const now = Math.floor(Date.now() / 1000);
-  const mid = Date.now();
-  const deckId = now * 1000;
+  // Keep the note type and deck stable when exporting on successive days.
+  const mid = 1748736000001;
+  const deckId = 1748736000002;
   const model = {
     [mid]: {
       id: mid, name: 'Deutsch Daily', type: 0, mod: now, usn: 0, sortf: 0,
@@ -87,32 +101,33 @@ async function exportApkg(words, status = (_m) => {}) {
   db.run(`CREATE INDEX ix_notes_csum on notes (csum)`);
 
   const enc = new TextEncoder();
-  function csum(s) { // anki checquers field hash (java String.hashCode)
-    let h = 0;
-    for (const b of enc.encode(s)) { h = (31 * h + b) | 0; }
-    return h;
+  // Anki uses the first four bytes of SHA-1 over the plain first field.
+  async function csum(front: string) {
+    const digest = await crypto.subtle.digest('SHA-1', enc.encode(front));
+    return new DataView(digest).getUint32(0);
   }
-  function guid(key) {
+  function guid(key: string) {
     let h = 0; const s = 'dd-' + key;
     for (const b of enc.encode(s)) { h = (31 * h + b) | 0; }
     return 'dd' + (h >>> 0).toString(16);
   }
 
-  let nid = now * 1000, cid = (now + 1) * 1000;
+  let nid = now * 1000, cid = (now + 1) * 1000, due = 1;
   for (const b of words) {
     const front = esc(b.word);
-    const back = `${esc(b.zh)}${b.example ? `<br><i>${esc(b.example)}</i>` : ''}`;
-    const sfld = front;
+    const back = `${esc(b.zh)}${b.example ? `<br><i>${esc(b.example)}</i>` : ''}${b.exampleZh ? `<br>${esc(b.exampleZh)}` : ''}`;
+    const sfld = b.word.replace(/[\x00-\x1f]/g, ' ');
     const flds = front.replace(/\t/g, ' ') + '\x1f' + back.replace(/\t/g, ' ');
     db.run(`INSERT INTO notes VALUES(?,?,?,?,?,?,?,?,?,?,?)`,
-      [nid, guid(b.key), mid, now, -1, ' dd::' + (b.date || 'manual') + ' ', flds, sfld, csum(sfld), 0, '']);
+      [nid, guid(b.key), mid, now, -1, ' dd::' + (b.date || 'manual') + ' ', flds, sfld, await csum(sfld), 0, '']);
     db.run(`INSERT INTO cards VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
-      [cid, nid, deckId, 0, now, -1, 0, 0, nid, 0, 0, 0, 0, 0, 0, 0, 0, '']);
+      [cid, nid, deckId, 0, now, -1, 0, 0, due++, 0, 0, 0, 0, 0, 0, 0, 0, '']);
     nid++; cid++;
   }
 
-  status('打包…');
+  status('Stapel wird verpackt …');
   const data = db.export();
+  db.close();
   // zip: meta(version2) + collection.anki2 + collection.anki21(同内容, anki26+导入器优先读) + media
   const zip = makeZip({
     'meta': new Uint8Array([0x08, 0x02]),
@@ -125,13 +140,14 @@ async function exportApkg(words, status = (_m) => {}) {
   a.href = URL.createObjectURL(blob);
   a.download = `deutsch-daily-${words.length}w-${Date.now()}.apkg`;
   a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   return words.length;
 }
 
 /* 极简 zip (store, 无压缩) — apkg 只需合法 zip */
-function makeZip(files) {
+function makeZip(files: Record<string, Uint8Array>) {
   const enc = new TextEncoder();
-  const chunks = [], central = [];
+  const chunks: Uint8Array[] = [], central: Uint8Array[] = [];
   let offset = 0;
   const CRC_TABLE = (() => {
     const t = new Uint32Array(256);
@@ -142,7 +158,7 @@ function makeZip(files) {
     }
     return t;
   })();
-  function crc32(buf) {
+  function crc32(buf: Uint8Array) {
     let c = 0xFFFFFFFF;
     for (let i = 0; i < buf.length; i++) c = CRC_TABLE[(c ^ buf[i]) & 0xFF] ^ (c >>> 8);
     return (c ^ 0xFFFFFFFF) >>> 0;

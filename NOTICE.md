@@ -9,3 +9,5 @@ MIT License 不会也不能替第三方内容授权。节目名称、视频、�
 当前 Tagesschau 展示用于个人、非商业的语言学习实验。ARD Online 的 embedding 条款限制商业使用；任何商业部署都应取得所需许可，或只处理用户有权使用及许可证明确允许的媒体。
 
 贡献者不得提交登录凭据、cookie、绕过访问控制的方法、受限制的媒体文件或包含个人信息的用户数据。
+
+Anki 导出使用随站点分发的 sql.js，见 [sql.js 许可证](web/public/sql.js-LICENSE.txt)。

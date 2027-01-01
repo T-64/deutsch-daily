@@ -1,7 +1,8 @@
 import { AlertCircle, ArrowRight, ExternalLink, FileVideo, Link2, Send } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState } from 'react';
-import { Footer, Logo, SettingsMenu, TopBar } from '@/components/shell';
+import { Footer, SiteHeader } from '@/components/shell';
+import { youtubeId } from '@/lib/subtitles.mjs';
 import { Button } from '@/components/ui/button';
 import type { CatalogItem } from '@/lib/data';
 
@@ -13,20 +14,13 @@ type Result =
 function normalized(raw: string) {
   const url = new URL(raw);
   if (!['http:', 'https:'].includes(url.protocol)) throw new Error('protocol');
+  if (url.username || url.password) throw new Error('credentials');
   url.hash = '';
+  for (const key of [...url.searchParams.keys()]) {
+    if (/^(utm_|fbclid$|gclid$)/i.test(key)) url.searchParams.delete(key);
+  }
   if (url.pathname.length > 1) url.pathname = url.pathname.replace(/\/+$/, '');
   return url.href;
-}
-function youtubeId(raw: string) {
-  try {
-    const url = new URL(raw);
-    if (url.hostname === 'youtu.be') return url.pathname.split('/').filter(Boolean)[0] || '';
-    if (/(^|\.)youtube\.com$/.test(url.hostname)) {
-      if (url.pathname === '/watch') return url.searchParams.get('v') || '';
-      return url.pathname.match(/^\/(?:shorts|embed)\/([^/?]+)/)?.[1] || '';
-    }
-  } catch { /* not a URL */ }
-  return '';
 }
 function fromHash() {
   const h = location.hash.slice(1);
@@ -49,19 +43,19 @@ export function OpenPage({ items }: { items: CatalogItem[] }) {
   }
   useEffect(() => {
     document.title = 'Link — Deutsch Daily';
-    const on = () => { const v = fromHash(); if (v) open(v); };
+    const on = () => { const v = fromHash(); if (v) open(v); else { setValue(''); setResult(null); } };
     on();
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const issue = (url: string) => 'https://github.com/T-64/deutsch-daily/issues/new?title=' + encodeURIComponent('Source request') + '&body=' + encodeURIComponent(url);
+  const issue = (url: string) => 'https://github.com/T-64/deutsch-daily/issues/new?title=' + encodeURIComponent('Source request') + '&body=' + encodeURIComponent(new URL(url).origin + new URL(url).pathname);
 
   return (
     <>
-      <TopBar><Logo /><div className="ml-auto"><SettingsMenu /></div></TopBar>
-      <main className="mx-auto max-w-2xl px-4 pb-32 pt-20 sm:px-6">
+      <SiteHeader />
+      <main className="mx-auto w-full max-w-2xl px-4 pb-32 pt-20 sm:px-6">
         <h1 className="font-serif text-[clamp(56px,8vw,112px)] leading-[0.88] tracking-[-0.03em] text-fg">Link <span className="italic text-fg-2">öffnen</span></h1>
         <form
           className="mt-14 flex gap-2 rounded-full border border-line-2 bg-surface/70 p-1.5 shadow-[var(--shadow)] focus-within:border-accent focus-within:ring-4 focus-within:ring-accent-soft"
