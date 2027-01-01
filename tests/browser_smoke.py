@@ -2,10 +2,12 @@
 import hashlib
 import io
 import json
+import os
 import shutil
 import sqlite3
 import tempfile
 import threading
+import traceback
 import wave
 import zipfile
 from functools import partial
@@ -199,7 +201,8 @@ def main():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         host = f"http://127.0.0.1:{server.server_port}"
         bundled = Path(pw.chromium.executable_path).exists()
-        browser = pw.chromium.launch(executable_path=None if bundled else shutil.which("chromium"))
+        executable = os.getenv("PLAYWRIGHT_CHROMIUM_EXECUTABLE") or (None if bundled else shutil.which("chromium"))
+        browser = pw.chromium.launch(executable_path=executable)
         try:
             for check in [studio, notebook, archive]:
                 page = browser.new_page(base_url=host, reduced_motion="reduce")
@@ -217,4 +220,10 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception:
+        if os.getenv("GITHUB_ACTIONS"):
+            details = traceback.format_exc()[-2500:].replace("%", "%25").replace("\n", "%0A").replace("\r", "%0D")
+            print(f"::error file=tests/browser_smoke.py::{details}")
+        raise
