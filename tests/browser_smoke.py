@@ -118,6 +118,7 @@ def studio(page):
     expect(page.get_by_role("dialog")).to_be_visible()
     assert video.evaluate("v => v.paused")
     page.keyboard.press("Escape")
+    expect(page.get_by_role("dialog")).to_have_count(0)
     page.wait_for_function("!document.querySelector('video').paused")
     button(page, "Pause").click()
     position = video.evaluate("v => v.currentTime")

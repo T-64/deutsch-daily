@@ -21,7 +21,7 @@ export const useWordCard = create<WordState>()((set, get) => ({
   resume: false,
   open: t => {
     const p = usePlayer.getState();
-    const wasPlaying = p.playing || get().resume;
+    const wasPlaying = p.el?.paused === false || get().resume;
     p.cancelWait();
     p.el?.pause();
     get().target?.el.removeAttribute('data-open');
@@ -56,6 +56,16 @@ export function WordCard() {
   const [editing, setEditing] = useState(false);
   const anchor = useRef<{ getBoundingClientRect: () => DOMRect }>({ getBoundingClientRect: () => new DOMRect() });
 
+  // Handle quick Escape presses even before the popover finishes mounting.
+  useEffect(() => {
+    const dismiss = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || event.isComposing || event.defaultPrevented || !useWordCard.getState().target) return;
+      event.preventDefault();
+      close();
+    };
+    document.addEventListener('keydown', dismiss, true);
+    return () => document.removeEventListener('keydown', dismiss, true);
+  }, [close]);
   useEffect(() => { setEditing(false); }, [target]);
   if (target) anchor.current = { getBoundingClientRect: () => target.el.getBoundingClientRect() };
 
