@@ -113,6 +113,7 @@ def studio(page):
     page.click('[data-seek="1"]')
     page.wait_for_function("document.querySelector('video').currentTime > 1.4")
     page.locator(".dd-word").last.click()
+    expect(page.get_by_role("dialog")).to_be_visible()
     assert video.evaluate("v => v.paused")
     page.keyboard.press("Escape")
     page.wait_for_function("!document.querySelector('video').paused")
