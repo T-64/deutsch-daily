@@ -67,10 +67,14 @@ export function Player() {
   const ref = useRef<HTMLVideoElement>(null);
   const stage = useRef<HTMLDivElement>(null);
 
-  useLayoutEffect(() => {
+  // Detach before DOM removal, but attach after the parent has prepared the lesson.
+  useLayoutEffect(() => () => {
+    attach(null);
+    setStage(null);
+  }, [attach, setStage, lesson.video.mp4]);
+  useEffect(() => {
     attach(ref.current);
     setStage(stage.current);
-    return () => { attach(null); setStage(null); };
   }, [attach, setStage, lesson.video.mp4]);
 
   if (!lesson.video.mp4 && lesson.video.youtube) {
